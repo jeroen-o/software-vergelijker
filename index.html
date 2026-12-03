@@ -11,7 +11,7 @@
 <style>
 :root{
   --navy:#0b2a4a; --navy-2:#14406b; --accent:#f28c00; --accent-2:#ffb347;
-  --seq:#1f5f9e; --seq-ink:#fff; --s1:#e07b00; --s2:#1f5f9e; --s3:#2a9d8f; --bg:#f4f6f9; --card:#ffffff; --text:#1b2633; --muted:#5d6b7a; --line:#dde3ea;
+  --seq:#1f5f9e; --seq-ink:#fff; --s1:#8a4fbf; --seb:#d9a800; --seb-edge:#7a5c00; --s2:#1f5f9e; --s3:#2a9d8f; --bg:#f4f6f9; --card:#ffffff; --text:#1b2633; --muted:#5d6b7a; --line:#dde3ea;
   --ja:#1f8a4c; --ja-bg:#e3f4ea; --deels:#b26b00; --deels-bg:#fff1dc;
   --nee:#b3261e; --nee-bg:#fbe5e3; --onb:#6b7785; --onb-bg:#eef1f4;
   --radius:10px; --shadow:0 1px 3px rgba(11,42,74,.08),0 4px 14px rgba(11,42,74,.06);
@@ -19,14 +19,14 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --navy:#0d2238; --navy-2:#1b3d61; --accent:#ff9d1f; --accent-2:#ffbf66;
-    --seq:#5aa3e6; --seq-ink:#0b1520; --s1:#e3800c; --s2:#5c8ee6; --s3:#26a896; --bg:#0f1720; --card:#17212c; --text:#e6ecf2; --muted:#9aa8b6; --line:#2a3846;
+    --seq:#5aa3e6; --seq-ink:#0b1520; --s1:#b28be8; --seb:#f2c200; --seb-edge:#f2c200; --s2:#5c8ee6; --s3:#26a896; --bg:#0f1720; --card:#17212c; --text:#e6ecf2; --muted:#9aa8b6; --line:#2a3846;
     --ja:#5fd08f; --ja-bg:#163526; --deels:#ffc069; --deels-bg:#3a2a10;
     --nee:#ff8a80; --nee-bg:#3d1a18; --onb:#a3afbb; --onb-bg:#243140;
   }
 }
 :root[data-theme="dark"]{
   --navy:#0d2238; --navy-2:#1b3d61; --accent:#ff9d1f; --accent-2:#ffbf66;
-  --seq:#5aa3e6; --seq-ink:#0b1520; --s1:#e3800c; --s2:#5c8ee6; --s3:#26a896; --bg:#0f1720; --card:#17212c; --text:#e6ecf2; --muted:#9aa8b6; --line:#2a3846;
+  --seq:#5aa3e6; --seq-ink:#0b1520; --s1:#b28be8; --seb:#f2c200; --seb-edge:#f2c200; --s2:#5c8ee6; --s3:#26a896; --bg:#0f1720; --card:#17212c; --text:#e6ecf2; --muted:#9aa8b6; --line:#2a3846;
   --ja:#5fd08f; --ja-bg:#163526; --deels:#ffc069; --deels-bg:#3a2a10;
   --nee:#ff8a80; --nee-bg:#3d1a18; --onb:#a3afbb; --onb-bg:#243140;
 }
@@ -1257,6 +1257,7 @@ function renderRanking(){
 }
 
 /* Matrix */
+const FROW_DEF=[["aplaza","Aplaza-partner (partnerlijst aplaza.nl)"],["time","Solera TIME-partner (solera.nl/time)"],["hdn","HDN-lijst: softwarepakket intermediair (hdn.nl)"]];
 const FACT_LBL={ja:"Ja",deels:"Waarschijnlijk",onb:"Niet op lijst"};
 function factCls(v,k){ const t=feit(v,k); return /^Ja\b|^Hypotheek/.test(t)?"ja":/^Waarschijnlijk/.test(t)?"deels":"onb"; }
 function renderMatrix(){
@@ -1266,7 +1267,7 @@ function renderMatrix(){
   const hid=DATA.vendors.filter(v=>!V.includes(v));
   $("#mtypeMsg").textContent = mt ? `${V.length} pakketten gericht op ${need.map(d=>DG_LABEL[d].toLowerCase()).join(" en ")}.${hid.length?" Niet getoond: "+hid.map(v=>v.naam).join(", ")+".":""}` : "";
   let h=`<thead><tr><th>Criterium</th>${V.map(v=>`<th style="text-align:center">${esc(v.naam)}</th>`).join("")}</tr></thead><tbody>`;
-  const FROWS=[["aplaza","Aplaza-partner (partnerlijst aplaza.nl)"],["time","Solera TIME-partner (solera.nl/time)"],["hdn","HDN-lijst: softwarepakket intermediair (hdn.nl)"]].filter(([k,l])=>!catSel&&(!q||l.toLowerCase().includes(q)||"partnerlijst partner".includes(q))&&(!diff||new Set(V.map(v=>factCls(v,k))).size>1));
+  const FROWS=FROW_DEF.filter(([k,l])=>!catSel&&(!q||l.toLowerCase().includes(q)||"partnerlijst partner".includes(q))&&(!diff||new Set(V.map(v=>factCls(v,k))).size>1));
   if(FROWS.length){
     h+=`<tr class="cat"><td>Partnerlijsten <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Vermelding op de officiële partnerlijst van de organisatie zelf. Telt niet mee in de score; een pakket kan ook via een partner gekoppeld zijn.</span></span></td>${V.map(()=>`<td class="val">–</td>`).join("")}</tr>`;
     FROWS.forEach(([k,l])=>{ h+=`<tr><td>${esc(l)}</td>${V.map(v=>{const c=factCls(v,k);return `<td class="val"><span class="v v-${c}" title="${esc(feit(v,k))}">${FACT_LBL[c]}</span></td>`}).join("")}</tr>`; });
@@ -1303,7 +1304,10 @@ function renderCompareTable(){
   let h=`<thead><tr><th>Criterium</th>${V.map(v=>`<th>${esc(v.naam)}</th>`).join("")}</tr></thead><tbody>`;
   h+=`<tr><td><b>Totaalscore</b> <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Gewogen gemiddelde van alle criteria, omgerekend naar een cijfer van 0 tot 10. Ja = 1 punt, deels = ½, nee = 0. Onbekend telt mee volgens de instelling bij de Ranglijst (standaard 0). Elk onderdeel weegt zoals ingesteld bij Weging per onderdeel. Dekking = het deel van de criteria waarvoor een openbare bron is gevonden; een lage dekking betekent dat er veel onbekend is, niet dat het pakket slechter is.</span></span></td>${V.map(v=>{const t=totalScore(v);return `<td><b>${fmtNum(t.score)}</b> / 10 <span class="muted">(dekking ${fmtPct(t.coverage*100)})</span></td>`}).join("")}</tr>`;
   h+=`<tr><td>Leverancier</td>${V.map(v=>`<td>${esc(v.leverancier)}</td>`).join("")}</tr>`;
-  FEIT.forEach(([k,l])=>{ h+=`<tr><td>${l}</td>${V.map(v=>`<td>${esc(feit(v,k))}</td>`).join("")}</tr>`; });
+  const PL=["aplaza","time","hdn"];
+  FEIT.filter(([k])=>!PL.includes(k)).forEach(([k,l])=>{ h+=`<tr><td>${l}</td>${V.map(v=>`<td>${esc(feit(v,k))}</td>`).join("")}</tr>`; });
+  h+=`<tr class="cat"><td>Partnerlijsten <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Vermelding op de officiële partnerlijst van de organisatie zelf. Telt niet mee in de score; een pakket kan ook via een partner gekoppeld zijn.</span></span></td>${V.map(()=>`<td>–</td>`).join("")}</tr>`;
+  FROW_DEF.forEach(([k,l])=>{ h+=`<tr><td>${esc(l)}</td>${V.map(v=>{const c=factCls(v,k);return `<td><span class="v v-${c}">${FACT_LBL[c]}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(feit(v,k))}</div></td>`}).join("")}</tr>`; });
   DATA.categories.forEach(c=>{
     h+=`<tr class="cat"><td>${esc(c.naam)} ${catTip(c)}</td>${V.map(v=>{const r=catScore(v,c);return `<td>${r.scored?fmtPct(r.score*100):"–"}</td>`}).join("")}</tr>`;
     c.items.forEach(([id,l])=>{
@@ -1543,7 +1547,7 @@ function renderOverlap(){
   if(!ovSel || ovSel.length<1){ // standaard: eBlinqx met het pakket dat er het meest op lijkt
     const e=V.find(v=>v.id==="eblinqx")||V[0];
     let best=null,bo=-1; V.forEach(v=>{ if(v===e) return; const o=ovPair(e,v); if(o>bo){bo=o;best=v;} });
-    ovSel = best ? [{id:e.id,slot:1},{id:best.id,slot:2}] : (e?[{id:e.id,slot:1}]:[]);
+    ovSel = best ? [{id:e.id,slot:e.id==="eblinqx"?"eb":1},{id:best.id,slot:2}] : (e?[{id:e.id,slot:e.id==="eblinqx"?"eb":1}]:[]);
   }
   const selIds=ovSel.map(x=>x.id);
   $("#ovChips").innerHTML=V.map(v=>{ const x=ovSel.find(y=>y.id===v.id); const full=ovSel.length>=3&&!x;
@@ -1562,7 +1566,7 @@ function renderRadar(){
   [.5].forEach(q=>{ const [x,y]=pt(0,R*q); g+=`<text class="ring-lab" x="${f(x+4)}" y="${f(y-3)}">${q*100}%</text>`; });
   const S=ovSel.map(x=>({v:ovV(x.id),slot:x.slot,sc:C.map(c=>catScore(ovV(x.id),c))}));
   S.forEach(s=>{ g+=`<polygon class="poly" points="${s.sc.map((q,i)=>pt(i,R*q.score).map(f).join(",")).join(" ")}" style="fill:var(--s${s.slot});fill-opacity:.14;stroke:var(--s${s.slot})"/>`; });
-  S.forEach(s=>s.sc.forEach((q,i)=>{ const [x,y]=pt(i,R*q.score); g+=`<circle class="dot" cx="${f(x)}" cy="${f(y)}" r="4.5" style="fill:var(--s${s.slot})"/>`; }));
+  S.forEach(s=>s.sc.forEach((q,i)=>{ const [x,y]=pt(i,R*q.score); g+=`<circle class="dot" cx="${f(x)}" cy="${f(y)}" r="4.5" style="fill:var(--s${s.slot})${s.slot==="eb"?";stroke:var(--seb-edge);stroke-width:1":""}"/>`; }));
   C.forEach((c,i)=>S.forEach(s=>{ const [x,y]=pt(i,R*s.sc[i].score); g+=`<circle class="hit" cx="${f(x)}" cy="${f(y)}" r="11" data-c="${i}"/>`; }));
   $("#ovRadar").innerHTML=`<svg viewBox="${-P} 0 ${W+2*P} ${H}" role="img" aria-label="Radardiagram: score per onderdeel voor ${esc(S.map(s=>s.v.naam).join(", "))}">${g}</svg>${labs}<div class="ov-tip" id="ovTip"></div>`;
   const pair=(a,b)=>fmtPct(ovPair(a,b)*100);
@@ -1602,7 +1606,7 @@ function renderOvUniq(V){
 }
 $("#ovChips").addEventListener("click",e=>{ const c=e.target.closest(".ov-chip"); if(!c||c.disabled) return; const id=c.dataset.id;
   if(ovSel.some(x=>x.id===id)){ if(ovSel.length<=1) return; ovSel=ovSel.filter(x=>x.id!==id); }
-  else { const used=ovSel.map(x=>x.slot); ovSel.push({id,slot:[1,2,3].find(k=>!used.includes(k))}); }
+  else { const used=ovSel.map(x=>x.slot); ovSel.push({id,slot:id==="eblinqx"?"eb":[1,2,3].find(k=>!used.includes(k))}); }
   renderOverlap(); });
 document.querySelectorAll("input[name=otype]").forEach(i=>i.addEventListener("change",()=>{ovSel=null;renderOverlap();}));
 function renderAll(){ renderRanking(); renderMatrix(); renderCompareTable(); renderVendors(); renderWizard(); renderOverlap(); }
