@@ -44,6 +44,12 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .brand h1{font-size:20px;margin:0;line-height:1.2}
 .brand p{margin:0;font-size:13px;opacity:.8}
 .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.page-head{margin:18px 0 14px}
+.page-head h2{margin:0 0 4px;font-size:22px}
+.page-head p{margin:0;color:var(--muted);font-size:14px;max-width:760px}
+.brand{cursor:pointer}
+.panel,.page-head,#eigendom{scroll-margin-top:90px}
+@media (max-width:600px){header.top .wrap{padding:10px 16px;gap:8px}.brand p{display:none}.brand h1{font-size:17px}.logo{width:34px;height:34px}.top-actions{flex-wrap:nowrap;gap:6px}.top-actions button{padding:6px 9px;font-size:13px}.top-actions .lbl{display:none}}
 button,.btn{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:#1a1a1a;font-weight:600}
 .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
@@ -180,7 +186,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
       </div>
     </div>
     <div class="top-actions">
-      <button class="btn-ghost" id="btnTheme" type="button" aria-label="Wissel licht/donker">◐ Thema</button>
+      <button class="btn-ghost" id="btnHome" type="button" aria-label="Naar de startpagina">⌂<span class="lbl"> Home</span></button>
+      <button class="btn-ghost" id="btnTheme" type="button" aria-label="Wissel licht/donker">◐<span class="lbl"> Thema</span></button>
       <button class="btn-primary" id="btnPrint" type="button">Print / PDF</button>
     </div>
   </div>
@@ -213,6 +220,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   </nav>
 
   <section class="panel active" id="p-wizard" role="tabpanel">
+    <header class="page-head"><h2>Keuzehulp</h2><p>Geef aan wat voor kantoor u bent en wat u nodig heeft; de pakketten worden gesorteerd op hoe goed ze aansluiten.</p></header>
     <div class="grid2">
       <form class="card wiz" id="wizForm" onsubmit="return false">
         <h3>Wat heeft uw kantoor nodig?</h3>
@@ -286,6 +294,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   </section>
 
   <section class="panel" id="p-ranking" role="tabpanel">
+    <header class="page-head"><h2>Ranglijst</h2><p>Totaalscore per pakket op basis van alle criteria. Pas links de weging per onderdeel aan; klik op een onderdeel voor uitleg.</p></header>
     <p class="notice own-note"><strong>Let op:</strong> eBlinqx, Online Pro, Adviesbox, eBlinqx Hypotheekadvies en MyTP zijn van Blinqx, net als De Nationale Hypotheekbond. <a href="#eigendom">Zie toelichting onderaan</a>.</p>
     <div class="grid2">
       <aside class="card weights">
@@ -308,6 +317,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   </section>
 
   <section class="panel" id="p-matrix" role="tabpanel">
+    <header class="page-head"><h2>Vergelijkingsmatrix</h2><p>Alle criteria en pakketten in één tabel. Filter op onderdeel of zoek op een functie.</p></header>
     <div class="toolbar">
       <label>Onderdeel <select id="matrixCat"><option value="">Alle onderdelen</option></select></label>
       <label><input type="search" id="matrixSearch" placeholder="Zoek criterium…"></label>
@@ -319,6 +329,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   </section>
 
   <section class="panel" id="p-compare" role="tabpanel">
+    <header class="page-head"><h2>Naast elkaar</h2><p>Vergelijk 2 of 3 pakketten in detail, met toelichting per criterium.</p></header>
     <p class="notice own-note"><strong>Let op:</strong> eBlinqx, Online Pro, Adviesbox, eBlinqx Hypotheekadvies en MyTP zijn van Blinqx, net als De Nationale Hypotheekbond. <a href="#eigendom">Zie toelichting onderaan</a>.</p>
     <p class="muted" id="cmpMsg">Kies 2 of 3 pakketten.</p>
     <div class="cmp-select" id="cmpSelect"></div>
@@ -326,10 +337,12 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   </section>
 
   <section class="panel" id="p-vendors" role="tabpanel">
+    <header class="page-head"><h2>Leveranciers</h2><p>Profiel per leverancier: kerncijfers, certificering, sterke punten, aandachtspunten en bronnen.</p></header>
     <div class="cards" id="vendorCards"></div>
   </section>
 
   <section class="panel" id="p-criteria" role="tabpanel">
+    <header class="page-head"><h2>Criteria &amp; methode</h2><p>Welke criteria meetellen, hoe er gescoord wordt en welke bronnen zijn gebruikt.</p></header>
     <div class="crit-list" id="critList"></div>
     <div class="card" style="margin-top:16px">
       <h3>Methode</h3>
@@ -948,6 +961,9 @@ $("#btnReset").addEventListener("click",()=>{ DATA.categories.forEach(c=>state.w
 $("#optOnb").addEventListener("change",e=>{ state.onb=e.target.value; renderAll(); });
 ["#matrixCat","#matrixSearch","#matrixDiff"].forEach(s=>$(s).addEventListener("input",renderMatrix));
 $("#btnPrint").addEventListener("click",printReport);
+function goHome(){ document.querySelector('.tab[data-tab="wizard"]').click(); $("#askQ").value=""; $("#askOut").innerHTML=""; window.scrollTo({top:0,behavior:"smooth"}); }
+$("#btnHome").addEventListener("click",goHome);
+document.querySelector("header.top .brand").addEventListener("click",goHome);
 $("#btnTheme").addEventListener("click",()=>{
   const r=document.documentElement, dark = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   r.dataset.theme = dark ? "light" : "dark";
