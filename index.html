@@ -75,6 +75,18 @@ button:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
 .notice.own-note{margin:0 0 14px}
 .notice{margin:16px 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:6px;box-shadow:var(--shadow);font-size:13.5px;color:var(--muted)}
 .notice strong{color:var(--text)}
+header.top .top-actions{align-items:center;flex-wrap:nowrap;min-width:0}
+header.top .brand{flex-shrink:0}
+header.top>.wrap{max-width:1440px}
+@media (max-width:1420px){header.top .brand p{display:none}}
+header.top .top-actions>button{flex-shrink:0;white-space:nowrap}
+header.top .tabs{margin:0;border:none;gap:2px;min-width:0;scrollbar-width:none}
+header.top .tabs::-webkit-scrollbar{display:none}
+header.top .tab{color:rgba(255,255,255,.78);padding:8px 10px;border-bottom:3px solid transparent;margin:0;font-size:14px}
+header.top .tab:hover{color:#fff}
+header.top .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--accent)}
+@media (max-width:1300px){header.top .brand p{display:block}header.top .wrap{flex-wrap:wrap}header.top .top-actions{flex:1 1 100%;flex-wrap:nowrap;min-width:0}header.top .tabs{flex:1 1 auto;overflow-x:auto}}
+@media (max-width:600px){header.top .tab{padding:6px 8px;font-size:13px}}
 .tabs{display:flex;gap:4px;margin:20px 0 0;border-bottom:2px solid var(--line);overflow-x:auto}
 .tab{border:none;background:none;padding:10px 16px;border-bottom:3px solid transparent;margin-bottom:-2px;border-radius:0;color:var(--muted);font-weight:600;white-space:nowrap}
 .tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
@@ -191,8 +203,16 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
     </div>
     <div class="top-actions">
       <button class="btn-ghost" id="btnHome" type="button" aria-label="Naar de startpagina">⌂<span class="lbl"> Home</span></button>
+      <nav class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-tab="wizard">Keuzehulp</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="ranking">Ranglijst</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="matrix">Vergelijkingsmatrix</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="compare">Naast elkaar</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="vendors">Leveranciers</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="criteria">Criteria &amp; methode</button>
+      </nav>
       <button class="btn-ghost" id="btnTheme" type="button" aria-label="Wissel licht/donker">◐<span class="lbl"> Thema</span></button>
-      <button class="btn-primary" id="btnPrint" type="button">Print / PDF</button>
+      <button class="btn-primary" id="btnPrint" type="button" aria-label="Print / PDF">⎙<span class="lbl"> Print / PDF</span></button>
     </div>
   </div>
 </header>
@@ -214,14 +234,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
     <div id="askOut" aria-live="polite"></div>
   </section>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" data-tab="wizard">Keuzehulp</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="ranking">Ranglijst</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="matrix">Vergelijkingsmatrix</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="compare">Naast elkaar</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="vendors">Leveranciers</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="criteria">Criteria &amp; methode</button>
-  </nav>
 
   <section class="panel active" id="p-wizard" role="tabpanel">
     <header class="page-head"><h2>Keuzehulp</h2><p>Geef aan wat voor kantoor u bent en wat u nodig heeft; de pakketten worden gesorteerd op hoe goed ze aansluiten.</p></header>
@@ -980,12 +992,14 @@ function printReport(){
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));
   document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+t.dataset.tab));
+  if(!t.dataset.silent){ const p=$("#p-"+t.dataset.tab); const y=p.getBoundingClientRect().top+scrollY-document.querySelector("header.top").offsetHeight-8; window.scrollTo({top:Math.max(0,y),behavior:"smooth"}); }
+  t.scrollIntoView({block:"nearest",inline:"nearest"});
 }));
 $("#btnReset").addEventListener("click",()=>{ DATA.categories.forEach(c=>state.weights[c.id]=c.gewicht); renderWeights(); renderRanking(); });
 $("#optOnb").addEventListener("change",e=>{ state.onb=e.target.value; renderAll(); });
 ["#matrixCat","#matrixSearch","#matrixDiff"].forEach(s=>$(s).addEventListener("input",renderMatrix));
 $("#btnPrint").addEventListener("click",printReport);
-function goHome(){ document.querySelector('.tab[data-tab="wizard"]').click(); $("#askQ").value=""; $("#askOut").innerHTML=""; window.scrollTo({top:0,behavior:"smooth"}); }
+function goHome(){ const w=document.querySelector('.tab[data-tab="wizard"]'); w.dataset.silent="1"; w.click(); delete w.dataset.silent; $("#askQ").value=""; $("#askOut").innerHTML=""; window.scrollTo({top:0,behavior:"smooth"}); }
 $("#btnHome").addEventListener("click",goHome);
 document.querySelectorAll("input[name=vtype]").forEach(i=>i.addEventListener("change",renderVendors));
 document.querySelector("header.top .brand").addEventListener("click",goHome);
