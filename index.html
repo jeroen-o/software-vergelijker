@@ -1163,8 +1163,10 @@ function renderOverlap(){
   const hidden=DATA.vendors.filter(v=>!V.includes(v));
   $("#ovMsg").textContent=`${V.length} pakketten gericht op ${need.map(d=>DG_LABEL[d].toLowerCase()).join(" en ")}.${hidden.length?" Niet getoond: "+hidden.map(v=>v.naam).join(", ")+".":""}`;
   if(ovSel && !(V.some(v=>v.id===ovSel[0])&&V.some(v=>v.id===ovSel[1]))) ovSel=null;
-  if(!ovSel && V.length>1){ // standaard: paar met de hoogste overlap
-    let best=[-1];V.forEach((a,i)=>V.slice(i+1).forEach(b=>{const o=ovPair(a,b); if(o>best[0]) best=[o,a.id,b.id];})); ovSel=[best[1],best[2]];
+  if(!ovSel && V.length>1){ // standaard: eBlinqx met het pakket dat er het meest op lijkt
+    const e=V.find(v=>v.id==="eblinqx");
+    let best=[-1];V.forEach((a,i)=>V.slice(i+1).forEach(b=>{ if(e&&a!==e&&b!==e) return; const o=ovPair(a,b); if(o>best[0]) best=[o,a.id,b.id];}));
+    ovSel = e ? (best[1]==="eblinqx"?[best[1],best[2]]:[best[2],best[1]]) : [best[1],best[2]];
   }
   const all=[];V.forEach((a,i)=>V.slice(i+1).forEach(b=>all.push(Math.round(ovPair(a,b)*100))));
   const lo=Math.min(...all), hi=Math.max(...all), k=p=>hi>lo?(p-lo)/(hi-lo):1;
