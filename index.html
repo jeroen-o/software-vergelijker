@@ -205,7 +205,7 @@ select,input[type=search]{font:inherit;padding:7px 10px;border-radius:8px;border
 .pchip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:inherit;text-decoration:none;background:var(--card)}#platGrid a.pchip,#platGrid a.pchip:visited{color:var(--text)!important}a.pchip:hover{border-color:var(--accent)}.pchip.is-off{opacity:.55}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}.dot-ja{background:var(--ja)}.dot-deels{background:var(--deels)}.dot-onb{background:var(--onb)}
 .plink{margin-top:auto;padding-top:6px;font-size:12.5px}.vcard{scroll-margin-top:calc(var(--hdrH,90px) + 12px)}.vcard.flash{box-shadow:0 0 0 3px var(--accent)}
-#matrix .mx-plat{display:inline-flex;align-items:center;gap:8px;color:var(--text)!important;text-decoration:none}.mx-plat:hover{text-decoration:underline}.mx-logo{display:inline-flex;align-items:center;justify-content:center;width:64px;height:26px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 4px;flex:none}.mx-logo img{max-width:100%;max-height:100%;object-fit:contain}.mx-logo-dark{background:#454d5b;border-color:#454d5b}
+#matrix .mx-plat,#cmpTable .mx-plat{display:inline-flex;align-items:center;gap:8px;color:var(--text)!important;text-decoration:none}.mx-plat:hover{text-decoration:underline}.mx-logo{display:inline-flex;align-items:center;justify-content:center;width:64px;height:26px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 4px;flex:none}.mx-logo img{max-width:100%;max-height:100%;object-fit:contain}.mx-logo-dark{background:#454d5b;border-color:#454d5b}
 .vtype{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
 .vtype-lab{font-weight:600;font-size:14px;margin-right:4px}
 .vtype label{display:flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13.5px;cursor:pointer}
@@ -1177,7 +1177,7 @@ const state = {
   weights: Object.fromEntries(DATA.categories.map(c=>[c.id,c.gewicht])),
   targets: new Set(),
   onb: "zero",
-  compare: new Set(["eblinqx","anva"])
+  compare: new Set(["eblinqx","assu"])
 };
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1325,8 +1325,8 @@ function renderCompareTable(){
   h+=`<tr><td>Leverancier</td>${V.map(v=>`<td>${esc(v.leverancier)}</td>`).join("")}</tr>`;
   const PL=["aplaza","time","hdn"];
   FEIT.filter(([k])=>!PL.includes(k)).forEach(([k,l])=>{ h+=`<tr><td>${l}</td>${V.map(v=>`<td>${esc(feit(v,k))}</td>`).join("")}</tr>`; });
-  h+=`<tr class="cat"><td>Partnerlijsten <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Vermelding op de officiële partnerlijst van de organisatie zelf. Telt niet mee in de score; een pakket kan ook via een partner gekoppeld zijn.</span></span></td>${V.map(()=>`<td>–</td>`).join("")}</tr>`;
-  FROW_DEF.forEach(([k,l])=>{ h+=`<tr><td>${esc(l)}</td>${V.map(v=>{const c=factCls(v,k);return `<td><span class="v v-${c}">${FACT_LBL[c]}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(feit(v,k))}</div></td>`}).join("")}</tr>`; });
+  h+=`<tr class="cat"><td>Ketenplatforms (partnerlijsten) <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Vermelding op de officiële partnerlijst van de organisatie zelf. Telt niet mee in de score; een pakket kan ook via een partner gekoppeld zijn.</span></span></td>${V.map(()=>`<td>–</td>`).join("")}</tr>`;
+  FROW_DEF.forEach(([k,l])=>{ h+=`<tr><td>${platLabel(k,l)}</td>${V.map(v=>{const c=factCls(v,k);return `<td><span class="v v-${c}">${FACT_LBL[c]}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(feit(v,k))}</div></td>`}).join("")}</tr>`; });
   DATA.categories.forEach(c=>{
     h+=`<tr class="cat"><td>${esc(c.naam)} ${catTip(c)}</td>${V.map(v=>{const r=catScore(v,c);return `<td>${r.scored?fmtPct(r.score*100):"–"}</td>`}).join("")}</tr>`;
     c.items.forEach(([id,l])=>{
