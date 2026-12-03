@@ -300,7 +300,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
     <form id="askForm" role="search" onsubmit="return false">
       <label for="askQ" class="ask-lab">Stel een vraag over de pakketten</label>
       <div class="ask-row">
-        <input id="askQ" type="search" autocomplete="off" placeholder="Bijv. Welke pakketten koppelen met Ockto?">
+        <input id="askQ" type="search" autocomplete="off" placeholder="Bijv. Welke pakketten koppelen met HDN, Aplaza of Solera?">
         <button type="submit" class="btn-primary" id="askGo">Zoek</button>
       </div>
       <div class="ask-ex" id="askEx"></div>
@@ -1797,7 +1797,7 @@ function answer(raw){
   out.innerHTML = (html||`<p style="font-size:13.5px">Geen antwoord gevonden. Probeer een pakketnaam (bijv. ‘Assu’) of een functie (bijv. ‘telefonie’, ‘klantportaal’, ‘ISO’, ‘Ockto’).</p>`) +
     `<p class="ans-foot">Antwoorden komen rechtstreeks uit de gegevens op deze pagina (openbare bronnen, peildatum ${esc(DATA.peildatum)}). Er wordt geen AI of externe dienst gebruikt. ‘Onbekend’ betekent niet openbaar gevonden — vraag het na bij de leverancier.</p>`;
 }
-const ASK_EX=["Welke pakketten koppelen met Ockto?","Heeft Assu telefonie?","Wie is ISO 27001-gecertificeerd?","Welke CRM’s hebben een app voor adviseurs?","Sterke punten van eBlinqx","Hoeveel medewerkers heeft GetMore?","Koppeling met Adviesbox bij Accelerate en DossierData"];
+const ASK_EX=["Welke pakketten koppelen met HDN, Aplaza of Solera?","Welke pakketten koppelen met Ockto?","Heeft Assu telefonie?","Wie is ISO 27001-gecertificeerd?","Welke CRM’s hebben een app voor adviseurs?","Sterke punten van eBlinqx","Hoeveel medewerkers heeft GetMore?","Koppeling met Adviesbox bij Accelerate en DossierData"];
 $("#askEx").innerHTML=ASK_EX.map(t=>`<button type="button">${esc(t)}</button>`).join("");
 $("#askEx").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; $("#askQ").value=b.textContent; answer(b.textContent); });
 $("#askForm").addEventListener("submit",()=>answer($("#askQ").value));
