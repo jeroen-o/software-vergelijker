@@ -188,7 +188,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   </section>
 
   <section class="panel" id="p-compare" role="tabpanel">
-    <p class="muted">Kies 2 of 3 pakketten.</p>
+    <p class="muted" id="cmpMsg">Kies 2 of 3 pakketten.</p>
     <div class="cmp-select" id="cmpSelect"></div>
     <div class="tbl-wrap"><table id="cmpTable"></table></div>
   </section>
@@ -466,7 +466,7 @@ function renderMatrix(){
 function renderCompare(){
   $("#cmpSelect").innerHTML = DATA.vendors.map(v=>`<label><input type="checkbox" value="${v.id}" ${state.compare.has(v.id)?"checked":""}> ${esc(v.naam)}</label>`).join("");
   $("#cmpSelect").querySelectorAll("input").forEach(inp=>inp.addEventListener("change",e=>{
-    if(e.target.checked){ if(state.compare.size>=3){ e.target.checked=false; alert("Maximaal 3 pakketten tegelijk."); return; } state.compare.add(e.target.value); }
+    if(e.target.checked){ if(state.compare.size>=3){ e.target.checked=false; $("#cmpMsg").textContent="Maximaal 3 pakketten tegelijk: vink eerst een pakket uit."; return; } $("#cmpMsg").textContent="Kies 2 of 3 pakketten."; state.compare.add(e.target.value); }
     else state.compare.delete(e.target.value);
     renderCompareTable();
   }));
