@@ -198,23 +198,25 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
           </select>
         </fieldset>
         <p class="muted" style="font-size:12px;margin:-6px 0 12px">Alle eisen staan standaard aan. Vink uit wat uw kantoor niet nodig heeft.</p>
-        <fieldset><legend>Adviespakket</legend>
-          <label for="wz-adv" class="muted" style="font-size:12.5px;margin:0">Welk adviespakket gebruikt u? De koppeling wordt een moet-eis.</label>
+        <fieldset><legend>Adviespakketten</legend>
+          <label for="wz-adv" class="muted" style="font-size:12.5px;margin:0">Welk hypotheekadviespakket gebruikt u?</label>
           <select id="wz-adv" name="adv" style="width:100%;margin-top:4px">
             <option value="" selected>Geen / maakt niet uit</option>
-            <optgroup label="Hypotheekadvies">
-              <option value="kopAdviesbox">Adviesbox</option>
-              <option value="kopFiglo">Figlo</option>
-              <option value="kopFindesk">Findesk</option>
-              <option value="kopHypact">Hypact Advisor</option>
-              <option value="kopFastlane">eBlinqx Hypotheekadvies (Fastlane)</option>
-            </optgroup>
-            <optgroup label="Schadeadvies / premievergelijking">
-              <option value="kopMytp">MyTP (Premievergelijk)</option>
-              <option value="kopRolls">Rolls</option>
-            </optgroup>
+            <option value="kopAdviesbox">Adviesbox</option>
+            <option value="kopFastlane">eBlinqx Hypotheekadvies (Fastlane)</option>
+            <option value="kopFiglo">Figlo</option>
+            <option value="kopFindesk">Findesk</option>
+            <option value="kopHypact">Hypact Advisor</option>
           </select>
           <div class="miss" id="wz-adv-miss" style="margin-left:0;margin-top:6px"></div>
+          <label for="wz-adv2" class="muted" style="font-size:12.5px;margin:10px 0 0">Welk schadeadvies- of vergelijkingspakket gebruikt u?</label>
+          <select id="wz-adv2" name="adv2" style="width:100%;margin-top:4px">
+            <option value="" selected>Geen / maakt niet uit</option>
+            <option value="kopMytp">MyTP (Premievergelijk)</option>
+            <option value="kopRolls">Rolls</option>
+          </select>
+          <div class="miss" id="wz-adv2-miss" style="margin-left:0;margin-top:6px"></div>
+          <p class="muted" style="font-size:12px;margin:6px 0 0">De koppeling met het gekozen pakket telt als moet-eis.</p>
         </fieldset>
         <fieldset><legend>Moet-eisen</legend>
           <label><input type="checkbox" name="req" value="techSaas" id="wz-saas"> Volledig in de cloud</label>
@@ -893,7 +895,8 @@ function renderWizard(){
   const dg=TYPE_DG[type];
   const size=+$("#wz-size").value;
   const req=[...f.querySelectorAll('input[name=req]:checked')].map(i=>i.value);
-  const adv=$("#wz-adv").value; if(adv) req.push(adv);
+  const adv=$("#wz-adv").value, adv2=$("#wz-adv2").value;
+  if(adv) req.push(adv); if(adv2) req.push(adv2);
   if(size<=5) req.unshift("techSmall");
   if(size>25) req.unshift("techLarge");
   let rows=DATA.vendors.map(v=>{
@@ -925,6 +928,7 @@ function renderWizard(){
     m.style.opacity = inp.checked ? 1 : .5;
   });
   $("#wz-adv-miss").innerHTML = adv ? missHtml(adv) : "";
+  $("#wz-adv2-miss").innerHTML = adv2 ? missHtml(adv2) : "";
   const nOut=rows.filter(r=>r.fails).length;
   $("#wizSum").innerHTML = n ? `${n} eis${n>1?"en":""} geselecteerd · ${rows.length-nOut} pakketten voldoen zonder harde “nee”${nOut?` · ${nOut} pakket${nOut>1?"ten vallen":" valt"} af op een moet-eis (grijs)`:""}` : "Selecteer links wat uw kantoor nodig heeft. Zonder eisen ziet u de algemene ranglijst.";
   $("#wizResult").innerHTML = rows.map((r,i)=>`
