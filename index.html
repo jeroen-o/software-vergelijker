@@ -362,7 +362,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
           <label><input type="checkbox" name="req" value="compIsae" id="wz-isae"> ISAE 3402-verklaring (type II) <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Rapport van een accountant die de beheersmaatregelen van de leverancier zelf over een periode heeft getoetst (type II). Een rapport van alleen de hostingpartij telt niet. Vaak alleen op aanvraag beschikbaar, dus ‘onbekend’ betekent niet dat het ontbreekt.</span></span></label>
           <label><input type="checkbox" name="req" value="supTel" id="wz-tel"> Telefonische helpdesk <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">De leverancier is telefonisch bereikbaar voor vragen en storingen.</span></span></label>
         </fieldset>
-        <button type="button" id="wizReset">Wis keuzes</button> <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Zet alle keuzes terug naar de standaard: alle moet-eisen aan, geen adviespakket gekozen.</span></span>
+        <button type="button" id="wizReset">Wis keuzes</button> <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Zet alle keuzes terug naar de standaard: alle moet-eisen aan, geen adviespakket gekozen. Het gekozen type kantoor blijft staan.</span></span>
       </form>
       <div>
         <div class="wiz-sum" id="wizSum"></div>
@@ -1266,7 +1266,7 @@ function renderMatrix(){
   const hid=DATA.vendors.filter(v=>!V.includes(v));
   $("#mtypeMsg").textContent = mt ? `${V.length} pakketten gericht op ${need.map(d=>DG_LABEL[d].toLowerCase()).join(" en ")}.${hid.length?" Niet getoond: "+hid.map(v=>v.naam).join(", ")+".":""}` : "";
   let h=`<thead><tr><th>Criterium</th>${V.map(v=>`<th style="text-align:center">${esc(v.naam)}</th>`).join("")}</tr></thead><tbody>`;
-  const FROWS=[["aplaza","Aplaza-partner (partnerlijst aplaza.nl)"]].filter(([k,l])=>!catSel&&(!q||l.toLowerCase().includes(q)||"aplaza partner".includes(q))&&(!diff||new Set(V.map(v=>factCls(v,k))).size>1));
+  const FROWS=[["aplaza","Aplaza-partner (partnerlijst aplaza.nl)"],["time","Solera TIME-partner (solera.nl/time)"],["hdn","HDN-lijst: softwarepakket intermediair (hdn.nl)"]].filter(([k,l])=>!catSel&&(!q||l.toLowerCase().includes(q)||"partnerlijst partner".includes(q))&&(!diff||new Set(V.map(v=>factCls(v,k))).size>1));
   if(FROWS.length){
     h+=`<tr class="cat"><td>Partnerlijsten <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Vermelding op de officiële partnerlijst van de organisatie zelf. Telt niet mee in de score; een pakket kan ook via een partner gekoppeld zijn.</span></span></td>${V.map(()=>`<td class="val">–</td>`).join("")}</tr>`;
     FROWS.forEach(([k,l])=>{ h+=`<tr><td>${esc(l)}</td>${V.map(v=>{const c=factCls(v,k);return `<td class="val"><span class="v v-${c}" title="${esc(feit(v,k))}">${FACT_LBL[c]}</span></td>`}).join("")}</tr>`; });
@@ -1524,7 +1524,7 @@ function placeTip(i){
 ["mouseover","focusin","click"].forEach(ev=>document.addEventListener(ev,e=>{ const i=e.target.closest&&e.target.closest(".info"); if(i) requestAnimationFrame(()=>placeTip(i)); }));
 addEventListener("scroll",()=>document.querySelectorAll(".info.open,.info:hover,.info:focus").forEach(placeTip),true);
 addEventListener("resize",()=>document.querySelectorAll(".info.open,.info:hover,.info:focus").forEach(placeTip));
-$("#wizReset").addEventListener("click",()=>{ $("#wizForm").reset(); applyTypeDefaults(); renderWizard(); });
+$("#wizReset").addEventListener("click",()=>{ const t=OFFICE; $("#wizForm").reset(); const r=$("#wizForm").querySelector(`input[name=type][value="${t}"]`); if(r) r.checked=true; applyTypeDefaults(); renderWizard(); const b=$("#wizReset"); b.textContent="Keuzes gewist ✓"; clearTimeout(b._t); b._t=setTimeout(()=>b.textContent="Wis keuzes",1500); });
 
 
 /* Overlap */
