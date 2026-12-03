@@ -181,10 +181,10 @@ section.panel.active{display:block}
 .cat-detail ul{margin:0;padding-left:0;list-style:none}
 .cat-detail li{margin:6px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
 .cat-detail li .ans-note{grid-column:2}
-.tbl-wrap{overflow-x:auto;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+.tbl-wrap{overflow:auto;max-height:calc(100vh - var(--hdrH,90px) - 24px);overscroll-behavior:contain;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
 table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-thead th{position:sticky;top:0;background:var(--navy);color:#fff;font-weight:600;z-index:1}
+thead th{position:sticky;top:0;background:var(--navy);color:#fff;font-weight:600;z-index:2;box-shadow:0 2px 0 var(--accent)}
 thead th:first-child{min-width:240px}
 tr.cat td{background:var(--onb-bg);font-weight:700;color:var(--text)}
 td.val{text-align:center;white-space:nowrap}
@@ -1694,6 +1694,10 @@ $("#askEx").addEventListener("click",e=>{ const b=e.target.closest("button"); if
 $("#askForm").addEventListener("submit",()=>answer($("#askQ").value));
 $("#askQ").addEventListener("search",()=>{ if(!$("#askQ").value) answer(""); });
 
+
+/* Hoogte sticky header voor tabelkoppen */
+function setHdrH(){ const h=document.querySelector("header.top"); if(h) document.documentElement.style.setProperty("--hdrH", h.offsetHeight+"px"); }
+addEventListener("resize", setHdrH); addEventListener("load", setHdrH); setHdrH();
 </script>
 </body>
 </html>
