@@ -231,10 +231,10 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
       </aside>
       <div>
         <div class="toolbar">
-          <label>“Onbekend” telt als <select id="optOnb"><option value="skip">niet meegeteld</option><option value="zero">0% (streng)</option><option value="half">50%</option></select></label>
+          <label>“Onbekend” telt als <select id="optOnb"><option value="zero" selected>0% (standaard)</option><option value="skip">niet meegeteld</option><option value="half">50%</option></select></label>
         </div>
         <div class="ranking" id="ranking"></div>
-        <p class="muted" style="font-size:12.5px;margin-top:12px">Score = gewogen gemiddelde over de onderdelen (ja = 100%, deels = 50%, nee = 0%). Standaard tellen criteria zonder openbare informatie niet mee, zodat leveranciers met weinig online documentatie niet onterecht laag scoren. “Dekking” = aandeel criteria waarover informatie is gevonden: hoe lager, hoe onzekerder de score. Kies “0% (streng)” om onbekend als afwezig te behandelen.</p>
+        <p class="muted" style="font-size:12.5px;margin-top:12px">Score = gewogen gemiddelde over de onderdelen (ja = 100%, deels = 50%, nee = 0%). Standaard telt een criterium zonder openbare informatie als 0%: wat niet aantoonbaar is, levert geen punten op. Kies “niet meegeteld” om alleen naar de bekende criteria te kijken; let dan op de dekking (aandeel criteria waarover informatie is gevonden).</p>
       </div>
     </div>
   </section>
@@ -266,7 +266,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
       <h3>Methode</h3>
       <ul style="margin:0;padding-left:18px;font-size:13.5px">
         <li>Per criterium: <b>ja</b> (aantoonbaar aanwezig), <b>deels</b> (beperkt, via partner of add-on), <b>nee</b> (aantoonbaar afwezig), <b>onbekend</b> (geen openbare informatie).</li>
-        <li>Onderdeelscore = gemiddelde van de bekende criteria (instelbaar); totaalscore = gewogen gemiddelde van de onderdelen. Altijd lezen in combinatie met de dekking.</li>
+        <li>Onderdeelscore = gemiddelde van alle criteria, waarbij “onbekend” standaard als 0% telt (instelbaar); totaalscore = gewogen gemiddelde van de onderdelen. Altijd lezen in combinatie met de dekking.</li>
         <li>Bronnen: websites, brochures en handleidingen van leveranciers en partners. Geen betaalde plaatsingen.</li>
         <li>De gegevens staan in het <code>DATA</code>-blok bovenin het script en zijn eenvoudig bij te werken.</li>
       </ul>
@@ -482,7 +482,7 @@ const VAL = { ja:1, deels:.5, nee:0 };
 const state = {
   weights: Object.fromEntries(DATA.categories.map(c=>[c.id,c.gewicht])),
   targets: new Set(),
-  onb: "skip",
+  onb: "zero",
   compare: new Set(DATA.vendors.slice(-2).map(v=>v.id))
 };
 const $ = s=>document.querySelector(s);
