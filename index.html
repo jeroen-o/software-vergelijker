@@ -126,6 +126,10 @@ td.val{text-align:center;white-space:nowrap}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .toolbar label{font-size:13.5px;display:flex;gap:6px;align-items:center}
 select,input[type=search]{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.vtype{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.vtype-lab{font-weight:600;font-size:14px;margin-right:4px}
+.vtype label{display:flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13.5px;cursor:pointer}
+.vtype label:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .vcard h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .vcard .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
@@ -338,6 +342,15 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
 
   <section class="panel" id="p-vendors" role="tabpanel">
     <header class="page-head"><h2>Leveranciers</h2><p>Profiel per leverancier: kerncijfers, certificering, sterke punten, aandachtspunten en bronnen.</p></header>
+    <div class="vtype" role="radiogroup" aria-label="Type kantoor">
+      <span class="vtype-lab">Type kantoor:</span>
+      <label><input type="radio" name="vtype" value=""> Alle</label>
+      <label><input type="radio" name="vtype" value="hyp" checked> Hypotheekkantoor</label>
+      <label><input type="radio" name="vtype" value="ass"> Assurantiekantoor</label>
+      <label><input type="radio" name="vtype" value="beide"> Hypotheek- &amp; assurantiekantoor</label>
+      <label><input type="radio" name="vtype" value="volm"> Volmachtkantoor</label>
+    </div>
+    <p class="muted" id="vtypeMsg" style="font-size:13px;margin:0 0 12px"></p>
     <div class="cards" id="vendorCards"></div>
   </section>
 
@@ -901,7 +914,12 @@ function feitenHtml(v){
 }
 /* Leveranciers */
 function renderVendors(){
-  $("#vendorCards").innerHTML = DATA.vendors.map(v=>{
+  const vt=(document.querySelector('input[name=vtype]:checked')||{}).value||"";
+  const need=vt?TYPE_DG[vt]:[];
+  const shown=DATA.vendors.filter(v=>need.every(d=>v.doelgroep.includes(d)));
+  const hidden=DATA.vendors.filter(v=>!shown.includes(v));
+  $("#vtypeMsg").textContent = vt ? `${shown.length} pakket${shown.length===1?"":"ten"} gericht op ${need.map(d=>DG_LABEL[d].toLowerCase()).join(" en ")}.${hidden.length?" Niet getoond: "+hidden.map(v=>v.naam).join(", ")+".":""}` : "";
+  $("#vendorCards").innerHTML = shown.map(v=>{
     const t=totalScore(v);
     const dg=v.doelgroep.length? v.doelgroep.map(x=>DATA.targets[x]).join(", "):"onbekend";
     return `<article class="card vcard">
@@ -964,6 +982,7 @@ $("#optOnb").addEventListener("change",e=>{ state.onb=e.target.value; renderAll(
 $("#btnPrint").addEventListener("click",printReport);
 function goHome(){ document.querySelector('.tab[data-tab="wizard"]').click(); $("#askQ").value=""; $("#askOut").innerHTML=""; window.scrollTo({top:0,behavior:"smooth"}); }
 $("#btnHome").addEventListener("click",goHome);
+document.querySelectorAll("input[name=vtype]").forEach(i=>i.addEventListener("change",renderVendors));
 document.querySelector("header.top .brand").addEventListener("click",goHome);
 $("#btnTheme").addEventListener("click",()=>{
   const r=document.documentElement, dark = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
