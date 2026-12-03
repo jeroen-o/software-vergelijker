@@ -11,7 +11,7 @@
 <style>
 :root{
   --navy:#0b2a4a; --navy-2:#14406b; --accent:#f28c00; --accent-2:#ffb347;
-  --seq:#1f5f9e; --seq-ink:#fff; --bg:#f4f6f9; --card:#ffffff; --text:#1b2633; --muted:#5d6b7a; --line:#dde3ea;
+  --seq:#1f5f9e; --seq-ink:#fff; --s1:#e07b00; --s2:#1f5f9e; --s3:#2a9d8f; --bg:#f4f6f9; --card:#ffffff; --text:#1b2633; --muted:#5d6b7a; --line:#dde3ea;
   --ja:#1f8a4c; --ja-bg:#e3f4ea; --deels:#b26b00; --deels-bg:#fff1dc;
   --nee:#b3261e; --nee-bg:#fbe5e3; --onb:#6b7785; --onb-bg:#eef1f4;
   --radius:10px; --shadow:0 1px 3px rgba(11,42,74,.08),0 4px 14px rgba(11,42,74,.06);
@@ -19,14 +19,14 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --navy:#0d2238; --navy-2:#1b3d61; --accent:#ff9d1f; --accent-2:#ffbf66;
-    --seq:#5aa3e6; --seq-ink:#0b1520; --bg:#0f1720; --card:#17212c; --text:#e6ecf2; --muted:#9aa8b6; --line:#2a3846;
+    --seq:#5aa3e6; --seq-ink:#0b1520; --s1:#e3800c; --s2:#5c8ee6; --s3:#26a896; --bg:#0f1720; --card:#17212c; --text:#e6ecf2; --muted:#9aa8b6; --line:#2a3846;
     --ja:#5fd08f; --ja-bg:#163526; --deels:#ffc069; --deels-bg:#3a2a10;
     --nee:#ff8a80; --nee-bg:#3d1a18; --onb:#a3afbb; --onb-bg:#243140;
   }
 }
 :root[data-theme="dark"]{
   --navy:#0d2238; --navy-2:#1b3d61; --accent:#ff9d1f; --accent-2:#ffbf66;
-  --seq:#5aa3e6; --seq-ink:#0b1520; --bg:#0f1720; --card:#17212c; --text:#e6ecf2; --muted:#9aa8b6; --line:#2a3846;
+  --seq:#5aa3e6; --seq-ink:#0b1520; --s1:#e3800c; --s2:#5c8ee6; --s3:#26a896; --bg:#0f1720; --card:#17212c; --text:#e6ecf2; --muted:#9aa8b6; --line:#2a3846;
   --ja:#5fd08f; --ja-bg:#163526; --deels:#ffc069; --deels-bg:#3a2a10;
   --nee:#ff8a80; --nee-bg:#3d1a18; --onb:#a3afbb; --onb-bg:#243140;
 }
@@ -88,7 +88,7 @@ header.top .tab:hover{color:#fff}
 header.top .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--accent)}
 @media (max-width:1300px){header.top .brand p{display:block}header.top .wrap{flex-wrap:wrap}header.top .top-actions{flex:1 1 100%;flex-wrap:nowrap;min-width:0}header.top .tabs{flex:1 1 auto;overflow-x:auto}}
 @media (max-width:600px){header.top .tab{padding:6px 8px;font-size:13px}}
-.ov-grid{display:grid;grid-template-columns:minmax(0,auto) minmax(300px,1fr);gap:16px;align-items:start}
+.ov-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:16px;align-items:start}
 @media (max-width:900px){.ov-grid{grid-template-columns:minmax(0,1fr)}}
 .ov-grid .card h3{display:flex;align-items:center;gap:6px;position:relative}
 .ov-tbl{border-collapse:separate;border-spacing:2px;font-size:12.5px;width:auto;min-width:0}
@@ -102,6 +102,27 @@ header.top .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--accen
 .ov-tbl td button:hover,.ov-tbl td button:focus-visible,.ov-tbl td button.sel{outline:2px solid var(--accent);outline-offset:1px}
 .ov-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:10px}
 .ov-ramp{width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--seq) 12%,var(--card)),var(--seq));border:1px solid var(--line)}
+.ov-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.ov-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.ov-chip i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.ov-chip[aria-pressed="true"]{border-color:var(--text);font-weight:600}
+.ov-chip:disabled{opacity:.45;cursor:not-allowed}
+.ov-radar{position:relative;max-width:680px;margin:0 auto}
+.ov-radar svg{width:100%;height:auto;display:block;overflow:visible}
+.ov-radar .grid{fill:none;stroke:var(--line);stroke-width:1}
+.ov-radar .axis{stroke:var(--line);stroke-width:1}
+.ov-radar .ring-lab{fill:var(--muted);font-size:12px}
+.ov-radar .ax-lab{fill:var(--text);font-size:15px;font-weight:600}
+.ov-radar .poly{stroke-width:2;stroke-linejoin:round}
+.ov-radar .dot{stroke:var(--card);stroke-width:2}
+.ov-radar .hit{fill:transparent;cursor:pointer}
+.ov-tip{position:absolute;pointer-events:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.18);white-space:nowrap;display:none;z-index:5}
+.ov-key{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13px;margin:4px 0 8px}
+.ov-key span{display:inline-flex;align-items:center;gap:6px}
+.ov-key i{width:14px;height:4px;border-radius:2px}
+.ov-tblview summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.ov-tblview table{min-width:0;font-size:12.5px}
+.ov-tblview th,.ov-tblview td{padding:5px 8px}
 .ov-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}
 .ov-cols ul{margin:4px 0 0;padding-left:18px}
 .ov-cols h4{margin:0;font-size:13.5px}
@@ -109,7 +130,7 @@ header.top .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--accen
 .ov-uniq article{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px}
 .ov-uniq h4{margin:0 0 4px;font-size:14px}
 .ov-uniq ul{margin:4px 0 0;padding-left:18px}
-@media (max-width:600px){.ov-tbl td button{width:38px;height:34px;font-size:11.5px}.ov-cols{grid-template-columns:1fr}}
+@media (max-width:600px){.ov-radar .ax-lab{font-size:21px}.ov-radar .ring-lab{font-size:15px}.ov-radar .dot{r:6}.ov-tbl td button{width:38px;height:34px;font-size:11.5px}.ov-cols{grid-template-columns:1fr}}
 #btnMenu{display:none}
 @media (max-width:600px){
   #btnMenu{display:inline-flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;justify-content:flex-start;overflow:hidden;white-space:nowrap}
@@ -388,7 +409,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   </section>
 
   <section class="panel" id="p-overlap" role="tabpanel">
-    <header class="page-head"><h2>Overlap</h2><p>Hoeveel functies delen de pakketten met elkaar? Kies uw type kantoor; klik op een vak voor de verschillen tussen twee pakketten.</p></header>
+    <header class="page-head"><h2>Overlap</h2><p>Hoe overlappen de pakketten per onderdeel? Kies uw type kantoor en 2 of 3 pakketten; rechts staan de functies waarin ze verschillen.</p></header>
     <p class="notice own-note"><strong>Let op:</strong> eBlinqx, Online Pro, Adviesbox, eBlinqx Hypotheekadvies en MyTP zijn van Blinqx, net als De Nationale Hypotheekbond. <a href="#eigendom">Zie toelichting onderaan</a>.</p>
     <div class="vtype" role="radiogroup" aria-label="Type kantoor">
       <span class="vtype-lab">Wat voor kantoor bent u?</span>
@@ -400,9 +421,12 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
     <p class="muted" id="ovMsg" style="font-size:13px;margin:0 0 12px"></p>
     <div class="ov-grid">
       <div class="card">
-        <h3>Gedeelde functies per paar <span class="info" tabindex="0" role="button" aria-label="Uitleg overlap"><span class="tip" role="tooltip">Overlap = gedeelde functies ÷ functies die minstens één van beide heeft (ja = 1, deels = ½; nee en onbekend tellen als afwezig). 100% = beide pakketten hebben precies dezelfde functies. Een hoge overlap zegt niets over kwaliteit; alleen dat de pakketten elkaar functioneel vervangen.</span></span></h3>
-        <div class="tbl-wrap" style="box-shadow:none"><table class="ov-tbl" id="ovTable"></table></div>
-        <div class="ov-legend" aria-hidden="true"><span id="ovMin"></span><span class="ov-ramp"></span><span id="ovMax"></span><span>overlap (kleur geschaald van laagste naar hoogste in deze selectie)</span></div>
+        <h3>Profiel per onderdeel <span class="info" tabindex="0" role="button" aria-label="Uitleg profiel"><span class="tip" role="tooltip">Per onderdeel het percentage criteria dat het pakket aantoonbaar heeft (ja = 1, deels = ½, nee = 0; onbekend volgens de instelling bij de Ranglijst, standaard 0). Dezelfde onderdeelscores als in de Ranglijst. Waar de vlakken samenvallen, overlappen de pakketten; waar één vlak uitsteekt, onderscheidt dat pakket zich. Overlap-% = gedeelde functies ÷ functies die minstens één van beide heeft.</span></span></h3>
+        <p class="muted" style="font-size:13px;margin:0 0 8px">Kies 2 of 3 pakketten om over elkaar te leggen.</p>
+        <div class="ov-chips" id="ovChips" role="group" aria-label="Pakketten in het diagram"></div>
+        <div class="ov-radar" id="ovRadar"></div>
+        <div class="ov-key" id="ovKey"></div>
+        <details class="ov-tblview"><summary>Toon als tabel</summary><div class="tbl-wrap" style="box-shadow:none"><table id="ovTable"></table></div></details>
       </div>
       <div class="card" id="ovDetail" aria-live="polite"></div>
     </div>
@@ -1193,37 +1217,60 @@ const OV_PTS={ja:1,deels:.5};
 const ALL_ITEMS=()=>DATA.categories.flatMap(c=>c.items.map(([id,l])=>({id,l,cat:c.kort})));
 const ovPts=(v,id)=>OV_PTS[val(v,id)]||0;
 function ovPair(a,b){ let mn=0,mx=0; ALL_ITEMS().forEach(i=>{const x=ovPts(a,i.id),y=ovPts(b,i.id); mn+=Math.min(x,y); mx+=Math.max(x,y);}); return mx?mn/mx:0; }
-let ovSel=null;
+let ovSel=null; // [{id,slot}] max 3; kleur hoort bij het pakket (slot), niet bij de volgorde
 function ovVendors(){ const t=(document.querySelector('input[name=otype]:checked')||{}).value||"hyp"; const need=TYPE_DG[t]; return {t,need,V:DATA.vendors.filter(v=>need.every(d=>v.doelgroep.includes(d)))}; }
+const ovV=id=>DATA.vendors.find(v=>v.id===id);
 function renderOverlap(){
   const {need,V}=ovVendors();
   const hidden=DATA.vendors.filter(v=>!V.includes(v));
   $("#ovMsg").textContent=`${V.length} pakketten gericht op ${need.map(d=>DG_LABEL[d].toLowerCase()).join(" en ")}.${hidden.length?" Niet getoond: "+hidden.map(v=>v.naam).join(", ")+".":""}`;
-  if(ovSel && !(V.some(v=>v.id===ovSel[0])&&V.some(v=>v.id===ovSel[1]))) ovSel=null;
-  if(!ovSel && V.length>1){ // standaard: eBlinqx met het pakket dat er het meest op lijkt
-    const e=V.find(v=>v.id==="eblinqx");
-    let best=[-1];V.forEach((a,i)=>V.slice(i+1).forEach(b=>{ if(e&&a!==e&&b!==e) return; const o=ovPair(a,b); if(o>best[0]) best=[o,a.id,b.id];}));
-    ovSel = e ? (best[1]==="eblinqx"?[best[1],best[2]]:[best[2],best[1]]) : [best[1],best[2]];
+  if(ovSel) ovSel=ovSel.filter(x=>V.some(v=>v.id===x.id));
+  if(!ovSel || ovSel.length<2){ // standaard: eBlinqx met het pakket dat er het meest op lijkt
+    const e=V.find(v=>v.id==="eblinqx")||V[0];
+    let best=null,bo=-1; V.forEach(v=>{ if(v===e) return; const o=ovPair(e,v); if(o>bo){bo=o;best=v;} });
+    ovSel = best ? [{id:e.id,slot:1},{id:best.id,slot:2}] : (e?[{id:e.id,slot:1}]:[]);
   }
-  const all=[];V.forEach((a,i)=>V.slice(i+1).forEach(b=>all.push(Math.round(ovPair(a,b)*100))));
-  const lo=Math.min(...all), hi=Math.max(...all), k=p=>hi>lo?(p-lo)/(hi-lo):1;
-  $("#ovMin").textContent=all.length?fmtPct(lo):""; $("#ovMax").textContent=all.length?fmtPct(hi):"";
-  $("#ovTable").innerHTML=`<thead><tr><th></th>${V.map(v=>`<th scope="col"><span>${esc(v.naam)}</span></th>`).join("")}</tr></thead><tbody>${V.map(a=>`<tr><th scope="row">${esc(a.naam)}</th>${V.map(b=>{
-    if(a===b) return `<td><button type="button" class="self" disabled aria-label="${esc(a.naam)}">–</button></td>`;
-    const o=ovPair(a,b), p=Math.round(o*100), sel=ovSel&&ovSel.includes(a.id)&&ovSel.includes(b.id);
-    return `<td><button type="button" data-a="${a.id}" data-b="${b.id}" class="${k(p)>=.5?"dark":""} ${sel?"sel":""}" style="background:color-mix(in srgb,var(--seq) ${Math.round(12+k(p)*88)}%,var(--card))" title="${esc(a.naam)} en ${esc(b.naam)}: ${fmtPct(p)} overlap" aria-label="${esc(a.naam)} en ${esc(b.naam)}: ${fmtPct(p)} overlap">${fmtPct(p)}</button></td>`;}).join("")}</tr>`).join("")}</tbody>`;
-  renderOvDetail(V); renderOvUniq(V);
+  const selIds=ovSel.map(x=>x.id);
+  $("#ovChips").innerHTML=V.map(v=>{ const x=ovSel.find(y=>y.id===v.id); const full=ovSel.length>=3&&!x;
+    return `<button type="button" class="ov-chip" data-id="${v.id}" aria-pressed="${!!x}" ${full?'disabled title="Maximaal 3 pakketten"':""}><i ${x?`style="background:var(--s${x.slot})"`:""}></i>${esc(v.naam)}</button>`; }).join("");
+  renderRadar(); renderOvDetail(V); renderOvUniq(V);
+}
+function renderRadar(){
+  const C=DATA.categories, n=C.length, W=560, H=430, cx=W/2, cy=H/2, R=170;
+  const pt=(i,r)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [cx+Math.cos(a)*r, cy+Math.sin(a)*r]; };
+  const f=x=>x.toFixed(1);
+  let g="";
+  [.25,.5,.75,1].forEach(q=>{ g+=`<polygon class="grid" points="${C.map((c,i)=>pt(i,R*q).map(f).join(",")).join(" ")}"/>`; });
+  C.forEach((c,i)=>{ const [x,y]=pt(i,R); g+=`<line class="axis" x1="${cx}" y1="${cy}" x2="${f(x)}" y2="${f(y)}"/>`;
+    const [lx,ly]=pt(i,R+14), dx=lx-cx; const anc=Math.abs(dx)<8?"middle":(dx>0?"start":"end");
+    g+=`<text class="ax-lab" x="${f(lx)}" y="${f(ly+4)}" text-anchor="${anc}">${esc(c.kort)}</text>`; });
+  [.5].forEach(q=>{ const [x,y]=pt(0,R*q); g+=`<text class="ring-lab" x="${f(x+4)}" y="${f(y-3)}">${q*100}%</text>`; });
+  const S=ovSel.map(x=>({v:ovV(x.id),slot:x.slot,sc:C.map(c=>catScore(ovV(x.id),c))}));
+  S.forEach(s=>{ g+=`<polygon class="poly" points="${s.sc.map((q,i)=>pt(i,R*q.score).map(f).join(",")).join(" ")}" style="fill:var(--s${s.slot});fill-opacity:.14;stroke:var(--s${s.slot})"/>`; });
+  S.forEach(s=>s.sc.forEach((q,i)=>{ const [x,y]=pt(i,R*q.score); g+=`<circle class="dot" cx="${f(x)}" cy="${f(y)}" r="4.5" style="fill:var(--s${s.slot})"/>`; }));
+  C.forEach((c,i)=>S.forEach(s=>{ const [x,y]=pt(i,R*s.sc[i].score); g+=`<circle class="hit" cx="${f(x)}" cy="${f(y)}" r="11" data-c="${i}"/>`; }));
+  $("#ovRadar").innerHTML=`<svg viewBox="-60 0 ${W+120} ${H}" role="img" aria-label="Radardiagram: score per onderdeel voor ${esc(S.map(s=>s.v.naam).join(", "))}">${g}</svg><div class="ov-tip" id="ovTip"></div>`;
+  const pair=(a,b)=>fmtPct(ovPair(a,b)*100);
+  $("#ovKey").innerHTML=S.map(s=>`<span><i style="background:var(--s${s.slot})"></i><b>${esc(s.v.naam)}</b> ${fmtNum(totalScore(s.v).score)}</span>`).join("")
+    + (S.length>1?`<span class="muted">Overlap: ${S.flatMap((a,i)=>S.slice(i+1).map(b=>`${esc(a.v.naam)}–${esc(b.v.naam)} ${pair(a.v,b.v)}`)).join(" · ")}</span>`:"");
+  $("#ovTable").innerHTML=`<thead><tr><th>Onderdeel</th>${S.map(s=>`<th>${esc(s.v.naam)}</th>`).join("")}</tr></thead><tbody>${C.map((c,i)=>`<tr><td>${esc(c.naam)}</td>${S.map(s=>`<td>${fmtPct(s.sc[i].score*100)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  const box=$("#ovRadar"), tip=$("#ovTip");
+  box.querySelectorAll(".hit").forEach(h=>{ h.addEventListener("mouseenter",()=>{ const i=+h.dataset.c;
+    tip.innerHTML=`<b>${esc(C[i].naam)}</b><br>`+S.map(s=>`<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s${s.slot});margin-right:5px"></span>${esc(s.v.naam)}: ${fmtPct(s.sc[i].score*100)}`).join("<br>");
+    tip.style.display="block"; const br=box.getBoundingClientRect(), hr=h.getBoundingClientRect();
+    let x=hr.left-br.left+14, y=hr.top-br.top-8; if(x+tip.offsetWidth>br.width) x=hr.left-br.left-tip.offsetWidth-6; tip.style.left=Math.max(0,x)+"px"; tip.style.top=Math.max(0,y)+"px"; });
+    h.addEventListener("mouseleave",()=>tip.style.display="none"); h.addEventListener("click",()=>h.dispatchEvent(new Event("mouseenter"))); });
 }
 function renderOvDetail(V){
-  if(!ovSel){ $("#ovDetail").innerHTML=`<p class="muted">Te weinig pakketten om te vergelijken.</p>`; return; }
-  const a=DATA.vendors.find(v=>v.id===ovSel[0]), b=DATA.vendors.find(v=>v.id===ovSel[1]);
+  if(!ovSel||ovSel.length<2){ $("#ovDetail").innerHTML=`<p class="muted">Kies minimaal 2 pakketten.</p>`; return; }
+  const a=ovV(ovSel[0].id), b=ovV(ovSel[1].id);
   const I=ALL_ITEMS(), both=[], onlyA=[], onlyB=[];
   I.forEach(i=>{const x=ovPts(a,i.id),y=ovPts(b,i.id); if(x&&y) both.push(i); else if(x) onlyA.push(i); else if(y) onlyB.push(i);});
   const li=l=>l.length?`<ul>${l.map(i=>`<li>${esc(i.l)} <span class="muted">(${esc(i.cat)})</span></li>`).join("")}</ul>`:`<p class="muted" style="margin:4px 0 0">Geen</p>`;
   $("#ovDetail").innerHTML=`<h3>${esc(a.naam)} en ${esc(b.naam)}</h3>
     <p style="margin:0 0 10px;font-size:13.5px"><b>${fmtPct(ovPair(a,b)*100)}</b> overlap · ${both.length} functies bij beide · ${onlyA.length} alleen bij ${esc(a.naam)} · ${onlyB.length} alleen bij ${esc(b.naam)} (van ${I.length} criteria).</p>
     <div class="ov-cols"><div><h4>Alleen ${esc(a.naam)}</h4>${li(onlyA)}</div><div><h4>Alleen ${esc(b.naam)}</h4>${li(onlyB)}</div></div>
-    <p class="muted" style="font-size:12px;margin:10px 0 0">“Alleen” = bij het andere pakket nee of niet openbaar gevonden. Controleer dit bij de leverancier voordat u er conclusies aan verbindt.</p>`;
+    <p class="muted" style="font-size:12px;margin:10px 0 0">“Alleen” = bij het andere pakket nee of niet openbaar gevonden. Controleer dit bij de leverancier voordat u er conclusies aan verbindt.${ovSel.length>2?" Detail toont de eerste twee gekozen pakketten.":""}</p>`;
 }
 function renderOvUniq(V){
   const I=ALL_ITEMS();
@@ -1233,7 +1280,10 @@ function renderOvUniq(V){
     const u=I.filter(i=>has(v,i.id)&&V.filter(w=>w!==v&&has(w,i.id)).length<=1);
     return `<article><h4>${esc(v.naam)}</h4><div class="muted" style="font-size:12px">${I.filter(i=>has(v,i.id)).length} functies · ${u.length} onderscheidend</div>${u.length?`<ul>${u.map(i=>{const o=V.filter(w=>w!==v&&has(w,i.id));return `<li>${esc(i.l)}${o.length?` <span class="muted">(ook ${esc(o[0].naam)})</span>`:` <span class="muted">(alleen dit pakket)</span>`}</li>`}).join("")}</ul>`:""}</article>`;}).join("")}</div>`;
 }
-$("#ovTable").addEventListener("click",e=>{const b=e.target.closest("button[data-a]"); if(!b) return; ovSel=[b.dataset.a,b.dataset.b]; renderOverlap();});
+$("#ovChips").addEventListener("click",e=>{ const c=e.target.closest(".ov-chip"); if(!c||c.disabled) return; const id=c.dataset.id;
+  if(ovSel.some(x=>x.id===id)){ if(ovSel.length<=2) return; ovSel=ovSel.filter(x=>x.id!==id); }
+  else { const used=ovSel.map(x=>x.slot); ovSel.push({id,slot:[1,2,3].find(k=>!used.includes(k))}); }
+  renderOverlap(); });
 document.querySelectorAll("input[name=otype]").forEach(i=>i.addEventListener("change",()=>{ovSel=null;renderOverlap();}));
 function renderAll(){ renderRanking(); renderMatrix(); renderCompareTable(); renderVendors(); renderWizard(); renderOverlap(); }
 $("#peildatum").textContent = DATA.peildatum;
