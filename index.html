@@ -795,6 +795,11 @@ function catScore(v,cat){
   const n = state.onb==="skip" ? known : cat.items.length;
   return { score: n? sum/n : 0, known, total: cat.items.length, scored: n>0 };
 }
+/* Uitleg (i) bij een onderdeelregel */
+function catTip(c){
+  const w=state.weights[c.id];
+  return `<span class="info" tabindex="0" role="button" aria-label="Uitleg ${esc(c.naam)}"><span class="tip" role="tooltip"><b>${esc(c.naam)}</b> – percentage van de ${c.items.length} criteria in dit onderdeel die het pakket aantoonbaar heeft (ja = 1, deels = ½, nee = 0; onbekend volgens de instelling bij de Ranglijst, standaard 0). Weging in de totaalscore: ${w}.<br>Criteria: ${c.items.map(i=>esc(i[1])).join("; ")}.</span></span>`;
+}
 function totalScore(v){
   let w=0,s=0,known=0,total=0;
   DATA.categories.forEach(c=>{
@@ -864,7 +869,7 @@ function renderMatrix(){
       return true;
     });
     if(!rows.length) return;
-    h+=`<tr class="cat"><td>${esc(c.naam)}</td>${V.map(v=>{const r=catScore(v,c);return `<td class="val">${r.scored?fmtPct(r.score*100):"–"}</td>`}).join("")}</tr>`;
+    h+=`<tr class="cat"><td>${esc(c.naam)} ${catTip(c)}</td>${V.map(v=>{const r=catScore(v,c);return `<td class="val">${r.scored?fmtPct(r.score*100):"–"}</td>`}).join("")}</tr>`;
     rows.forEach(([id,l])=>{ h+=`<tr><td>${esc(l)}</td>${V.map(v=>`<td class="val">${badge(v,id)}</td>`).join("")}</tr>`; });
   });
   h+=`</tbody>`;
@@ -891,7 +896,7 @@ function renderCompareTable(){
   h+=`<tr><td>Leverancier</td>${V.map(v=>`<td>${esc(v.leverancier)}</td>`).join("")}</tr>`;
   FEIT.forEach(([k,l])=>{ h+=`<tr><td>${l}</td>${V.map(v=>`<td>${esc(feit(v,k))}</td>`).join("")}</tr>`; });
   DATA.categories.forEach(c=>{
-    h+=`<tr class="cat"><td>${esc(c.naam)}</td>${V.map(v=>{const r=catScore(v,c);return `<td>${r.scored?fmtPct(r.score*100):"–"}</td>`}).join("")}</tr>`;
+    h+=`<tr class="cat"><td>${esc(c.naam)} ${catTip(c)}</td>${V.map(v=>{const r=catScore(v,c);return `<td>${r.scored?fmtPct(r.score*100):"–"}</td>`}).join("")}</tr>`;
     c.items.forEach(([id,l])=>{
       h+=`<tr><td>${esc(l)}</td>${V.map(v=>`<td>${badge(v,id)}${v.notes[id]?`<div class="muted" style="font-size:12px;margin-top:3px">${esc(v.notes[id])}</div>`:""}</td>`).join("")}</tr>`;
     });
