@@ -118,7 +118,7 @@ select,input[type=search]{font:inherit;padding:7px 10px;border-radius:8px;border
 .chk-ja{background:var(--ja-bg);color:var(--ja)}.chk-deels{background:var(--deels-bg);color:var(--deels)}
 .chk-nee{background:var(--nee-bg);color:var(--nee)}.chk-onb{background:var(--onb-bg);color:var(--onb)}
 .rank-item.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.rank-item.out{opacity:.6}
+.rank-item.out{}
 .top-badge{display:inline-block;font-size:10.5px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 7px;margin-left:4px;vertical-align:2px;white-space:nowrap}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:12.5px}
 .muted{color:var(--muted)}
@@ -246,7 +246,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
         <div class="wiz-sum" id="wizSum"></div>
         <label class="muted" style="font-size:12.5px;display:block;margin:0 0 8px">Sorteer op <select id="wzSort"><option value="match" selected>Match (hoogste eerst)</option><option value="matchko">Match, afvallers onderaan</option><option value="score">Totaalscore</option></select></label>
         <div class="ranking" id="wizResult"></div>
-        <p class="muted" style="font-size:12.5px;margin-top:12px">Match = aandeel van uw eisen dat aantoonbaar wordt ingevuld (ja = 100%, deels = 50%, onbekend = 25%). Pakketten waarbij een eis aantoonbaar ontbreekt (“nee”) worden grijs getoond; de drie best geplaatste pakketten zonder zo’n “nee” krijgen een oranje kader; kies “afvallers onderaan” om ze achteraan te zetten. “?” betekent: niet openbaar gevonden — vraag dit na bij de leverancier. Bij gelijke match beslist de totaalscore.</p>
+        <p class="muted" style="font-size:12.5px;margin-top:12px">Match = aandeel van uw eisen dat aantoonbaar wordt ingevuld (ja = 100%, deels = 50%, onbekend = 25%). Pakketten waarbij een eis aantoonbaar ontbreekt (“nee”) krijgen een rode regel met de ontbrekende eis; de drie best geplaatste pakketten zonder zo’n “nee” krijgen een oranje kader; kies “afvallers onderaan” om ze achteraan te zetten. “?” betekent: niet openbaar gevonden — vraag dit na bij de leverancier. Bij gelijke match beslist de totaalscore.</p>
       </div>
     </div>
   </section>
@@ -933,7 +933,7 @@ function renderWizard(){
   $("#wz-adv-miss").innerHTML = adv ? missHtml(adv) : "";
   $("#wz-adv2-miss").innerHTML = adv2 ? missHtml(adv2) : "";
   const nOut=rows.filter(r=>r.fails).length;
-  $("#wizSum").innerHTML = n ? `${n} eis${n>1?"en":""} geselecteerd · ${rows.length-nOut} pakketten voldoen zonder harde “nee”${nOut?` · ${nOut} pakket${nOut>1?"ten vallen":" valt"} af op een moet-eis (grijs)`:""}` : "Selecteer links wat uw kantoor nodig heeft. Zonder eisen ziet u de algemene ranglijst.";
+  $("#wizSum").innerHTML = n ? `${n} eis${n>1?"en":""} geselecteerd · ${rows.length-nOut} pakketten voldoen zonder harde “nee”${nOut?` · ${nOut} pakket${nOut>1?"ten vallen":" valt"} af op een moet-eis (rode regel bij het pakket)`:""}` : "Selecteer links wat uw kantoor nodig heeft. Zonder eisen ziet u de algemene ranglijst.";
   const okTop=new Set(rows.filter(r=>!r.fails).slice(0,3).map(r=>r.v.id));
   $("#wizResult").innerHTML = rows.map((r,i)=>`
     <div class="rank-item ${n&&okTop.has(r.v.id)?"top":""} ${r.fails?"out":""}">
