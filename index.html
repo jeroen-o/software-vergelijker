@@ -1225,6 +1225,7 @@ function officeMsg(){
 }
 function setOffice(v,from){
   OFFICE=v;
+  { const eb=DATA.vendors.find(x=>x.id==="eblinqx"); if(eb) eb.naam = v==="volm" ? "eBlinqx (DIAS)" : "eBlinqx"; }
   OFFICE_GROUPS.forEach(n=>{ if(n===from) return; const r=document.querySelector(`input[name="${n}"][value="${v}"]`); if(r) r.checked=true; });
   const keep=officeVendors().map(x=>x.id);
   [...state.compare].forEach(id=>{ if(!keep.includes(id)) state.compare.delete(id); });
@@ -1256,6 +1257,8 @@ function renderRanking(){
 }
 
 /* Matrix */
+const FACT_LBL={ja:"Ja",deels:"Waarschijnlijk",onb:"Niet op lijst"};
+function factCls(v,k){ const t=feit(v,k); return /^Ja\b|^Hypotheek/.test(t)?"ja":/^Waarschijnlijk/.test(t)?"deels":"onb"; }
 function renderMatrix(){
   const catSel=$("#matrixCat").value, q=$("#matrixSearch").value.trim().toLowerCase(), diff=$("#matrixDiff").checked;
   const mt=OFFICE, need=mt?TYPE_DG[mt]:[];
@@ -1263,6 +1266,11 @@ function renderMatrix(){
   const hid=DATA.vendors.filter(v=>!V.includes(v));
   $("#mtypeMsg").textContent = mt ? `${V.length} pakketten gericht op ${need.map(d=>DG_LABEL[d].toLowerCase()).join(" en ")}.${hid.length?" Niet getoond: "+hid.map(v=>v.naam).join(", ")+".":""}` : "";
   let h=`<thead><tr><th>Criterium</th>${V.map(v=>`<th style="text-align:center">${esc(v.naam)}</th>`).join("")}</tr></thead><tbody>`;
+  const FROWS=[["aplaza","Aplaza-partner (partnerlijst aplaza.nl)"]].filter(([k,l])=>!catSel&&(!q||l.toLowerCase().includes(q)||"aplaza partner".includes(q))&&(!diff||new Set(V.map(v=>factCls(v,k))).size>1));
+  if(FROWS.length){
+    h+=`<tr class="cat"><td>Partnerlijsten <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Vermelding op de officiële partnerlijst van de organisatie zelf. Telt niet mee in de score; een pakket kan ook via een partner gekoppeld zijn.</span></span></td>${V.map(()=>`<td class="val">–</td>`).join("")}</tr>`;
+    FROWS.forEach(([k,l])=>{ h+=`<tr><td>${esc(l)}</td>${V.map(v=>{const c=factCls(v,k);return `<td class="val"><span class="v v-${c}" title="${esc(feit(v,k))}">${FACT_LBL[c]}</span></td>`}).join("")}</tr>`; });
+  }
   DATA.categories.filter(c=>!catSel||c.id===catSel).forEach(c=>{
     const rows=c.items.filter(([id,l])=>{
       if(q && !l.toLowerCase().includes(q)) return false;
