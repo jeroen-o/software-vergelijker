@@ -921,7 +921,7 @@ const DATA = {
       samenvatting:"Modulair cloudplatform (Hypotheek, Verzekering, CRM, Compleet) voor adviseurs, adviesketens, volmachten en geldverstrekkers; schaalbaar van 1 tot honderden gebruikers, met veel AI-functionaliteit.",
       sterk:["Hypotheek + verzekering + CRM in één platform","Video met opname/transcriptie, digitale ondertekening","Adviseurs-app eBlinqx On Route (iOS/Android)","Klant: online Klantportaal (voorheen UwKluis) in eigen huisstijl, consumenten-app; eigen kantoor-app mogelijk","AI-agents: KYC, Compliance Guard, Quinn Mail, klantchatbot","Diepe ANVA-integratie; HDN, Aplaza, Ockto, Risk","Uitgebreide kennisbank, telefonische helpdesk en maandelijkse releases"],
       aandacht:["ISO 27001, ISO 22301, ISAE 3402 en SOC 2 alleen op eigen opgave; certificaten en rapporten niet openbaar","Onafhankelijke reviews schaars"],
-      scores:{ compAvg:"deels",
+      scores:{ compAvg:"ja",
         kopSivi:"ja",
         assVolm:"deels",
         assZak:"deels",
@@ -933,7 +933,7 @@ const DATA = {
         assPolis:"ja", compHost:"deels", compIsae:"ja", compIso:"ja", wfAgenda:"ja", kopOckto:"ja", kopFastlane:"ja", kopMytp:"ja", kopRolls:"onb", kopAdviesbox:"ja", kopFiglo:"ja", kopHypact:"ja", kopFindesk:"ja", dmsArchief:"onb", dmsExtern:"ja", dmsAI:"ja", dmsScan:"deels", dmsTpl:"deels", kpExtern:"deels", kpBrand:"ja", kpSchade:"onb", kpDocs:"ja", kpPolis:"ja", kcTel:"ja", mailAI:"ja", mailAgenda:"ja", mailSend:"ja", mailDossier:"ja", mailGoogle:"deels", groTijd:"ja", groMarket:"ja", groActief:"ja", groCross:"ja", groLead:"ja", levRoadmap:"deels", levKlanten:"deels", levBacking:"ja", levSchaal:"ja", conExit:"ja", conConv:"deels", conMaand:"nee", conProef:"deels", levDev:"ja", supSla:"nee", supImpl:"ja", supKb:"ja", supTel:"ja", techMob:"ja", rel360:"ja", relZorg:"ja", dmsDoc:"ja", mailOutlook:"ja", wfTask:"ja", wfAuto:"ja", kcPortal:"ja", kcSign:"ja", kcVideo:"ja", kcAI:"ja",
         kopHdn:"ja", kopAnva:"ja", kopProl:"ja", kopAdv:"ja", kopApi:"deels", kopAI:"ja", compWft:"ja", techSaas:"ja", techSmall:"ja", techLarge:"ja" , relHh:"ja", relSeg:"ja", wfSignal:"ja"},
       notes:{
-        compAvg:"Automatisch censureren van BSN en QR-code op Nederlandse identiteitskaarten bij upload, instelbaar per documentsoort (alleen eBlinqx, niet Connect; kennisbank sep. 2026). Bewaartermijnen, inzage en logging hiermee niet aangetoond.",
+        compAvg:"AVG-functionaliteit (bewaartermijnen, inzage, logging) aanwezig volgens opgave Blinqx (dec. 2026). Automatisch censureren van BSN en QR-code op Nederlandse identiteitskaarten bij upload, instelbaar per documentsoort (alleen eBlinqx, niet Connect; kennisbank sep. 2026). Certificaat of documentatie van bewaartermijnen, inzage en logging niet openbaar.",
         kopSivi:"Kennisbank: ADN-module verwerkt batches mutaties en prolongaties (AFD-berichtenverkeer) met polismatch en mutatievoorstellen; ook Aplaza-berichten.",
         assVolm:"Eigen opgave: brochure noemt eBlinqx 'toegespitst op Provinciaal of Volmacht'; Blinqx noemt eBlinqx Proxy (huisvolmacht). Concrete volmachtfuncties (acceptatie, NVGA-rapportages) niet beschreven.",
         assZak:"Pakketpolissen (met verschillende ingangsdata) invoerbaar; expliciete zakelijke risico-inventarisatie/-analyse niet gevonden.",
@@ -1600,7 +1600,7 @@ const ovV=id=>DATA.vendors.find(v=>v.id===id);
 function renderOverlap(){
   const {need,V}=ovVendors();
   const hidden=DATA.vendors.filter(v=>!V.includes(v));
-  $("#ovMsg").textContent= OFFICE ? `${V.length} pakketten gericht op ${need.map(d=>DG_LABEL[d].toLowerCase()).join(" en ")}.${hidden.length?" Niet getoond: "+hidden.map(v=>v.naam).join(", ")+".":""}` : "Alle 12 pakketten.";
+  $("#ovMsg").textContent= OFFICE ? `${V.length} pakketten gericht op ${need.map(d=>DG_LABEL[d].toLowerCase()).join(" en ")}.${hidden.length?" Niet getoond: "+hidden.map(v=>v.naam).join(", ")+".":""} ${OFFICE_EXPL[OFFICE]}` : "Alle 12 pakketten.";
   if(ovSel) ovSel=ovSel.filter(x=>V.some(v=>v.id===x.id));
   if(!ovSel || ovSel.length<1){ // standaard: eBlinqx met het pakket dat er het meest op lijkt
     const e=V.find(v=>v.id==="eblinqx")||V[0];
@@ -1638,12 +1638,17 @@ function renderRadar(){
     let x=hr.left-br.left+14, y=hr.top-br.top-8; if(x+tip.offsetWidth>br.width) x=hr.left-br.left-tip.offsetWidth-6; tip.style.left=Math.max(0,x)+"px"; tip.style.top=Math.max(0,y)+"px"; });
     h.addEventListener("mouseleave",()=>tip.style.display="none"); h.addEventListener("click",()=>h.dispatchEvent(new Event("mouseenter"))); });
 }
+function ovKsel(L){
+  const tip=esc(OFFICE?OFFICE_EXPL[OFFICE]:"Hypotheek = HDN-lijst; assurantie = Aplaza, Solera TIME of SIVI/AFD; beide = allebei; volmacht = volmachtsysteem plus assurantieketen.");
+  return `<h4 style="margin:12px 0 6px">Ketenselectie${OFFICE?"":" per type kantoor"} <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">${tip}</span></span></h4><div class="ov-cols">${L.map(v=>`<div><b style="font-size:13.5px">${esc(v.naam)}</b><div style="margin-top:4px">${kselCell(v)}</div></div>`).join("")}</div>`;
+}
 function renderOvDetail(V){
   if(!ovSel||ovSel.length<2){ const v=ovSel&&ovSel[0]&&ovV(ovSel[0].id); if(!v){ $("#ovDetail").innerHTML=""; return; }
     const C=activeCats(), sc=C.map(c=>({c,s:catScore(v,c)})).sort((a,b)=>b.s.score-a.s.score);
     $("#ovDetail").innerHTML=`<h3>${esc(v.naam)}</h3><p style="margin:0 0 8px;font-size:13.5px">${esc(v.samenvatting)}</p>
       <p style="margin:0 0 10px;font-size:13.5px">Totaalscore <b>${fmtNum(totalScore(v).score)}</b> / 10 · ${ALL_ITEMS().filter(i=>ovPts(v,i.id)>0).length} van ${ALL_ITEMS().length} functies aanwezig.</p>
       <div class="ov-cols"><div><h4>Sterkste onderdelen</h4><ul>${sc.slice(0,4).map(x=>`<li>${esc(x.c.naam)}: ${fmtPct(x.s.score*100)}</li>`).join("")}</ul></div><div><h4>Zwakste onderdelen</h4><ul>${sc.slice(-4).reverse().map(x=>`<li>${esc(x.c.naam)}: ${fmtPct(x.s.score*100)}</li>`).join("")}</ul></div></div>
+      ${ovKsel([v])}
       <p class="muted" style="font-size:12px;margin:10px 0 0">Kies een tweede pakket om overlap en verschillen te zien. Een lage score kan ook betekenen dat informatie niet openbaar is gevonden.</p>`; return; }
   const a=ovV(ovSel[0].id), b=ovV(ovSel[1].id);
   const I=ALL_ITEMS(), both=[], onlyA=[], onlyB=[];
@@ -1652,6 +1657,7 @@ function renderOvDetail(V){
   $("#ovDetail").innerHTML=`<h3>${esc(a.naam)} en ${esc(b.naam)}</h3>
     <p style="margin:0 0 10px;font-size:13.5px"><b>${fmtPct(ovPair(a,b)*100)}</b> overlap · ${both.length} functies bij beide · ${onlyA.length} alleen bij ${esc(a.naam)} · ${onlyB.length} alleen bij ${esc(b.naam)} (van ${I.length} criteria).</p>
     <div class="ov-cols"><div><h4>Alleen ${esc(a.naam)}</h4>${li(onlyA)}</div><div><h4>Alleen ${esc(b.naam)}</h4>${li(onlyB)}</div></div>
+    ${ovKsel(ovSel.map(x=>ovV(x.id)))}
     <p class="muted" style="font-size:12px;margin:10px 0 0">“Alleen” = bij het andere pakket nee of niet openbaar gevonden. Controleer dit bij de leverancier voordat u er conclusies aan verbindt.${ovSel.length>2?" Detail toont de eerste twee gekozen pakketten.":""}</p>`;
 }
 function renderOvUniq(V){
