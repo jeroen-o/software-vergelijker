@@ -192,7 +192,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
             <option value="101">Meer dan 100 / keten</option>
           </select>
         </fieldset>
-        <p class="muted" style="font-size:12px;margin:-6px 0 12px">Bij uw kantoortype worden passende eisen alvast aangevinkt. Pas ze gerust aan.</p>
+        <p class="muted" style="font-size:12px;margin:-6px 0 12px">Alle eisen staan standaard aan. Vink uit wat uw kantoor niet nodig heeft.</p>
         <fieldset><legend>Moet-eisen</legend>
           <label><input type="checkbox" name="req" value="techSaas" id="wz-saas"> Volledig in de cloud</label>
           <label><input type="checkbox" name="req" value="techMob" id="wz-app"> App voor adviseurs onderweg</label>
@@ -682,7 +682,7 @@ const TYPE_DG = { hyp:["hyp"], ass:["schade"], beide:["hyp","schade"], volm:["sc
 const TYPE_REQ = { hyp:["kopHdn","relZorg"], ass:["kopProl","kopSivi","relZorg"], beide:["kopHdn","kopProl","relZorg"], volm:["kopProl","kopSivi","kopAnva"] };
 function applyTypeDefaults(){
   const t=$("#wizForm").querySelector('input[name=type]:checked').value;
-  $("#wizForm").querySelectorAll('input[name=req]').forEach(i=>{ i.checked = TYPE_REQ[t].includes(i.value); });
+  $("#wizForm").querySelectorAll('input[name=req]').forEach(i=>{ i.checked = true; });
 }
 const MATCH = { ja:1, deels:.5, onb:.25, nee:0 };
 const SIGN = { ja:"✓", deels:"±", onb:"?", nee:"✗" };
@@ -704,7 +704,8 @@ function renderWizard(){
     return { v, checks, match, fails, total: totalScore(v) };
   }).sort((a,b)=>(a.fails>0)-(b.fails>0) || b.match-a.match || b.total.score-a.total.score);
   const n=dg.length+req.length;
-  $("#wizSum").innerHTML = n ? `${n} eis${n>1?"en":""} geselecteerd · beste ${Math.min(3,rows.length)} pakketten gemarkeerd` : "Selecteer links wat uw kantoor nodig heeft. Zonder eisen ziet u de algemene ranglijst.";
+  const nOut=rows.filter(r=>r.fails).length;
+  $("#wizSum").innerHTML = n ? `${n} eis${n>1?"en":""} geselecteerd · ${rows.length-nOut} pakketten voldoen zonder harde “nee”${nOut?` · ${nOut} pakket${nOut>1?"ten vallen":" valt"} af op een moet-eis (onderaan, grijs)`:""}` : "Selecteer links wat uw kantoor nodig heeft. Zonder eisen ziet u de algemene ranglijst.";
   $("#wizResult").innerHTML = rows.map((r,i)=>`
     <div class="rank-item ${i<3&&!r.fails&&n?"top":""} ${r.fails?"out":""}">
       <div class="rank-pos">${i+1}</div>
@@ -712,11 +713,12 @@ function renderWizard(){
         <h4>${esc(r.v.naam)} <span class="sub">· ${esc(r.v.leverancier)}</span></h4>
         ${n?`<div class="bar" aria-hidden="true"><span style="width:${(r.match*100).toFixed(0)}%"></span></div>`:""}
         <div>${r.checks.map(c=>`<span class="chk chk-${c.x}" title="${esc(c.note)}">${SIGN[c.x]} ${esc(c.label)}</span>`).join("")}</div>
+        ${r.fails?`<div class="sub" style="color:var(--nee);margin-top:4px">Voldoet aantoonbaar niet aan: ${esc(r.checks.filter(c=>c.x==="nee").map(c=>c.label).join(", "))}</div>`:""}
       </div>
       <div class="score">${n?`<b>${fmtPct(r.match*100)}</b><small>match</small>`:""}<small>score ${fmtNum(r.total.score)} / 10</small></div>
     </div>`).join("");
 }
-$("#wizForm").addEventListener("change",e=>{ if(e.target.name==="type") applyTypeDefaults(); renderWizard(); });
+$("#wizForm").addEventListener("change",renderWizard);
 $("#wizReset").addEventListener("click",()=>{ $("#wizForm").reset(); applyTypeDefaults(); renderWizard(); });
 
 function renderAll(){ renderRanking(); renderMatrix(); renderCompareTable(); renderVendors(); renderWizard(); }
