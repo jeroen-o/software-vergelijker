@@ -79,16 +79,17 @@ button:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
 header.top .top-actions{align-items:center;flex-wrap:nowrap;min-width:0}
 header.top .brand{flex-shrink:0}
 header.top>.wrap{max-width:1440px}
-@media (max-width:1420px){header.top .brand p{display:none}}
+@media (max-width:1500px){header.top .brand p{display:none}}
 header.top .top-actions>button{flex-shrink:0;white-space:nowrap}
 header.top .tabs{margin:0;border:none;gap:2px;min-width:0;scrollbar-width:none}
 header.top .tabs::-webkit-scrollbar{display:none}
 header.top .tab{color:rgba(255,255,255,.78);padding:8px 10px;border-bottom:3px solid transparent;margin:0;font-size:14px}
 header.top .tab:hover{color:#fff}
+header.top a.tab{text-decoration:none;font-weight:600;display:inline-flex;align-items:center}
 header.top .tab[hidden]{display:none!important}
 #btnHome.is-cur{background:rgba(255,255,255,.14);border-color:var(--accent)}
 header.top .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--accent)}
-@media (max-width:1300px){header.top .brand p{display:block}header.top .wrap{flex-wrap:wrap}header.top .top-actions{flex:1 1 100%;flex-wrap:nowrap;min-width:0}header.top .tabs{flex:1 1 auto;overflow-x:auto}}
+@media (max-width:1360px){header.top .brand p{display:block}header.top .wrap{flex-wrap:wrap}header.top .top-actions{flex:1 1 100%;flex-wrap:nowrap;min-width:0}header.top .tabs{flex:1 1 auto;overflow-x:auto}}
 @media (max-width:600px){header.top .tab{padding:6px 8px;font-size:13px}}
 .ov-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:16px;align-items:start}
 @media (max-width:900px){.ov-grid{grid-template-columns:minmax(0,1fr)}}
@@ -270,6 +271,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
         <button class="tab" role="tab" aria-selected="false" data-tab="overlap">Overview</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="vendors">Leveranciers</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="criteria">Criteria &amp; methode</button>
+      <a class="tab" href="checklist.html">Checklist</a>
       </nav>
       <button class="btn-ghost" id="btnTheme" type="button" aria-label="Wissel licht/donker">◐<span class="lbl"> Thema</span></button>
       <button class="btn-primary" id="btnPrint" type="button" aria-label="Print / PDF">⎙<span class="lbl"> Print / PDF</span></button>
@@ -1076,8 +1078,8 @@ function printReport(){
 }
 
 /* Tabs & init */
-document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));
+document.querySelectorAll(".tab[data-tab]").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===t));
   document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+t.dataset.tab));
   if(typeof placeAsk==="function") placeAsk();
   $("#btnHome").classList.toggle("is-cur",t.dataset.tab==="wizard");
@@ -1096,7 +1098,7 @@ const closeMenu=()=>{ $("#mainTabs").classList.remove("open"); $("#btnMenu").set
 $("#btnMenu").addEventListener("click",e=>{ e.stopPropagation(); const o=$("#mainTabs").classList.toggle("open"); $("#btnMenu").setAttribute("aria-expanded",o); });
 document.addEventListener("click",e=>{ if(!e.target.closest("#mainTabs")) closeMenu(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeMenu(); });
-document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{ $("#menuCur").textContent=t.textContent; closeMenu(); }));
+document.querySelectorAll(".tab[data-tab]").forEach(t=>t.addEventListener("click",()=>{ $("#menuCur").textContent=t.textContent; closeMenu(); }));
 /* Vraagblok op elke pagina: verplaats het onder de paginakop van het actieve tabblad */
 function placeAsk(){ const p=document.querySelector(".panel.active .page-head"); if(p) p.after(document.querySelector("section.ask")); }
 placeAsk();
