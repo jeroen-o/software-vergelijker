@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Checklist Assurantiesoftware</title>
+<title>Checklist CRM-software</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="favicon-32.png">
 <style>
@@ -43,6 +43,7 @@ nav.tabs a:hover{color:#fff}
 nav.tabs a[aria-current="page"]{color:#fff;border-bottom-color:var(--accent)}
 main{padding-block:24px 48px}
 h2{font-size:21px;margin:0 0 6px;text-wrap:balance}
+.vtype{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.vtype-lab{font-weight:600;font-size:14px;margin-right:4px}.vtype label{display:flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13.5px;cursor:pointer}.vtype label:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .lead{color:var(--muted);margin:0 0 16px;max-width:68ch}
 .bar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
 .btn{font:600 14px var(--font);border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 14px;cursor:pointer}
@@ -121,14 +122,14 @@ footer a,main a{color:var(--navy-2)}
     <div class="brand">
       <svg aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#f28c00"/><rect x="12" y="34" width="10" height="18" rx="2.5" fill="#0b2a4a"/><rect x="27" y="26" width="10" height="26" rx="2.5" fill="#0b2a4a"/><rect x="42" y="22" width="10" height="30" rx="2.5" fill="#fff"/><path d="M41 12l4 4 8-8" fill="none" stroke="#0b2a4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div>
-        <h1>Checklist Assurantiesoftware</h1>
-        <p>Eisen, leveranciersvragen en DORA voor assurantie- en volmachtkantoren</p>
+        <h1>Checklist CRM-software</h1>
+        <p>Eisen, leveranciersvragen en DORA voor hypotheek-, assurantie- en volmachtkantoren</p>
       </div>
     </div>
     <nav class="tabs" aria-label="Onderdelen">
       <a href="index.html">← CRM Vergelijker</a>
       <a href="#checklist" data-v="checklist">Checklist eisen</a>
-      <a href="#vragen" data-v="vragen">50 vragen aan uw leverancier</a>
+      <a href="#vragen" data-v="vragen">Vragen aan uw leverancier</a>
       <a href="#dora" data-v="dora">DORA in het kort</a>
     </nav>
   </div>
@@ -137,7 +138,14 @@ footer a,main a{color:var(--navy-2)}
 <main class="wrap">
   <!-- CHECKLIST -->
   <div id="v-checklist">
-    <h2>Checklist: eisen aan een assurantiepakket</h2>
+    <div class="vtype" role="radiogroup" aria-label="Type kantoor">
+      <span class="vtype-lab">Type kantoor:</span>
+      <label><input type="radio" name="cltype" value="hyp" checked> Hypotheekkantoor</label>
+      <label><input type="radio" name="cltype" value="ass"> Assurantiekantoor</label>
+      <label><input type="radio" name="cltype" value="beide"> Hypotheek- &amp; assurantiekantoor</label>
+      <label><input type="radio" name="cltype" value="volm"> Volmachtkantoor</label>
+    </div>
+    <h2>Checklist: eisen aan uw pakket als <span id="clKind">hypotheekkantoor</span></h2>
     <p class="lead">Vink af wat het pakket aantoonbaar biedt. <b>Must</b> is een harde eis; ontbreekt die, dan valt het pakket af. <b>Should</b> is gewenst en weegt mee in uw keuze. Vul de checklist per pakket in.</p>
     <div class="bar-row">
       <div class="progress"><div class="lab"><span>Afgevinkt</span><span id="clCount"></span></div><div class="meter"><span id="clMeter"></span></div></div>
@@ -154,7 +162,14 @@ footer a,main a{color:var(--navy-2)}
 
   <!-- VRAGEN -->
   <div id="v-vragen" hidden>
-    <h2>50 vragen aan uw softwareleverancier</h2>
+    <div class="vtype" role="radiogroup" aria-label="Type kantoor">
+      <span class="vtype-lab">Type kantoor:</span>
+      <label><input type="radio" name="qtype" value="hyp" checked> Hypotheekkantoor</label>
+      <label><input type="radio" name="qtype" value="ass"> Assurantiekantoor</label>
+      <label><input type="radio" name="qtype" value="beide"> Hypotheek- &amp; assurantiekantoor</label>
+      <label><input type="radio" name="qtype" value="volm"> Volmachtkantoor</label>
+    </div>
+    <h2><span id="qN">50</span> vragen aan uw softwareleverancier</h2>
     <p class="lead">Stel deze vragen schriftelijk en vraag om bewijs (certificaat, rapport, contracttekst). Noteer het antwoord en beoordeel het. Een antwoord zonder bewijs telt als twijfel.</p>
     <div class="tally" id="qTally"></div>
     <div class="bar-row">
@@ -220,24 +235,29 @@ footer a,main a{color:var(--navy-2)}
 const CL=[
  {t:"Kernfunctionaliteit",i:"De basis van een assurantiepakket: relaties, polissen, geld en schade in één administratie.",it:[
   ["m","Relatiebeheer voor particulier en zakelijk, met huishouden en concernstructuur"],
-  ["m","Polisadministratie voor alle branches die u voert (schade, inkomen, leven, zorg)"],
-  ["m","Mutaties en prolongaties uit de keten automatisch verwerken, zonder overtypen","Vraag welk deel volledig automatisch gaat (straight-through processing)."],
-  ["m","Premie- en provisieadministratie met incasso en rekening-courant per maatschappij","Bemiddelingsincasso, provinciale incasso of beide, afhankelijk van uw kantoor."],
-  ["m","Schadebehandeling: melden, status volgen, uitkeringen vastleggen"],
+  ["m","Polisadministratie voor alle branches die u voert (schade, inkomen, leven, zorg)",null,["ass","beide","volm"]],
+  ["m","Mutaties en prolongaties uit de keten automatisch verwerken, zonder overtypen","Vraag welk deel volledig automatisch gaat (straight-through processing).",["ass","beide","volm"]],
+  ["m","Premie- en provisieadministratie met incasso en rekening-courant per maatschappij","Bemiddelingsincasso, provinciale incasso of beide, afhankelijk van uw kantoor.",["ass","beide","volm"]],
+  ["m","Schadebehandeling: melden, status volgen, uitkeringen vastleggen",null,["ass","beide","volm"]],
+  ["m","Hypotheekdossier: inventarisatie, klantprofiel, advies en aanvraag in één dossier",null,["hyp","beide"]],
+  ["m","Opdracht tot dienstverlening en dienstverleningsdocument digitaal laten ondertekenen",null,["hyp","beide"]],
   ["m","Dossier per relatie en polis met documenten, e-mail en notities"],
-  ["s","Offertes en premievergelijking met overname in het dossier","Bijvoorbeeld MyTP of Rolls."],
-  ["s","Taken, workflows en signalering (prolongatie, aflopende dekkingen, leeftijdsgrenzen)"],
+  ["s","Offertes en premievergelijking met overname in het dossier","Bijvoorbeeld MyTP of Rolls.",["ass","beide","volm"]],
+  ["s","Taken, workflows en signalering (prolongatie, aflopende dekkingen, leeftijdsgrenzen)",null,["ass","beide","volm"]],
+  ["s","Taken, workflows en signalering (renteverloop, rentevaste periode, aflopende leningdelen)",null,["hyp"]],
   ["s","Klantportaal of app met polisoverzicht, documenten en schade melden"],
   ["s","Rapportages over portefeuille, provisie, productie en achterstanden"],
-  ["s","Volmachtmodule: acceptatie, polisopmaak, schade en afrekening met volmachtgevers","Alleen voor volmachtkantoren."]]},
+  ["m","Volmachtmodule: acceptatie, polisopmaak, schade en afrekening met volmachtgevers",null,["volm"]]]},
  {t:"Keten en koppelingen",i:"Hoe minder handwerk tussen u, de maatschappijen en uw klant, hoe minder fouten.",it:[
-  ["m","SIVI All Finance Datacatalogus (AFD 2.0) voor polis- en schadeberichten"],
-  ["m","Koppeling met de prolongatie- en mutatiestroom (Aplaza, Solera/TIME, maatschappijen)"],
+  ["m","SIVI All Finance Datacatalogus (AFD 2.0) voor polis- en schadeberichten",null,["ass","beide","volm"]],
+  ["m","Koppeling met de prolongatie- en mutatiestroom (Aplaza, Solera/TIME, maatschappijen)",null,["ass","beide","volm"]],
+  ["m","HDN-koppeling voor aanvragen, statusberichten en informatieberichten","Controleer op de HDN-lijst of het pakket als softwarepakket intermediair is gecertificeerd.",["hyp","beide"]],
+  ["s","Koppeling met adviessoftware (bijv. Adviesbox, Fastlane, Figlo)",null,["hyp","beide"]],
   ["m","Open API met documentatie en data-export in een standaardformaat"],
   ["s","Koppeling met uw boekhouding (bijv. Exact, Twinfield, AFAS)"],
   ["s","Koppeling met Microsoft 365 (mail, agenda) en telefonie"],
   ["s","Koppeling met brondata (Ockto) en vergelijkers"],
-  ["s","HDN-koppeling als u ook hypotheken adviseert"]]},
+  ["s","HDN-koppeling als u ook hypotheken adviseert",null,["volm"]]]},
  {t:"Compliance en dossiervorming",i:"Het pakket moet u helpen aantonen dat u volgens Wft, IDD en AVG werkt.",it:[
   ["m","Klantprofiel, wensen en behoeften en advies vastleggen (zorgplicht Wft/IDD)"],
   ["m","Audit-trail: wie wijzigde wat en wanneer, niet te wissen"],
@@ -298,10 +318,14 @@ const QS=[
   ["Wat staat er de komende 12 maanden op de roadmap?","Vraag of de roadmap schriftelijk beschikbaar is."],
   ["Wat gebeurt er met onze software en data bij faillissement of overname?","Vraag naar escrow en een continuïteitsregeling."]]},
  {t:"Functionaliteit en keten",q:[
-  ["Welke branches en producten ondersteunt de polisadministratie volledig?","Let op uitzonderingen zoals zakelijke pakketpolissen of inkomen."],
-  ["Welke SIVI AFD-versie gebruikt u, en welk deel van mutaties en prolongaties gaat zonder handwerk?","Vraag om een percentage uit de praktijk, niet om een belofte."],
-  ["Met welke maatschappijen, Aplaza en Solera/TIME heeft u actieve koppelingen?","Leg de lijst naast de maatschappijen in uw portefeuille."],
-  ["Hoe werken premie-, provisie- en incasso-administratie, en hoe stemmen we af met maatschappijen?","Vraag een demo met uw eigen afrekenwijze."],
+  ["Welke branches en producten ondersteunt de polisadministratie volledig?","Let op uitzonderingen zoals zakelijke pakketpolissen of inkomen.",["ass","beide","volm"]],
+  ["Welke SIVI AFD-versie gebruikt u, en welk deel van mutaties en prolongaties gaat zonder handwerk?","Vraag om een percentage uit de praktijk, niet om een belofte.",["ass","beide","volm"]],
+  ["Met welke maatschappijen, Aplaza en Solera/TIME heeft u actieve koppelingen?","Leg de lijst naast de maatschappijen in uw portefeuille.",["ass","beide","volm"]],
+  ["Hoe werken premie-, provisie- en incasso-administratie, en hoe stemmen we af met maatschappijen?","Vraag een demo met uw eigen afrekenwijze.",["ass","beide","volm"]],
+  ["Staat u als softwarepakket intermediair gecertificeerd op de HDN-lijst, en welke berichtsoorten ondersteunt u?","Aanvraag, status, informatiebericht, brondata. Controleer dit zelf op hdn.nl.",["hyp","beide"]],
+  ["Met welke adviessoftware (bijv. Adviesbox, Fastlane, Figlo) koppelt u, en gaan gegevens in beide richtingen?","",["hyp","beide"]],
+  ["Hoe ondersteunt het pakket de hypotheekketen: brondata (Ockto), documentuitvraag bij de klant en aanvraagstatus bij de geldverstrekker?","",["hyp","beide"]],
+  ["Welke digitale handtekening gebruikt u, en accepteren alle geldverstrekkers die?","Niet iedere geldverstrekker accepteert elke e-handtekening.",["hyp","beide"]],
   ["Welke koppelingen heeft u met boekhouding, Microsoft 365 en telefonie?",""],
   ["Is er een open API met documentatie, en wat kost het gebruik?","Kosten per koppeling of per call kunnen flink oplopen."],
   ["Hoe ondersteunt het pakket zorgplicht en dossiervorming volgens Wft en IDD?","Laat zien hoe een volledig dossier eruitziet bij een AFM-onderzoek."],
@@ -352,45 +376,49 @@ const QS=[
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>new Intl.NumberFormat("nl-NL").format(n);
+let OFFICE="hyp";
+const OFFICE_LBL={hyp:"Hypotheekkantoor",ass:"Assurantiekantoor",beide:"Hypotheek- & assurantiekantoor",volm:"Volmachtkantoor"};
 const cl=new Set(), qa={}; // alleen in het geheugen (geschikt voor Google Sites-embed)
 
 function renderCL(){
   let k=0;
-  $("#clList").innerHTML=CL.map((s,si)=>`<section class="sec" id="cl-${si}"><header><h3>${esc(s.t)}</h3><span class="cnt" data-c="${si}"></span></header><p class="sec-intro">${esc(s.i)}</p><ul class="items">${s.it.map(([p,t,h])=>{const id="c"+(k++);return `<li data-p="${p}" data-id="${id}"><label><input type="checkbox" id="${id}"><span class="prio ${p}">${p==="m"?"Must":"Should"}</span><span class="t"><span>${esc(t)}</span>${h?`<small>${esc(h)}</small>`:""}</span></label></li>`}).join("")}</ul></section>`).join("");
+  $("#clList").innerHTML=CL.map((s,si)=>`<section class="sec" id="cl-${si}"><header><h3>${esc(s.t)}</h3><span class="cnt" data-c="${si}"></span></header><p class="sec-intro">${esc(s.i)}</p><ul class="items">${s.it.map(([p,t,h,ty])=>{const id="c"+(k++);return `<li data-p="${p}" data-id="${id}"${ty&&!ty.includes(OFFICE)?" hidden":""}><label><input type="checkbox" id="${id}"><span class="prio ${p}">${p==="m"?"Must":"Should"}</span><span class="t"><span>${esc(t)}</span>${h?`<small>${esc(h)}</small>`:""}</span></label></li>`}).join("")}</ul></section>`).join("");
   updCL();
 }
 function updCL(){
   const must=$("#onlyMust").checked;
   $("#clList").classList.toggle("hide-s",must);
-  const lis=[...document.querySelectorAll("#clList li")].filter(li=>!must||li.dataset.p==="m");
+  const lis=[...document.querySelectorAll("#clList li:not([hidden])")].filter(li=>!must||li.dataset.p==="m");
   const d=lis.filter(li=>cl.has(li.dataset.id)).length;
   $("#clCount").textContent=`${fmt(d)} van ${fmt(lis.length)}`;
   $("#clMeter").style.width=(lis.length?d/lis.length*100:0)+"%";
-  CL.forEach((s,si)=>{const L=[...document.querySelectorAll(`#cl-${si} li`)].filter(li=>!must||li.dataset.p==="m");const m=[...document.querySelectorAll(`#cl-${si} li[data-p=m]`)];const mOpen=m.filter(li=>!cl.has(li.dataset.id)).length;
+  CL.forEach((s,si)=>{const L=[...document.querySelectorAll(`#cl-${si} li:not([hidden])`)].filter(li=>!must||li.dataset.p==="m");const m=[...document.querySelectorAll(`#cl-${si} li[data-p=m]:not([hidden])`)];const mOpen=m.filter(li=>!cl.has(li.dataset.id)).length;
     document.querySelector(`[data-c="${si}"]`).textContent=`${fmt(L.filter(li=>cl.has(li.dataset.id)).length)}/${fmt(L.length)} afgevinkt${m.length?` · ${mOpen?fmt(mOpen)+" must open":"alle musts ✓"}`:""}`;});
   document.querySelectorAll("#clList li").forEach(li=>li.classList.toggle("done",cl.has(li.dataset.id)));
 }
 $("#clList").addEventListener("change",e=>{const li=e.target.closest("li");if(!li)return;e.target.checked?cl.add(li.dataset.id):cl.delete(li.dataset.id);updCL();});
 $("#onlyMust").addEventListener("change",updCL);
+document.addEventListener("change",e=>{if(e.target.name!=="cltype"&&e.target.name!=="qtype")return;OFFICE=e.target.value;document.querySelectorAll('input[name=cltype],input[name=qtype]').forEach(i=>i.checked=i.value===OFFICE);$("#clKind").textContent=OFFICE_LBL[OFFICE].toLowerCase();renderCL();renderQ();});
 
+function qVis(){ const out=[]; let key=0, n=0; QS.forEach(g=>{ const items=[]; g.q.forEach(([q,w,ty])=>{ key++; if(ty&&!ty.includes(OFFICE)) return; n++; items.push({key,n,q,w}); }); if(items.length) out.push({t:g.t,items}); }); return {groups:out,total:n}; }
 function renderQ(){
-  let n=0;
-  $("#qList").innerHTML=QS.map(g=>`<section class="sec"><header><h3>${esc(g.t)}</h3><span class="cnt">${g.q.length} vragen</span></header><ol class="qs">${g.q.map(([q,w])=>{n++;return `<li data-n="${n}"><span class="n">${n}.</span><span class="q">${esc(q)}</span>${w?`<span class="why">${esc(w)}</span>`:""}<div class="ans"><textarea id="a${n}" rows="1" placeholder="Antwoord van de leverancier" aria-label="Antwoord op vraag ${n}"></textarea><select id="r${n}" aria-label="Beoordeling vraag ${n}"><option value="">Beoordeling</option><option value="goed">Goed</option><option value="twijfel">Twijfel</option><option value="onvoldoende">Onvoldoende</option></select></div></li>`}).join("")}</ol></section>`).join("");
+  const V=qVis(); $("#qN").textContent=V.total;
+  $("#qList").innerHTML=V.groups.map(g=>`<section class="sec"><header><h3>${esc(g.t)}</h3><span class="cnt">${g.items.length} vragen</span></header><ol class="qs">${g.items.map(({key,n,q,w})=>{const a=qa[key]||{};return `<li data-n="${key}"${a.r?` data-r="${a.r}"`:""}><span class="n">${n}.</span><span class="q">${esc(q)}</span>${w?`<span class="why">${esc(w)}</span>`:""}<div class="ans"><textarea id="a${key}" rows="1" placeholder="Antwoord van de leverancier" aria-label="Antwoord op vraag ${n}">${esc(a.a||"")}</textarea><select id="r${key}" aria-label="Beoordeling vraag ${n}"><option value="">Beoordeling</option>${["goed","twijfel","onvoldoende"].map(o=>`<option value="${o}"${a.r===o?" selected":""}>${o[0].toUpperCase()+o.slice(1)}</option>`).join("")}</select></div></li>`}).join("")}</ol></section>`).join("");
   updQ();
 }
 function updQ(){
-  const v=Object.values(qa).map(x=>x.r||"");
+  const V=qVis(), keys=new Set(V.groups.flatMap(g=>g.items.map(i=>String(i.key)))); const v=Object.entries(qa).filter(([k])=>keys.has(k)).map(([,x])=>x.r||"");
   const g=v.filter(x=>x==="goed").length,w=v.filter(x=>x==="twijfel").length,b=v.filter(x=>x==="onvoldoende").length;
-  $("#qTally").innerHTML=`<span>${fmt(g+w+b)} van 50 beoordeeld</span><span class="g">${fmt(g)} goed</span><span class="w">${fmt(w)} twijfel</span><span class="b">${fmt(b)} onvoldoende</span>`;
+  $("#qTally").innerHTML=`<span>${fmt(g+w+b)} van ${fmt(V.total)} beoordeeld</span><span class="g">${fmt(g)} goed</span><span class="w">${fmt(w)} twijfel</span><span class="b">${fmt(b)} onvoldoende</span>`;
 }
 $("#qList").addEventListener("input",e=>{const li=e.target.closest("li");if(!li)return;const n=li.dataset.n;qa[n]=qa[n]||{};
   if(e.target.tagName==="SELECT"){qa[n].r=e.target.value;li.dataset.r=e.target.value;}else qa[n].a=e.target.value;updQ();});
 
 function clText(){
-  let k=0;return "CHECKLIST ASSURANTIESOFTWARE\n\n"+CL.map(s=>s.t.toUpperCase()+"\n"+s.it.map(([p,t])=>{const id="c"+(k++);return `[${cl.has(id)?"x":" "}] ${p==="m"?"MUST  ":"SHOULD"} ${t}`}).join("\n")).join("\n\n");
+  let k=0;return ("CHECKLIST CRM-SOFTWARE – "+OFFICE_LBL[OFFICE]).toUpperCase()+"\n\n"+CL.map(s=>s.t.toUpperCase()+"\n"+s.it.map(([p,t,h,ty])=>{const id="c"+(k++);if(ty&&!ty.includes(OFFICE))return null;return `[${cl.has(id)?"x":" "}] ${p==="m"?"MUST  ":"SHOULD"} ${t}`}).filter(Boolean).join("\n")).join("\n\n");
 }
 function qText(){
-  let n=0;return "50 VRAGEN AAN UW SOFTWARELEVERANCIER\n\n"+QS.map(g=>g.t.toUpperCase()+"\n"+g.q.map(([q])=>{n++;const a=qa[n]||{};return `${n}. ${q}\n   Antwoord: ${a.a||"-"}\n   Beoordeling: ${a.r||"-"}`}).join("\n")).join("\n\n");
+  const V=qVis(); return (V.total+" VRAGEN AAN UW SOFTWARELEVERANCIER – "+OFFICE_LBL[OFFICE]).toUpperCase()+"\n\n"+V.groups.map(g=>g.t.toUpperCase()+"\n"+g.items.map(({key,n,q})=>{const a=qa[key]||{};return `${n}. ${q}\n   Antwoord: ${a.a||"-"}\n   Beoordeling: ${a.r||"-"}`}).join("\n")).join("\n\n");
 }
 async function copy(txt,msg){
   try{await navigator.clipboard.writeText(txt);msg.textContent="Gekopieerd naar het klembord.";}
@@ -403,8 +431,8 @@ function printView(title,txt,msg){
 }
 $("#clCopy").addEventListener("click",()=>copy(clText(),$("#clMsg")));
 $("#qCopy").addEventListener("click",()=>copy(qText(),$("#qMsg")));
-$("#clPrint").addEventListener("click",()=>printView("Checklist assurantiesoftware",clText(),$("#clMsg")));
-$("#qPrint").addEventListener("click",()=>printView("50 vragen aan uw softwareleverancier",qText(),$("#qMsg")));
+$("#clPrint").addEventListener("click",()=>printView("Checklist CRM-software – "+OFFICE_LBL[OFFICE],clText(),$("#clMsg")));
+$("#qPrint").addEventListener("click",()=>printView("Vragen aan uw softwareleverancier – "+OFFICE_LBL[OFFICE],qText(),$("#qMsg")));
 $("#clReset").addEventListener("click",()=>{cl.clear();document.querySelectorAll("#clList input").forEach(i=>i.checked=false);updCL();$("#clMsg").textContent="Checklist leeggemaakt.";});
 $("#qReset").addEventListener("click",()=>{for(const k in qa)delete qa[k];document.querySelectorAll("#qList textarea").forEach(t=>t.value="");document.querySelectorAll("#qList select").forEach(s=>s.value="");document.querySelectorAll("#qList li").forEach(li=>delete li.dataset.r);updQ();$("#qMsg").textContent="Antwoorden leeggemaakt.";});
 
