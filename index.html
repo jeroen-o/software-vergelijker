@@ -887,7 +887,7 @@ function renderCompareTable(){
   const V=cmpOrder(DATA.vendors.filter(v=>state.compare.has(v.id)));
   if(V.length<2){ $("#cmpTable").innerHTML=`<tbody><tr><td class="muted">Selecteer minimaal 2 pakketten.</td></tr></tbody>`; return; }
   let h=`<thead><tr><th>Criterium</th>${V.map(v=>`<th>${esc(v.naam)}</th>`).join("")}</tr></thead><tbody>`;
-  h+=`<tr><td><b>Totaalscore</b></td>${V.map(v=>{const t=totalScore(v);return `<td><b>${fmtNum(t.score)}</b> / 10 <span class="muted">(dekking ${fmtPct(t.coverage*100)})</span></td>`}).join("")}</tr>`;
+  h+=`<tr><td><b>Totaalscore</b> <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Gewogen gemiddelde van alle criteria, omgerekend naar een cijfer van 0 tot 10. Ja = 1 punt, deels = ½, nee = 0. Onbekend telt mee volgens de instelling bij de Ranglijst (standaard 0). Elk onderdeel weegt zoals ingesteld bij Weging per onderdeel. Dekking = het deel van de criteria waarvoor een openbare bron is gevonden; een lage dekking betekent dat er veel onbekend is, niet dat het pakket slechter is.</span></span></td>${V.map(v=>{const t=totalScore(v);return `<td><b>${fmtNum(t.score)}</b> / 10 <span class="muted">(dekking ${fmtPct(t.coverage*100)})</span></td>`}).join("")}</tr>`;
   h+=`<tr><td>Leverancier</td>${V.map(v=>`<td>${esc(v.leverancier)}</td>`).join("")}</tr>`;
   FEIT.forEach(([k,l])=>{ h+=`<tr><td>${l}</td>${V.map(v=>`<td>${esc(feit(v,k))}</td>`).join("")}</tr>`; });
   DATA.categories.forEach(c=>{
