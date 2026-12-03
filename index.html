@@ -197,7 +197,7 @@ td.val{text-align:center;white-space:nowrap}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .toolbar label{font-size:13.5px;display:flex;gap:6px;align-items:center}
 select,input[type=search]{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
-.wiz-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wiz-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wiz-top{margin:-4px 0 12px}
 .pl{margin:6px 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:12.5px}.pl-h{font-weight:700;margin-bottom:4px}.pl-r{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:start;padding:3px 0;border-top:1px solid var(--line)}.pl-r:first-of-type{border-top:0}.pl-l{font-weight:600}.pl-n{color:var(--muted);grid-column:1/-1}
 .plat{margin:0 0 18px}.plat h3{margin:0 0 10px;font-size:16px}.plat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .pcard{display:flex;flex-direction:column;gap:6px}.plogo{display:flex;align-items:center;justify-content:center;height:72px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}.plogo img{max-height:56px;max-width:80%;object-fit:contain}.plogo-dark{background:#454d5b;border-color:#454d5b}
@@ -313,6 +313,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
     <div class="grid2">
       <form class="card wiz" id="wizForm" onsubmit="return false">
         <h3>Wat heeft uw kantoor nodig?</h3>
+        <div class="wiz-btns wiz-top"><button type="button" id="wizReset">Wis keuzes</button> <button type="button" id="wizAll">Alle eisen aan</button> <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Wis keuzes: alle moet-eisen uit, grootte en adviespakketten terug naar de standaard. Alle eisen aan: zet alle moet-eisen weer aan. Het gekozen type kantoor blijft in beide gevallen staan.</span></span></div>
         <fieldset><legend>Wat voor kantoor bent u? <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Bepaalt op welke doelgroep wordt gecontroleerd (hypotheek, schade, volmacht). Pakketten die zich volgens de bronnen niet op uw doelgroep richten, worden niet getoond (bijv. een hypotheekpakket bij een assurantiekantoor). Bij Volmachtkantoor ziet u alleen pakketten met een volmachtsysteem.</span></span></legend>
           <label><input type="radio" name="type" value="hyp" id="wz-t1" checked> Hypotheekkantoor</label>
           <label><input type="radio" name="type" value="ass" id="wz-t2"> Assurantiekantoor</label>
@@ -371,7 +372,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
           <label><input type="checkbox" name="req" value="compIsae" id="wz-isae"> ISAE 3402-verklaring (type II) <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Rapport van een accountant die de beheersmaatregelen van de leverancier zelf over een periode heeft getoetst (type II). Een rapport van alleen de hostingpartij telt niet. Vaak alleen op aanvraag beschikbaar, dus ‘onbekend’ betekent niet dat het ontbreekt.</span></span></label>
           <label><input type="checkbox" name="req" value="supTel" id="wz-tel"> Telefonische helpdesk <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">De leverancier is telefonisch bereikbaar voor vragen en storingen.</span></span></label>
         </fieldset>
-        <div class="wiz-btns"><button type="button" id="wizReset">Wis keuzes</button> <button type="button" id="wizAll">Alle eisen aan</button> <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Wis keuzes: alle moet-eisen uit, grootte en adviespakketten terug naar de standaard. Alle eisen aan: zet alle moet-eisen weer aan. Het gekozen type kantoor blijft in beide gevallen staan.</span></span></div>
+        
       </form>
       <div>
         <div class="wiz-sum" id="wizSum"></div>
@@ -1229,11 +1230,28 @@ function renderWeights(){
 /* Eén keuze voor type kantoor, gedeeld door alle pagina's */
 let OFFICE="hyp";
 const OFFICE_GROUPS=["type","rtype","mtype","ctype","otype","vtype"];
-function officeVendors(){ const need=OFFICE?TYPE_DG[OFFICE]:[]; return DATA.vendors.filter(v=>need.every(d=>v.doelgroep.includes(d))); }
+const OFFICE_EXPL={
+  "":"Alle 12 pakketten, zonder selectie op type kantoor.",
+  hyp:"Selectie: alleen software die op de HDN-lijst staat als softwarepakket intermediair met hypotheekberichten (hdn.nl, dec. 2026).",
+  ass:"Selectie: alleen software die aantoonbaar is aangesloten op de assurantieketen: op de partnerlijst van Aplaza of Solera TIME, of met SIVI/AFD-berichtenverkeer volgens openbare bronnen.",
+  beide:"Selectie: alleen software die op de HDN-lijst staat én is aangesloten op de assurantieketen (Aplaza, Solera TIME en/of SIVI/AFD).",
+  volm:"Selectie: software die zich volgens openbare bronnen richt op volmachtbedrijven (volmachtsysteem)."
+};
+function addOfficeTips(){
+  document.querySelectorAll(OFFICE_GROUPS.map(n=>`input[name="${n}"]`).join(",")).forEach(i=>{
+    const l=i.closest("label"); if(!l||l.querySelector(".info")||OFFICE_EXPL[i.value]==null) return;
+    l.insertAdjacentHTML("beforeend",` <span class="info" tabindex="0" role="button" aria-label="Uitleg selectie"><span class="tip" role="tooltip">${esc(OFFICE_EXPL[i.value])}</span></span>`);
+  });
+}
+document.addEventListener("click",e=>{ const i=e.target.closest&&e.target.closest("label .info"); if(i&&i.closest(".vtype,fieldset")) e.preventDefault(); },true);
+function assChain(v){ return factCls(v,"aplaza")==="ja" || factCls(v,"time")!=="onb" || val(v,"kopSivi")==="ja"; }
+const chainReq=o=>o==="ass"||o==="beide";
+function officeOK(v,o){ const need=o?TYPE_DG[o]:[]; return need.every(d=>v.doelgroep.includes(d)) && (!chainReq(o)||assChain(v)); }
+function officeVendors(){ return DATA.vendors.filter(v=>officeOK(v,OFFICE)); }
 function visibleVendors(){ return officeVendors(); }
 function officeMsg(){
   const V=officeVendors(), hid=DATA.vendors.filter(v=>!V.includes(v)), need=OFFICE?TYPE_DG[OFFICE]:[];
-  const t = OFFICE ? `${V.length} pakketten gericht op ${need.map(d=>DG_LABEL[d].toLowerCase()).join(" en ")}.${need.includes("hyp")?" Voor hypotheken tellen alleen pakketten die als softwarepakket intermediair met hypotheekberichten op de HDN-lijst staan.":""}${hid.length?" Niet getoond: "+hid.map(v=>v.naam).join(", ")+".":""}` : "Alle 12 pakketten.";
+  const t = OFFICE ? `${V.length} pakketten gericht op ${need.map(d=>DG_LABEL[d].toLowerCase()).join(" en ")}.${OFFICE_EXPL[OFFICE]?" "+OFFICE_EXPL[OFFICE]:""}${hid.length?" Niet getoond: "+hid.map(v=>v.naam).join(", ")+".":""}` : "Alle 12 pakketten.";
   document.querySelectorAll(".office-msg").forEach(p=>p.textContent=t);
 }
 function setOffice(v,from){
@@ -1282,7 +1300,7 @@ function factCls(v,k){ const t=feit(v,k); return /^Ja\b|^Hypotheek/.test(t)?"ja"
 function renderMatrix(){
   const catSel=$("#matrixCat").value, q=$("#matrixSearch").value.trim().toLowerCase(), diff=$("#matrixDiff").checked;
   const mt=OFFICE, need=mt?TYPE_DG[mt]:[];
-  const V=DATA.vendors.filter(v=>need.every(d=>v.doelgroep.includes(d)));
+  const V=officeVendors();
   const hid=DATA.vendors.filter(v=>!V.includes(v));
   $("#mtypeMsg").textContent = mt ? `${V.length} pakketten gericht op ${need.map(d=>DG_LABEL[d].toLowerCase()).join(" en ")}.${hid.length?" Niet getoond: "+hid.map(v=>v.naam).join(", ")+".":""}` : "";
   let h=`<thead><tr><th>Criterium</th>${V.map(v=>`<th style="text-align:center">${esc(v.naam)}</th>`).join("")}</tr></thead><tbody>`;
@@ -1355,7 +1373,7 @@ function feitenHtml(v){
 function renderVendors(){
   const vt=OFFICE;
   const need=vt?TYPE_DG[vt]:[];
-  const shown=DATA.vendors.filter(v=>need.every(d=>v.doelgroep.includes(d)));
+  const shown=officeVendors();
   const hidden=DATA.vendors.filter(v=>!shown.includes(v));
   $("#vtypeMsg").textContent = vt ? `${shown.length} pakket${shown.length===1?"":"ten"} gericht op ${need.map(d=>DG_LABEL[d].toLowerCase()).join(" en ")}.${hidden.length?" Niet getoond: "+hidden.map(v=>v.naam).join(", ")+".":""}` : "";
   if(typeof renderPlatforms==="function"&&document.getElementById("platGrid")) setTimeout(renderPlatforms);
@@ -1482,13 +1500,14 @@ function renderWizard(){
   let rows=DATA.vendors.map(v=>{
     const checks=[
       ...dg.map(d=>{const ok=v.doelgroep.includes(d), known=v.doelgroep.length>0; return {label:DG_LABEL[d], x: ok?"ja":(known?"nee":"onb"), note: ok?"Doelgroep bevestigd":(known?"Pakket richt zich volgens de bronnen niet op deze doelgroep":"Doelgroep onbekend")}}),
+      ...(chainReq(type)?[{label:"Assurantieketen (Aplaza, Solera TIME of SIVI/AFD)", x: assChain(v)?"ja":"nee", note: assChain(v)?"Op partnerlijst Aplaza/Solera of SIVI/AFD aangetoond":"Niet op de partnerlijst van Aplaza of Solera en geen SIVI/AFD aangetoond"}]:[]),
       ...req.map(id=>({label:REQ_LABEL[id], x: val(v,id), note: v.notes[id]||"Niet openbaar gevonden"}))
     ];
     const match = checks.length? checks.reduce((a,c)=>a+MATCH[c.x],0)/checks.length : 1;
     const fails = checks.filter(c=>c.x==="nee").length;
     return { v, checks, match, fails, total: totalScore(v) };
   });
-  const hiddenDg=rows.filter(r=>r.checks.slice(0,dg.length).some(c=>c.x==="nee"));
+  const hiddenDg=rows.filter(r=>r.checks.slice(0,dg.length+(chainReq(type)?1:0)).some(c=>c.x==="nee"));
   rows=rows.filter(r=>!hiddenDg.includes(r));
   const srt=$("#wzSort").value;
   rows.sort((a,b)=> srt==="score" ? (b.total.score-a.total.score || b.match-a.match)
@@ -1513,7 +1532,8 @@ function renderWizard(){
   const nOut=rows.filter(r=>r.fails).length;
   $("#wizSum").innerHTML = n ? `${n} eis${n>1?"en":""} geselecteerd · ${rows.length-nOut} pakketten voldoen zonder harde “nee”${nOut?` · ${nOut} pakket${nOut>1?"ten vallen":" valt"} af op een moet-eis (rode regel bij het pakket)`:""}` : "Selecteer links wat uw kantoor nodig heeft. Zonder eisen ziet u de algemene ranglijst.";
   const okTop=new Set(rows.filter(r=>!r.fails).slice(0,3).map(r=>r.v.id));
-  const hidHtml = hiddenDg.length ? `<p class="muted" style="font-size:13px;margin:0 0 10px">Niet getoond, want niet gericht op ${esc(dg.map(d=>DG_LABEL[d].toLowerCase()).join(" en "))}: ${esc(hiddenDg.map(r=>r.v.naam).join(", "))}.</p>` : "";
+  const hidD=hiddenDg.filter(r=>r.checks.slice(0,dg.length).some(c=>c.x==="nee")), hidC=hiddenDg.filter(r=>!hidD.includes(r));
+  const hidHtml = (hidD.length ? `<p class="muted" style="font-size:13px;margin:0 0 6px">Niet getoond, want niet gericht op ${esc(dg.map(d=>DG_LABEL[d].toLowerCase()).join(" en "))}: ${esc(hidD.map(r=>r.v.naam).join(", "))}.</p>` : "") + (hidC.length ? `<p class="muted" style="font-size:13px;margin:0 0 10px">Niet getoond, want niet aantoonbaar aangesloten op de assurantieketen (Aplaza, Solera TIME of SIVI/AFD): ${esc(hidC.map(r=>r.v.naam).join(", "))}.</p>` : "");
   $("#wizResult").innerHTML = hidHtml + rows.map((r,i)=>`
     <div class="rank-item ${n&&okTop.has(r.v.id)?"top":""} ${r.fails?"out":""}">
       <div class="rank-pos">${i+1}</div>
@@ -1635,7 +1655,7 @@ $("#ovChips").addEventListener("click",e=>{ const c=e.target.closest(".ov-chip")
 document.querySelectorAll("input[name=otype]").forEach(i=>i.addEventListener("change",()=>{ovSel=null;renderOverlap();}));
 function renderAll(){ renderRanking(); renderMatrix(); renderCompareTable(); renderVendors(); renderWizard(); renderOverlap(); }
 $("#peildatum").textContent = DATA.peildatum;
-renderCriteria(); renderWeights(); renderCompare(); applyTypeDefaults(); renderAll(); officeMsg();
+renderCriteria(); renderWeights(); renderCompare(); applyTypeDefaults(); renderAll(); officeMsg(); addOfficeTips();
 
 /* Uitleg per onderdeel in de ranglijst */
 function catDetailHtml(v,c){
