@@ -45,6 +45,7 @@ main{padding-block:24px 48px}
 h2{font-size:21px;margin:0 0 6px;text-wrap:balance}
 .vtype{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.vtype-lab{font-weight:600;font-size:14px;margin-right:4px}.vtype label{display:flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13.5px;cursor:pointer}.vtype label:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .lead{color:var(--muted);margin:0 0 16px;max-width:68ch}
+.ksel{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--card);border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:13.5px;max-width:80ch}.ksel b{display:block;margin-bottom:2px}.ksel a{color:var(--accent)}
 .bar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
 .btn{font:600 14px var(--font);border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 14px;cursor:pointer}
 .btn:hover{border-color:var(--navy-2)}
@@ -145,6 +146,7 @@ footer a,main a{color:var(--navy-2)}
       <label><input type="radio" name="cltype" value="beide"> Hypotheek- &amp; assurantiekantoor</label>
       <label><input type="radio" name="cltype" value="volm"> Volmachtkantoor</label>
     </div>
+    <div class="ksel" id="clSel" aria-live="polite"></div>
     <h2>Checklist: eisen aan uw pakket als <span id="clKind">hypotheekkantoor</span></h2>
     <p class="lead">Vink af wat het pakket aantoonbaar biedt. <b>Must</b> is een harde eis; ontbreekt die, dan valt het pakket af. <b>Should</b> is gewenst en weegt mee in uw keuze. Vul de checklist per pakket in.</p>
     <div class="bar-row">
@@ -169,6 +171,7 @@ footer a,main a{color:var(--navy-2)}
       <label><input type="radio" name="qtype" value="beide"> Hypotheek- &amp; assurantiekantoor</label>
       <label><input type="radio" name="qtype" value="volm"> Volmachtkantoor</label>
     </div>
+    <div class="ksel" id="qSel" aria-live="polite"></div>
     <h2><span id="qN">50</span> vragen aan uw softwareleverancier</h2>
     <p class="lead">Stel deze vragen schriftelijk en vraag om bewijs (certificaat, rapport, contracttekst). Noteer het antwoord en beoordeel het. Een antwoord zonder bewijs telt als twijfel.</p>
     <div class="tally" id="qTally"></div>
@@ -250,7 +253,7 @@ const CL=[
   ["m","Volmachtmodule: acceptatie, polisopmaak, schade en afrekening met volmachtgevers",null,["volm"]]]},
  {t:"Keten en koppelingen",i:"Hoe minder handwerk tussen u, de maatschappijen en uw klant, hoe minder fouten.",it:[
   ["m","SIVI All Finance Datacatalogus (AFD 2.0) voor polis- en schadeberichten",null,["ass","beide","volm"]],
-  ["m","Koppeling met de prolongatie- en mutatiestroom (Aplaza, Solera/TIME, maatschappijen)",null,["ass","beide","volm"]],
+  ["m","Aantoonbaar aangesloten op de assurantieketen: partner van Aplaza of Solera TIME, of SIVI/AFD-berichtenverkeer met maatschappijen","Knock-out bij assurantie: zonder ketenaansluiting typt u mutaties en prolongaties over. Controleer de partnerlijsten van Aplaza en Solera TIME.",["ass","beide","volm"]],
   ["m","HDN-koppeling voor aanvragen, statusberichten en informatieberichten","Controleer op de HDN-lijst of het pakket als softwarepakket intermediair is gecertificeerd.",["hyp","beide"]],
   ["s","Koppeling met adviessoftware (bijv. Adviesbox, Fastlane, Figlo)",null,["hyp","beide"]],
   ["m","Open API met documentatie en data-export in een standaardformaat"],
@@ -320,7 +323,7 @@ const QS=[
  {t:"Functionaliteit en keten",q:[
   ["Welke branches en producten ondersteunt de polisadministratie volledig?","Let op uitzonderingen zoals zakelijke pakketpolissen of inkomen.",["ass","beide","volm"]],
   ["Welke SIVI AFD-versie gebruikt u, en welk deel van mutaties en prolongaties gaat zonder handwerk?","Vraag om een percentage uit de praktijk, niet om een belofte.",["ass","beide","volm"]],
-  ["Met welke maatschappijen, Aplaza en Solera/TIME heeft u actieve koppelingen?","Leg de lijst naast de maatschappijen in uw portefeuille.",["ass","beide","volm"]],
+  ["Staat u op de partnerlijst van Aplaza en/of Solera TIME, en met welke maatschappijen heeft u actieve koppelingen?","Controleer de partnerlijsten zelf en leg de lijst naast de maatschappijen in uw portefeuille.",["ass","beide","volm"]],
   ["Hoe werken premie-, provisie- en incasso-administratie, en hoe stemmen we af met maatschappijen?","Vraag een demo met uw eigen afrekenwijze.",["ass","beide","volm"]],
   ["Staat u als softwarepakket intermediair gecertificeerd op de HDN-lijst, en welke berichtsoorten ondersteunt u?","Aanvraag, status, informatiebericht, brondata. Controleer dit zelf op hdn.nl.",["hyp","beide"]],
   ["Met welke adviessoftware (bijv. Adviesbox, Fastlane, Figlo) koppelt u, en gaan gegevens in beide richtingen?","",["hyp","beide"]],
@@ -378,6 +381,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const fmt=n=>new Intl.NumberFormat("nl-NL").format(n);
 let OFFICE="hyp";
 const OFFICE_LBL={hyp:"Hypotheekkantoor",ass:"Assurantiekantoor",beide:"Hypotheek- & assurantiekantoor",volm:"Volmachtkantoor"};
+const L_HDN='<a href="https://hdn.nl/over-ons/aangesloten-partijen/" target="_blank" rel="noopener">HDN-lijst</a>', L_APL='<a href="https://aplaza.nl/dienstverlenende-platforms/" target="_blank" rel="noopener">Aplaza</a>', L_TIME='<a href="https://solera.nl/time" target="_blank" rel="noopener">Solera TIME</a>';
+const KSEL={hyp:`Het pakket staat op de ${L_HDN} als softwarepakket intermediair met hypotheekberichten. Staat het er niet op, dan valt het af.`,
+  ass:`Het pakket is aantoonbaar aangesloten op de assurantieketen: partner van ${L_APL} of ${L_TIME}, of SIVI/AFD-berichtenverkeer met maatschappijen. Zonder ketenaansluiting valt het af.`,
+  beide:`Het pakket staat op de ${L_HDN} én is aangesloten op de assurantieketen: ${L_APL}, ${L_TIME} en/of SIVI/AFD. Ontbreekt een van beide, dan valt het af.`,
+  volm:`Het pakket richt zich op volmachtbedrijven (volmachtmodule). Een aansluiting op ${L_APL}, ${L_TIME} of SIVI/AFD is voor de polis- en schadestroom met volmachtgevers ook een must.`};
+function renderKsel(){ const h=`<b>Ketenselectie voor ${OFFICE_LBL[OFFICE].toLowerCase()}</b>${KSEL[OFFICE]}`; $("#clSel").innerHTML=h; $("#qSel").innerHTML=h; }
 const cl=new Set(), qa={}; // alleen in het geheugen (geschikt voor Google Sites-embed)
 
 function renderCL(){
@@ -398,7 +407,7 @@ function updCL(){
 }
 $("#clList").addEventListener("change",e=>{const li=e.target.closest("li");if(!li)return;e.target.checked?cl.add(li.dataset.id):cl.delete(li.dataset.id);updCL();});
 $("#onlyMust").addEventListener("change",updCL);
-document.addEventListener("change",e=>{if(e.target.name!=="cltype"&&e.target.name!=="qtype")return;OFFICE=e.target.value;document.querySelectorAll('input[name=cltype],input[name=qtype]').forEach(i=>i.checked=i.value===OFFICE);$("#clKind").textContent=OFFICE_LBL[OFFICE].toLowerCase();renderCL();renderQ();});
+document.addEventListener("change",e=>{if(e.target.name!=="cltype"&&e.target.name!=="qtype")return;OFFICE=e.target.value;document.querySelectorAll('input[name=cltype],input[name=qtype]').forEach(i=>i.checked=i.value===OFFICE);$("#clKind").textContent=OFFICE_LBL[OFFICE].toLowerCase();renderCL();renderQ();renderKsel();});
 
 function qVis(){ const out=[]; let key=0, n=0; QS.forEach(g=>{ const items=[]; g.q.forEach(([q,w,ty])=>{ key++; if(ty&&!ty.includes(OFFICE)) return; n++; items.push({key,n,q,w}); }); if(items.length) out.push({t:g.t,items}); }); return {groups:out,total:n}; }
 function renderQ(){
@@ -443,7 +452,7 @@ function show(){
   document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.dataset.v===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
 }
 addEventListener("hashchange",()=>{show();scrollTo(0,0);});
-renderCL();renderQ();show();
+renderCL();renderQ();renderKsel();show();
 </script>
 </body>
 </html>
