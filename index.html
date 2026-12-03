@@ -160,7 +160,7 @@ section.panel.active{display:block}
 .weights .row{display:flex;align-items:center;gap:8px}
 .weights input[type=range]{flex:1;accent-color:var(--accent)}
 .weights output{width:22px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.filters{margin-top:16px}
+.filters{margin-top:0}
 .filters label{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}
 .ranking{display:grid;gap:10px}
 .rank-item{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
@@ -375,13 +375,13 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
     <header class="page-head"><h2>Ranglijst</h2><p>Totaalscore per pakket op basis van alle criteria. Pas links de weging per onderdeel aan; klik op een onderdeel voor uitleg.</p></header>
     <div class="grid2">
       <aside class="card weights">
-        <h3>Weging per onderdeel</h3>
-        <div id="weights"></div>
-        <button type="button" id="btnReset" style="margin-top:12px;width:100%">Standaardweging herstellen</button>
         <div class="filters">
-          <h3 style="margin-top:6px">Doelgroep</h3>
+          <h3>Doelgroep</h3>
           <div id="targetFilter"></div>
         </div>
+        <h3 style="margin-top:18px">Weging per onderdeel</h3>
+        <div id="weights"></div>
+        <button type="button" id="btnReset" style="margin-top:12px;width:100%">Standaardweging herstellen</button>
       </aside>
       <div>
         <div class="toolbar">
