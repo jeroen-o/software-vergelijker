@@ -1,7 +1,7 @@
 # CRM Vergelijker – hypotheek- en assurantieadviseurs
 
 Standalone vergelijkingssite (één `index.html`, geen build-step, geen externe API's, geen localStorage) voor CRM/back-office-pakketten:
-GetMore, Assu, SUPP (Suppsonic), Assistent, Online Pro, ePlus en eBlinqx.
+GetMore, Assu, SUPP (Suppsonic), Assistent, Online Pro, ePlus, eBlinqx, Accelerate en DossierData.
 
 ## Functies
 - Ranglijst met instelbare weging per onderdeel en doelgroepfilter
