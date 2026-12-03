@@ -205,6 +205,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
           <label><input type="checkbox" name="req" value="kopAnva" id="wz-anva"> Koppeling met ANVA</label>
           <label><input type="checkbox" name="req" value="kopSivi" id="wz-sivi"> SIVI/AFD-standaard</label>
           <label><input type="checkbox" name="req" value="kopProl" id="wz-prol"> Prolongatie-import (Aplaza/Solera/ADN)</label>
+          <label><input type="checkbox" name="req" value="dmsDoc" id="wz-dms"> Documentbeheer in het dossier</label>
+          <label><input type="checkbox" name="req" value="dmsExtern" id="wz-dmsx"> Koppeling met extern DMS (SharePoint/OneDrive)</label>
           <label><input type="checkbox" name="req" value="mailOutlook" id="wz-m365"> Outlook / Microsoft 365</label>
           <label><input type="checkbox" name="req" value="mailDossier" id="wz-maild"> E-mail archiveren in dossier</label>
           <label><input type="checkbox" name="req" value="mailAgenda" id="wz-agenda"> Agenda-koppeling (Outlook/Google)</label>
@@ -306,7 +308,11 @@ const DATA = {
       uitleg:"Een sluitend dossier is cruciaal voor Wft-verantwoording en AFM-onderzoek.",
       items:[
         ["dmsDoc","Documentbeheer (DMS) per relatie/dossier"],
-        ["dmsTpl","Sjablonen en documentgeneratie"]
+        ["dmsTpl","Sjablonen en documentgeneratie"],
+        ["dmsScan","Scannen / digitale postkamer (OCR)"],
+        ["dmsAI","AI-documentherkenning (classificeren, gegevens uitlezen)"],
+        ["dmsExtern","Koppeling met extern DMS/opslag (SharePoint, OneDrive, Hyarchis e.d.)"],
+        ["dmsArchief","Archivering met bewaartermijnen, versiebeheer en audit-trail"]
       ]},
     { id:"mail", kort:"Mail & agenda", naam:"E-mail- & agendakoppeling", gewicht:4,
       uitleg:"Adviseurs werken de hele dag in hun mailbox. Goede integratie voorkomt dubbel werk en zorgt dat correspondentie compleet in het dossier staat (Wft-dossiervorming).",
@@ -702,7 +708,7 @@ $("#btnTheme").addEventListener("click",()=>{
 });
 
 /* Keuzehulp */
-const REQ_LABEL = { techSaas:"Cloud", techMob:"Adviseurs-app", kopHdn:"HDN", kopAnva:"ANVA", kopSivi:"SIVI/AFD", kopProl:"Prolongatie", mailOutlook:"Microsoft 365", mailDossier:"Mail in dossier", mailAgenda:"Agenda-koppeling", kcTel:"Telefonie", kcPortal:"Klantportaal", kcSign:"E-handtekening", relZorg:"Zorgplicht", compIso:"ISO 27001", conMaand:"Flexibel contract", supTel:"Helpdesk", techSmall:"Klein kantoor", techLarge:"Groot kantoor" };
+const REQ_LABEL = { techSaas:"Cloud", techMob:"Adviseurs-app", kopHdn:"HDN", kopAnva:"ANVA", kopSivi:"SIVI/AFD", kopProl:"Prolongatie", mailOutlook:"Microsoft 365", mailDossier:"Mail in dossier", mailAgenda:"Agenda-koppeling", kcTel:"Telefonie", dmsDoc:"Documentbeheer", dmsExtern:"Extern DMS", kcPortal:"Klantportaal", kcSign:"E-handtekening", relZorg:"Zorgplicht", compIso:"ISO 27001", conMaand:"Flexibel contract", supTel:"Helpdesk", techSmall:"Klein kantoor", techLarge:"Groot kantoor" };
 const DG_LABEL = { hyp:"Hypotheek", schade:"Schade", volmacht:"Volmacht" };
 const TYPE_DG = { hyp:["hyp"], ass:["schade"], beide:["hyp","schade"], volm:["schade","volmacht"] };
 const TYPE_REQ = { hyp:["kopHdn","relZorg"], ass:["kopProl","kopSivi","relZorg"], beide:["kopHdn","kopProl","relZorg"], volm:["kopProl","kopSivi","kopAnva"] };
