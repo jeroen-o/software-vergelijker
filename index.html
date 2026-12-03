@@ -85,6 +85,8 @@ header.top .tabs{margin:0;border:none;gap:2px;min-width:0;scrollbar-width:none}
 header.top .tabs::-webkit-scrollbar{display:none}
 header.top .tab{color:rgba(255,255,255,.78);padding:8px 10px;border-bottom:3px solid transparent;margin:0;font-size:14px}
 header.top .tab:hover{color:#fff}
+header.top .tab[hidden]{display:none!important}
+#btnHome.is-cur{background:rgba(255,255,255,.14);border-color:var(--accent)}
 header.top .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--accent)}
 @media (max-width:1300px){header.top .brand p{display:block}header.top .wrap{flex-wrap:wrap}header.top .top-actions{flex:1 1 100%;flex-wrap:nowrap;min-width:0}header.top .tabs{flex:1 1 auto;overflow-x:auto}}
 @media (max-width:600px){header.top .tab{padding:6px 8px;font-size:13px}}
@@ -258,10 +260,10 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
       </div>
     </div>
     <div class="top-actions">
-      <button class="btn-ghost" id="btnHome" type="button" aria-label="Naar de startpagina">⌂<span class="lbl"> Home</span></button>
-      <button class="btn-ghost" id="btnMenu" type="button" aria-expanded="false" aria-controls="mainTabs">☰ <span id="menuCur">Keuzehulp</span></button>
+      <button class="btn-ghost is-cur" id="btnHome" type="button" aria-label="Naar de startpagina">⌂<span class="lbl"> Home</span></button>
+      <button class="btn-ghost" id="btnMenu" type="button" aria-expanded="false" aria-controls="mainTabs">☰ <span id="menuCur">Home</span></button>
       <nav class="tabs" id="mainTabs" role="tablist">
-        <button class="tab" role="tab" aria-selected="true" data-tab="wizard">Keuzehulp</button>
+        <button class="tab" role="tab" aria-selected="true" data-tab="wizard" hidden>Home</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="ranking">Ranglijst</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="matrix">Vergelijkingsmatrix</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="compare">Naast elkaar</button>
@@ -1080,6 +1082,7 @@ document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));
   document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+t.dataset.tab));
   if(typeof placeAsk==="function") placeAsk();
+  $("#btnHome").classList.toggle("is-cur",t.dataset.tab==="wizard");
   if(typeof setRoute==="function" && !t.dataset.nohist) setRoute(t.dataset.tab);
   document.title = (t.dataset.tab==="wizard"?"":t.textContent+" – ")+"CRM Vergelijker Adviseurs";
   if(!t.dataset.silent){ const p=$("#p-"+t.dataset.tab); const y=p.getBoundingClientRect().top+scrollY-document.querySelector("header.top").offsetHeight-8; window.scrollTo({top:Math.max(0,y),behavior:"smooth"}); }
