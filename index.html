@@ -197,6 +197,7 @@ td.val{text-align:center;white-space:nowrap}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .toolbar label{font-size:13.5px;display:flex;gap:6px;align-items:center}
 select,input[type=search]{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.wiz-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .vtype{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
 .vtype-lab{font-weight:600;font-size:14px;margin-right:4px}
 .vtype label{display:flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13.5px;cursor:pointer}
@@ -362,7 +363,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
           <label><input type="checkbox" name="req" value="compIsae" id="wz-isae"> ISAE 3402-verklaring (type II) <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Rapport van een accountant die de beheersmaatregelen van de leverancier zelf over een periode heeft getoetst (type II). Een rapport van alleen de hostingpartij telt niet. Vaak alleen op aanvraag beschikbaar, dus ‘onbekend’ betekent niet dat het ontbreekt.</span></span></label>
           <label><input type="checkbox" name="req" value="supTel" id="wz-tel"> Telefonische helpdesk <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">De leverancier is telefonisch bereikbaar voor vragen en storingen.</span></span></label>
         </fieldset>
-        <button type="button" id="wizReset">Wis keuzes</button> <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Zet alle keuzes terug naar de standaard: alle moet-eisen aan, geen adviespakket gekozen. Het gekozen type kantoor blijft staan.</span></span>
+        <div class="wiz-btns"><button type="button" id="wizReset">Wis keuzes</button> <button type="button" id="wizAll">Alle eisen aan</button> <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Wis keuzes: alle moet-eisen uit, grootte en adviespakketten terug naar de standaard. Alle eisen aan: zet alle moet-eisen weer aan. Het gekozen type kantoor blijft in beide gevallen staan.</span></span></div>
       </form>
       <div>
         <div class="wiz-sum" id="wizSum"></div>
@@ -1528,7 +1529,9 @@ function placeTip(i){
 ["mouseover","focusin","click"].forEach(ev=>document.addEventListener(ev,e=>{ const i=e.target.closest&&e.target.closest(".info"); if(i) requestAnimationFrame(()=>placeTip(i)); }));
 addEventListener("scroll",()=>document.querySelectorAll(".info.open,.info:hover,.info:focus").forEach(placeTip),true);
 addEventListener("resize",()=>document.querySelectorAll(".info.open,.info:hover,.info:focus").forEach(placeTip));
-$("#wizReset").addEventListener("click",()=>{ const t=OFFICE; $("#wizForm").reset(); const r=$("#wizForm").querySelector(`input[name=type][value="${t}"]`); if(r) r.checked=true; applyTypeDefaults(); renderWizard(); const b=$("#wizReset"); b.textContent="Keuzes gewist ✓"; clearTimeout(b._t); b._t=setTimeout(()=>b.textContent="Wis keuzes",1500); });
+function wizFlash(id,txt){ const b=$(id), o=b.dataset.o||(b.dataset.o=b.textContent); b.textContent=txt; clearTimeout(b._t); b._t=setTimeout(()=>b.textContent=o,1500); }
+$("#wizReset").addEventListener("click",()=>{ const f=$("#wizForm"); f.querySelectorAll("input[name=req]").forEach(i=>i.checked=false); ["#wz-size","#wz-adv","#wz-adv2"].forEach(id=>{ const el=$(id); if(el) el.value=[...el.options].find(o=>o.defaultSelected)?.value??el.options[0].value; }); renderWizard(); wizFlash("#wizReset","Keuzes gewist ✓"); });
+$("#wizAll").addEventListener("click",()=>{ $("#wizForm").querySelectorAll("input[name=req]").forEach(i=>i.checked=true); renderWizard(); wizFlash("#wizAll","Alle eisen aan ✓"); });
 
 
 /* Overlap */
