@@ -112,7 +112,9 @@ header.top .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--accen
 .ov-radar .grid{fill:none;stroke:var(--line);stroke-width:1}
 .ov-radar .axis{stroke:var(--line);stroke-width:1}
 .ov-radar .ring-lab{fill:var(--muted);font-size:12px}
-.ov-radar .ax-lab{fill:var(--text);font-size:15px;font-weight:600}
+.ov-radar .ax-html{position:absolute;display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:13.5px;font-weight:600;color:var(--text);transform:translate(-50%,-50%)}
+.ov-radar .ax-html.start{transform:translate(0,-50%)}
+.ov-radar .ax-html.end{transform:translate(-100%,-50%)}
 .ov-radar .poly{stroke-width:2;stroke-linejoin:round}
 .ov-radar .dot{stroke:var(--card);stroke-width:2}
 .ov-radar .hit{fill:transparent;cursor:pointer}
@@ -130,7 +132,7 @@ header.top .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--accen
 .ov-uniq article{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px}
 .ov-uniq h4{margin:0 0 4px;font-size:14px}
 .ov-uniq ul{margin:4px 0 0;padding-left:18px}
-@media (max-width:600px){.ov-radar .ax-lab{font-size:21px}.ov-radar .ring-lab{font-size:15px}.ov-radar .dot{r:6}.ov-tbl td button{width:38px;height:34px;font-size:11.5px}.ov-cols{grid-template-columns:1fr}}
+@media (max-width:600px){.ov-radar .ax-html{font-size:11px;gap:2px}.ov-radar .ax-html .info{width:14px;height:14px;font-size:10px}.ov-radar .ring-lab{font-size:15px}.ov-radar .dot{r:6}.ov-tbl td button{width:38px;height:34px;font-size:11.5px}.ov-cols{grid-template-columns:1fr}}
 #btnMenu{display:none}
 @media (max-width:600px){
   #btnMenu{display:inline-flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;justify-content:flex-start;overflow:hidden;white-space:nowrap}
@@ -220,7 +222,7 @@ select,input[type=search]{font:inherit;padding:7px 10px;border-radius:8px;border
 .info::before{content:"i"}
 .info:hover,.info:focus,.info.open{color:#fff;background:var(--accent);border-color:var(--accent);outline:none}
 .wiz label,.wiz legend,.wiz,.sortlab{position:relative}
-.info .tip{display:none;position:fixed;left:0;top:0;width:max-content;z-index:200;background:var(--card);color:var(--text);border:1px solid var(--accent);border-radius:8px;padding:8px 10px;font:400 12.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);text-align:left;cursor:auto;min-width:200px;max-width:340px}
+.info .tip{display:none;position:fixed;left:0;top:0;width:max-content;white-space:normal;z-index:200;background:var(--card);color:var(--text);border:1px solid var(--accent);border-radius:8px;padding:8px 10px;font:400 12.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);text-align:left;cursor:auto;min-width:200px;max-width:340px}
 .info:hover .tip,.info:focus .tip,.info.open .tip{display:block}
 .wiz-sum{font-size:13.5px;color:var(--muted);margin-bottom:10px}
 .chk{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;margin:3px 4px 0 0}
@@ -1203,8 +1205,9 @@ function placeTip(i){
   t.style.maxWidth=Math.min(340,W-2*m)+"px";
   const tw=t.offsetWidth, th=t.offsetHeight;
   let x=r.left+r.width/2-tw/2; x=Math.max(m,Math.min(x,W-tw-m));
+  let ox=0, oy=0; for(let a=i.parentElement;a;a=a.parentElement){ if(getComputedStyle(a).transform!=="none"){ const ar=a.getBoundingClientRect(); ox=ar.left; oy=ar.top; break; } }
   let y=r.bottom+6; if(y+th>H-m && r.top-6-th>=m) y=r.top-6-th;
-  t.style.left=x+"px"; t.style.top=y+"px";
+  t.style.left=(x-ox)+"px"; t.style.top=(y-oy)+"px";
 }
 ["mouseover","focusin","click"].forEach(ev=>document.addEventListener(ev,e=>{ const i=e.target.closest&&e.target.closest(".info"); if(i) requestAnimationFrame(()=>placeTip(i)); }));
 addEventListener("scroll",()=>document.querySelectorAll(".info.open,.info:hover,.info:focus").forEach(placeTip),true);
@@ -1236,20 +1239,20 @@ function renderOverlap(){
   renderRadar(); renderOvDetail(V); renderOvUniq(V);
 }
 function renderRadar(){
-  const C=DATA.categories, n=C.length, W=560, H=430, cx=W/2, cy=H/2, R=170;
+  const C=DATA.categories, n=C.length, W=560, H=430, cx=W/2, cy=H/2, R=170, P=innerWidth<=600?95:60;
   const pt=(i,r)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [cx+Math.cos(a)*r, cy+Math.sin(a)*r]; };
   const f=x=>x.toFixed(1);
-  let g="";
+  let g="", labs="";
   [.25,.5,.75,1].forEach(q=>{ g+=`<polygon class="grid" points="${C.map((c,i)=>pt(i,R*q).map(f).join(",")).join(" ")}"/>`; });
   C.forEach((c,i)=>{ const [x,y]=pt(i,R); g+=`<line class="axis" x1="${cx}" y1="${cy}" x2="${f(x)}" y2="${f(y)}"/>`;
     const [lx,ly]=pt(i,R+14), dx=lx-cx; const anc=Math.abs(dx)<8?"middle":(dx>0?"start":"end");
-    g+=`<text class="ax-lab" x="${f(lx)}" y="${f(ly+4)}" text-anchor="${anc}">${esc(c.kort)}</text>`; });
+    labs+=`<div class="ax-html ${anc}" style="left:${f((lx+P)/(W+2*P)*100)}%;top:${f(ly/H*100)}%"><span>${esc(c.kort)}</span>${catTip(c)}</div>`; });
   [.5].forEach(q=>{ const [x,y]=pt(0,R*q); g+=`<text class="ring-lab" x="${f(x+4)}" y="${f(y-3)}">${q*100}%</text>`; });
   const S=ovSel.map(x=>({v:ovV(x.id),slot:x.slot,sc:C.map(c=>catScore(ovV(x.id),c))}));
   S.forEach(s=>{ g+=`<polygon class="poly" points="${s.sc.map((q,i)=>pt(i,R*q.score).map(f).join(",")).join(" ")}" style="fill:var(--s${s.slot});fill-opacity:.14;stroke:var(--s${s.slot})"/>`; });
   S.forEach(s=>s.sc.forEach((q,i)=>{ const [x,y]=pt(i,R*q.score); g+=`<circle class="dot" cx="${f(x)}" cy="${f(y)}" r="4.5" style="fill:var(--s${s.slot})"/>`; }));
   C.forEach((c,i)=>S.forEach(s=>{ const [x,y]=pt(i,R*s.sc[i].score); g+=`<circle class="hit" cx="${f(x)}" cy="${f(y)}" r="11" data-c="${i}"/>`; }));
-  $("#ovRadar").innerHTML=`<svg viewBox="-60 0 ${W+120} ${H}" role="img" aria-label="Radardiagram: score per onderdeel voor ${esc(S.map(s=>s.v.naam).join(", "))}">${g}</svg><div class="ov-tip" id="ovTip"></div>`;
+  $("#ovRadar").innerHTML=`<svg viewBox="${-P} 0 ${W+2*P} ${H}" role="img" aria-label="Radardiagram: score per onderdeel voor ${esc(S.map(s=>s.v.naam).join(", "))}">${g}</svg>${labs}<div class="ov-tip" id="ovTip"></div>`;
   const pair=(a,b)=>fmtPct(ovPair(a,b)*100);
   $("#ovKey").innerHTML=S.map(s=>`<span><i style="background:var(--s${s.slot})"></i><b>${esc(s.v.naam)}</b> ${fmtNum(totalScore(s.v).score)}</span>`).join("")
     + (S.length>1?`<span class="muted">Overlap: ${S.flatMap((a,i)=>S.slice(i+1).map(b=>`${esc(a.v.naam)}–${esc(b.v.naam)} ${pair(a.v,b.v)}`)).join(" · ")}</span>`:"");
