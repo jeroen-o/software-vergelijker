@@ -104,6 +104,18 @@ select,input[type=search]{font:inherit;padding:7px 10px;border-radius:8px;border
 .crit-list ul{margin:0;padding-left:18px;font-size:13.5px}
 .cmp-select{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .cmp-select label{display:flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13.5px}
+.feiten{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12.5px;margin:6px 0 10px;padding:8px 10px;background:var(--onb-bg);border-radius:8px}
+.feiten dt{color:var(--muted)}.feiten dd{margin:0}
+.wiz fieldset{border:none;padding:0;margin:0 0 14px}
+.wiz legend{font-weight:700;font-size:13.5px;margin-bottom:4px}
+.wiz label{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:5px 0;cursor:pointer}
+.wiz input{accent-color:var(--accent)}
+.wiz-sum{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.chk{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;margin:3px 4px 0 0}
+.chk-ja{background:var(--ja-bg);color:var(--ja)}.chk-deels{background:var(--deels-bg);color:var(--deels)}
+.chk-nee{background:var(--nee-bg);color:var(--nee)}.chk-onb{background:var(--onb-bg);color:var(--onb)}
+.rank-item.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.rank-item.out{opacity:.6}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:12.5px}
 .muted{color:var(--muted)}
 .compliance{border-left-color:var(--nee)}
@@ -136,7 +148,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
 <main class="wrap">
   <div class="hero">
     <h2>Welk CRM past bij uw advieskantoor?</h2>
-    <p>Vergelijk GetMore, Assu, SUPP (Suppsonic), Assistent, Online Pro, ePlus en eBlinqx op relatiebeheer, workflow, koppelingen, compliance en prijs. Stel zelf de weging in: de ranglijst past zich direct aan.</p>
+    <p>Vergelijk ANVA, CCS, GetMore, Assu, SUPP (Suppsonic), Assistent, Online Pro, ePlus en eBlinqx op relatiebeheer, workflow, koppelingen, compliance, contract, support en prijs. Start met de keuzehulp of stel zelf de weging in.</p>
   </div>
 
   <div class="notice">
@@ -148,14 +160,54 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   </div>
 
   <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" data-tab="ranking">Ranglijst</button>
+    <button class="tab" role="tab" aria-selected="true" data-tab="wizard">Keuzehulp</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="ranking">Ranglijst</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="matrix">Vergelijkingsmatrix</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="compare">Naast elkaar</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="vendors">Leveranciers</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="criteria">Criteria &amp; methode</button>
   </nav>
 
-  <section class="panel active" id="p-ranking" role="tabpanel">
+  <section class="panel active" id="p-wizard" role="tabpanel">
+    <div class="grid2">
+      <form class="card wiz" id="wizForm" onsubmit="return false">
+        <h3>Wat heeft uw kantoor nodig?</h3>
+        <fieldset><legend>Advies­gebied</legend>
+          <label><input type="checkbox" name="dg" value="hyp" id="wz-hyp"> Hypotheekadvies</label>
+          <label><input type="checkbox" name="dg" value="schade" id="wz-schade"> Schade / assurantie</label>
+          <label><input type="checkbox" name="dg" value="volmacht" id="wz-volm"> Volmacht</label>
+        </fieldset>
+        <fieldset><legend>Kantoorgrootte</legend>
+          <label><input type="radio" name="size" value="small" id="wz-s1" checked> 1–5 gebruikers</label>
+          <label><input type="radio" name="size" value="mid" id="wz-s2"> 6–25 gebruikers</label>
+          <label><input type="radio" name="size" value="large" id="wz-s3"> Meer dan 25 / keten</label>
+        </fieldset>
+        <fieldset><legend>Moet-eisen</legend>
+          <label><input type="checkbox" name="req" value="techSaas" id="wz-saas"> Volledig in de cloud</label>
+          <label><input type="checkbox" name="req" value="techMob" id="wz-app"> App voor adviseurs onderweg</label>
+          <label><input type="checkbox" name="req" value="kopHdn" id="wz-hdn"> HDN-koppeling</label>
+          <label><input type="checkbox" name="req" value="kopAnva" id="wz-anva"> Koppeling met ANVA</label>
+          <label><input type="checkbox" name="req" value="kopSivi" id="wz-sivi"> SIVI/AFD-standaard</label>
+          <label><input type="checkbox" name="req" value="kopProl" id="wz-prol"> Prolongatie-import (Aplaza/Solera/ADN)</label>
+          <label><input type="checkbox" name="req" value="dmsMail" id="wz-m365"> Outlook / Microsoft 365</label>
+          <label><input type="checkbox" name="req" value="kcPortal" id="wz-portal"> Klantportaal of klant-app</label>
+          <label><input type="checkbox" name="req" value="kcSign" id="wz-sign"> Digitale ondertekening</label>
+          <label><input type="checkbox" name="req" value="relZorg" id="wz-zorg"> Zorgplicht/klantbeeld vastleggen</label>
+          <label><input type="checkbox" name="req" value="compIso" id="wz-iso"> ISO 27001-gecertificeerd</label>
+          <label><input type="checkbox" name="req" value="conMaand" id="wz-flex"> Kort / maandelijks opzegbaar contract</label>
+          <label><input type="checkbox" name="req" value="supTel" id="wz-tel"> Telefonische helpdesk</label>
+        </fieldset>
+        <button type="button" id="wizReset">Wis keuzes</button>
+      </form>
+      <div>
+        <div class="wiz-sum" id="wizSum"></div>
+        <div class="ranking" id="wizResult"></div>
+        <p class="muted" style="font-size:12.5px;margin-top:12px">Match = aandeel van uw eisen dat aantoonbaar wordt ingevuld (ja = 100%, deels = 50%, onbekend = 25%). Pakketten waarbij een eis aantoonbaar ontbreekt (“nee”) komen onderaan. “?” betekent: niet openbaar gevonden — vraag dit na bij de leverancier. Bij gelijke match beslist de totaalscore.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-ranking" role="tabpanel">
     <div class="grid2">
       <aside class="card weights">
         <h3>Weging per onderdeel</h3>
@@ -283,6 +335,31 @@ const DATA = {
         ["techSmall","Geschikt voor zzp/kleine kantoren"],
         ["techLarge","Geschikt voor middelgrote/grote kantoren en ketens"],
         ["techPrijs","Prijs openbaar / transparant"]
+      ]},
+    { id:"con", kort:"Contract", naam:"Contract & exit", gewicht:3,
+      uitleg:"Hoe makkelijk stapt u in én weer uit? Let op looptijd, conversiekosten en of u uw data meekrijgt bij vertrek (vendor lock-in).",
+      items:[
+        ["conProef","Proefperiode of demo-omgeving"],
+        ["conMaand","Korte looptijd / maandelijks opzegbaar"],
+        ["conConv","Conversie/migratie inbegrepen of gratis"],
+        ["conExit","Data mee bij vertrek (export geregeld)"]
+      ]},
+    { id:"sup", kort:"Support", naam:"Implementatie & support", gewicht:3,
+      uitleg:"Ondersteuning bij invoering en dagelijks gebruik.",
+      items:[
+        ["supTel","Telefonische helpdesk"],
+        ["supKb","Kennisbank, handleidingen of video’s"],
+        ["supImpl","Begeleide implementatie en training"],
+        ["supSla","SLA / uptime-garantie gepubliceerd"]
+      ]},
+    { id:"lev", kort:"Leverancier", naam:"Leverancier & continuïteit", gewicht:3,
+      uitleg:"Kan de leverancier het pakket de komende jaren blijven ontwikkelen en ondersteunen? Kijk naar omvang, financiële basis, klantenbestand en ontwikkeltempo. Een kleine leverancier is niet per se een risico, maar vraag dan naar een escrow-regeling of exitplan.",
+      items:[
+        ["levSchaal","Omvang organisatie (≥ 25 medewerkers = ja, 10–24 = deels, < 10 = nee)"],
+        ["levBacking","Financiële slagkracht (groep, investeerder of gepubliceerde cijfers)"],
+        ["levKlanten","Gevestigde klantbasis (aantal kantoren/gebruikers gepubliceerd)"],
+        ["levDev","Actieve doorontwikkeling (releases in de laatste 12 maanden)"],
+        ["levRoadmap","Publieke roadmap of productvisie"]
       ]}
   ],
   targets: { hyp:"Hypotheekadvies", schade:"Schade / assurantie", leven:"Leven / pensioen", volmacht:"Volmacht" },
@@ -352,12 +429,12 @@ const DATA = {
     { id:"eblinqx", naam:"eBlinqx", leverancier:"Blinqx Verzekering & Hypotheek", url:"https://blinqx.ai/sectoren-overzicht/verzekering-hypotheek", doelgroep:["schade","hyp","volmacht"],
       prijs:"Op aanvraag",
       samenvatting:"Modulair cloudplatform (Hypotheek, Verzekering, CRM, Compleet) voor adviseurs, adviesketens, volmachten en geldverstrekkers; schaalbaar van 1 tot honderden gebruikers, met veel AI-functionaliteit.",
-      sterk:["Hypotheek + verzekering + CRM in één platform","Video met opname/transcriptie, digitale ondertekening","Adviseurs-app eBlinqx On Route (iOS/Android)","AI-agents: KYC, Compliance Guard, Quinn Mail, klantchatbot","Diepe ANVA-integratie; HDN, Aplaza, Ockto, Risk"],
+      sterk:["Hypotheek + verzekering + CRM in één platform","Video met opname/transcriptie, digitale ondertekening","Adviseurs-app eBlinqx On Route (iOS/Android)","AI-agents: KYC, Compliance Guard, Quinn Mail, klantchatbot","Diepe ANVA-integratie; HDN, Aplaza, Ockto, Risk","Uitgebreide kennisbank, telefonische helpdesk en maandelijkse releases"],
       aandacht:["Prijs op aanvraag","ISO 27001 voor eBlinqx V&H niet geverifieerd (gevonden groepscertificaat verlopen feb. 2026)","Onafhankelijke reviews schaars"],
-      scores:{ techMob:"ja", rel360:"ja", relZorg:"deels", dmsDoc:"ja", dmsMail:"ja", wfTask:"ja", wfAuto:"ja", kcPortal:"deels", kcSign:"ja", kcVideo:"ja", kcAI:"ja",
+      scores:{ levDev:"ja", supSla:"onb", supImpl:"deels", supKb:"ja", supTel:"ja", techMob:"ja", rel360:"ja", relZorg:"deels", dmsDoc:"ja", dmsMail:"ja", wfTask:"ja", wfAuto:"ja", kcPortal:"ja", kcSign:"ja", kcVideo:"ja", kcAI:"ja",
         kopHdn:"ja", kopAnva:"ja", kopProl:"ja", kopAdv:"ja", kopApi:"deels", compWft:"deels", techSaas:"ja", techSmall:"ja", techLarge:"ja" },
-      notes:{ techMob:"eBlinqx On Route (iOS/Android, gratis): relaties en dossier inzien, e-mail lezen/beantwoorden, taken aanmaken, agenda, foto’s van documenten en gespreksopnames naar dossier.", rel360:"Aanpasbare klantkaarten, volledig klantbeeld.", relZorg:"KYC-agent en Compliance Guard; zorgplichtmodule niet expliciet.", dmsDoc:"Hyarchis Document Manager (derde partij).", dmsMail:"Quinn Mail koppelt e-mail aan dossier; Microsoft-platform.", wfAuto:"Aanpasbare workflows.", kcPortal:"Klantchatbot; klantportaal niet expliciet bevestigd.", kcSign:"Digitale ondertekening.", kcVideo:"Video met opname, transcriptie en AI.", kcAI:"AI-logging gesprekken, AI-agents.", kopHdn:"HDN.", kopAnva:"Diepe integratie met ANVA (case Licent sinds okt. 2024).", kopProl:"Aplaza.", kopAdv:"Eigen hypotheek- en verzekeringsadviesmodules; Ockto, Risk, FinRust, WeGroup.", kopApi:"Data Access MCP Server; openbare API-documentatie niet gevonden.", compWft:"Compliance Guard en Hyarchis Compliance Manager.", compIso:"Alleen een ISO 27001-certificaat van groepsentiteit FinteQX B.V. gevonden (geldig tot 19-02-2026, inmiddels verlopen); niet geverifieerd voor eBlinqx V&H. Opvragen bij leverancier.", compIsae:"Geen ISAE 3402/3000-verklaring openbaar gevonden.", techLarge:"Adviesketens, huisvolmachten, geldverstrekkers; tot honderden gebruikers." },
-      bronnen:[["Blinqx – Verzekering & Hypotheek","https://blinqx.ai/sectoren-overzicht/verzekering-hypotheek"],["Brochure eBlinqx","https://communication.blinqx.tech/hubfs/VH-eBlinqx_A5_Brochure_Online.pdf"],["ANVA-partnerpagina Blinqx","https://www.anva.nl/en/partners/blinqx"],["ANVA × eBlinqx (case Licent)","https://www.anva.nl/en/news-insights-customers/an-unexpected-partnership-with-eblinqx"],["Kennisbank: On Route-app gebruiken","https://support-eblinqx-connect.nl/kennisbank/on-route-app-gebruiken/"],["On Route (App Store)","https://apps.apple.com/nl/app/faster-forward-on-route/id1342372931"],["On Route (Google Play)","https://play.google.com/store/apps/details?id=fasterforward.fasterforward"]] }
+      notes:{ levDev:"Maandelijkse releasenotes (bijv. nov. 2026: 641 verbeteringen in Hypotheekadvies).", kcPortal:"Online klantportaal (UwKluis); AdviesCoach bouwt klantprofiel incl. KYC.", supSla:"Geen SLA/uptime gepubliceerd; wel een statuspagina voor storingen.", supImpl:"Trainingen via Blinqx Academy (basistraining CRM & Verzekering/Hypotheek, 3 uur). Implementatiebegeleiding niet expliciet beschreven.", supKb:"Uitgebreide kennisbank (o.a. hypotheken, verzekeringen, dossier, e-mail, boekhouding, koppelingen), video’s en e-learning.", supTel:"085 018 00 69, werkdagen 8:30–17:00; blokkerende problemen bellen, overige per e-mail. Eerste- en tweedelijns support.", techMob:"eBlinqx On Route (iOS/Android, gratis): relaties en dossier inzien, e-mail lezen/beantwoorden, taken aanmaken, agenda, foto’s van documenten en gespreksopnames naar dossier.", rel360:"Aanpasbare klantkaarten, volledig klantbeeld.", relZorg:"KYC-agent en Compliance Guard; zorgplichtmodule niet expliciet.", dmsDoc:"Hyarchis Document Manager (derde partij).", dmsMail:"Quinn Mail koppelt e-mail aan dossier; Microsoft-platform.", wfAuto:"Aanpasbare workflows.", kcSign:"Digitale ondertekening.", kcVideo:"Video met opname, transcriptie en AI.", kcAI:"AI-logging gesprekken, AI-agents.", kopHdn:"HDN.", kopAnva:"Diepe integratie met ANVA (case Licent sinds okt. 2024).", kopProl:"Aplaza.", kopAdv:"Eigen hypotheek- en verzekeringsadviesmodules; Ockto, Risk, FinRust, WeGroup.", kopApi:"Data Access MCP Server; openbare API-documentatie niet gevonden.", compWft:"Compliance Guard en Hyarchis Compliance Manager.", compIso:"Alleen een ISO 27001-certificaat van groepsentiteit FinteQX B.V. gevonden (geldig tot 19-02-2026, inmiddels verlopen); niet geverifieerd voor eBlinqx V&H. Opvragen bij leverancier.", compIsae:"Geen ISAE 3402/3000-verklaring openbaar gevonden.", techLarge:"Adviesketens, huisvolmachten, geldverstrekkers; tot honderden gebruikers." },
+      bronnen:[["Blinqx – Verzekering & Hypotheek","https://blinqx.ai/sectoren-overzicht/verzekering-hypotheek"],["Brochure eBlinqx","https://communication.blinqx.tech/hubfs/VH-eBlinqx_A5_Brochure_Online.pdf"],["ANVA-partnerpagina Blinqx","https://www.anva.nl/en/partners/blinqx"],["ANVA × eBlinqx (case Licent)","https://www.anva.nl/en/news-insights-customers/an-unexpected-partnership-with-eblinqx"],["Kennisbank: On Route-app gebruiken","https://support-eblinqx-connect.nl/kennisbank/on-route-app-gebruiken/"],["On Route (App Store)","https://apps.apple.com/nl/app/faster-forward-on-route/id1342372931"],["On Route (Google Play)","https://play.google.com/store/apps/details?id=fasterforward.fasterforward"],["Supportsite eBlinqx Connect","https://support-eblinqx-connect.nl/index.html"],["Supportbeleid","https://support-eblinqx-connect.nl/supportbeleid/index.html"],["Contact support","https://support-eblinqx-connect.nl/contact/index.html"],["Trainingen","https://support-eblinqx-connect.nl/trainingen/index.html"],["Koppelingen","https://support-eblinqx-connect.nl/categorien/koppelingen-elements/index.html"]] }
   ]
 };
 
@@ -479,6 +556,7 @@ function renderCompareTable(){
   h+=`<tr><td><b>Totaalscore</b></td>${V.map(v=>{const t=totalScore(v);return `<td><b>${fmtNum(t.score)}</b> / 10 <span class="muted">(dekking ${fmtPct(t.coverage*100)})</span></td>`}).join("")}</tr>`;
   h+=`<tr><td>Leverancier</td>${V.map(v=>`<td>${esc(v.leverancier)}</td>`).join("")}</tr>`;
   h+=`<tr><td>Prijs</td>${V.map(v=>`<td>${esc(v.prijs)}</td>`).join("")}</tr>`;
+  FEIT.forEach(([k,l])=>{ h+=`<tr><td>${l}</td>${V.map(v=>`<td>${esc(feit(v,k))}</td>`).join("")}</tr>`; });
   DATA.categories.forEach(c=>{
     h+=`<tr class="cat"><td>${esc(c.naam)}</td>${V.map(v=>{const r=catScore(v,c);return `<td>${r.scored?fmtPct(r.score*100):"–"}</td>`}).join("")}</tr>`;
     c.items.forEach(([id,l])=>{
@@ -488,6 +566,12 @@ function renderCompareTable(){
   $("#cmpTable").innerHTML=h+`</tbody>`;
 }
 
+/* Bedrijfsfeiten */
+const FEIT = [["opgericht","Opgericht"],["eigenaar","Eigenaar / groep"],["medewerkers","Medewerkers"],["klanten","Klanten / gebruikers"],["ontwikkeling","Doorontwikkeling"]];
+const feit = (v,k)=> (v.feiten&&v.feiten[k]) || "onbekend";
+function feitenHtml(v){
+  return `<dl class="feiten">${FEIT.map(([k,l])=>`<dt>${l}</dt><dd>${esc(feit(v,k))}</dd>`).join("")}</dl>`;
+}
 /* Leveranciers */
 function renderVendors(){
   $("#vendorCards").innerHTML = DATA.vendors.map(v=>{
@@ -497,6 +581,7 @@ function renderVendors(){
       <h3><span>${esc(v.naam)}</span><span class="muted" style="font-size:13px">${fmtNum(t.score)} / 10</span></h3>
       <div class="meta">${esc(v.leverancier)}${v.url?` · <a href="${esc(v.url)}" target="_blank" rel="noopener">website</a>`:""}<br>Doelgroep: ${esc(dg)} · Prijs: ${esc(v.prijs)}</div>
       <p style="margin:0 0 8px;font-size:13.5px">${esc(v.samenvatting)}</p>
+      ${feitenHtml(v)}
       ${v.sterk.length?`<b style="font-size:13px">Sterke punten</b><ul>${v.sterk.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
       ${v.aandacht.length?`<b style="font-size:13px">Aandachtspunten</b><ul>${v.aandacht.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
       <details class="src"><summary>Bronnen (${v.bronnen.length})</summary>
@@ -554,7 +639,45 @@ $("#btnTheme").addEventListener("click",()=>{
   const r=document.documentElement, dark = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   r.dataset.theme = dark ? "light" : "dark";
 });
-function renderAll(){ renderRanking(); renderMatrix(); renderCompareTable(); renderVendors(); }
+
+/* Keuzehulp */
+const REQ_LABEL = { techSaas:"Cloud", techMob:"Adviseurs-app", kopHdn:"HDN", kopAnva:"ANVA", kopSivi:"SIVI/AFD", kopProl:"Prolongatie", dmsMail:"Microsoft 365", kcPortal:"Klantportaal", kcSign:"E-handtekening", relZorg:"Zorgplicht", compIso:"ISO 27001", conMaand:"Flexibel contract", supTel:"Helpdesk", techSmall:"Klein kantoor", techLarge:"Groot kantoor" };
+const DG_LABEL = { hyp:"Hypotheek", schade:"Schade", volmacht:"Volmacht" };
+const MATCH = { ja:1, deels:.5, onb:.25, nee:0 };
+const SIGN = { ja:"✓", deels:"±", onb:"?", nee:"✗" };
+function renderWizard(){
+  const f=$("#wizForm");
+  const dg=[...f.querySelectorAll('input[name=dg]:checked')].map(i=>i.value);
+  const size=f.querySelector('input[name=size]:checked').value;
+  const req=[...f.querySelectorAll('input[name=req]:checked')].map(i=>i.value);
+  if(size==="small") req.unshift("techSmall");
+  if(size==="large") req.unshift("techLarge");
+  const rows=DATA.vendors.map(v=>{
+    const checks=[
+      ...dg.map(d=>({label:DG_LABEL[d], x: v.doelgroep.includes(d)?"ja":"onb", note: v.doelgroep.includes(d)?"Doelgroep bevestigd":"Doelgroep niet bevestigd in bronnen"})),
+      ...req.map(id=>({label:REQ_LABEL[id], x: val(v,id), note: v.notes[id]||"Niet openbaar gevonden"}))
+    ];
+    const match = checks.length? checks.reduce((a,c)=>a+MATCH[c.x],0)/checks.length : 1;
+    const fails = checks.filter(c=>c.x==="nee").length;
+    return { v, checks, match, fails, total: totalScore(v) };
+  }).sort((a,b)=>(a.fails>0)-(b.fails>0) || b.match-a.match || b.total.score-a.total.score);
+  const n=dg.length+req.length;
+  $("#wizSum").innerHTML = n ? `${n} eis${n>1?"en":""} geselecteerd · beste ${Math.min(3,rows.length)} pakketten gemarkeerd` : "Selecteer links wat uw kantoor nodig heeft. Zonder eisen ziet u de algemene ranglijst.";
+  $("#wizResult").innerHTML = rows.map((r,i)=>`
+    <div class="rank-item ${i<3&&!r.fails&&n?"top":""} ${r.fails?"out":""}">
+      <div class="rank-pos">${i+1}</div>
+      <div>
+        <h4>${esc(r.v.naam)} <span class="sub">· ${esc(r.v.leverancier)}</span></h4>
+        <div class="sub">Prijs: ${esc(r.v.prijs)}</div>
+        ${n?`<div class="bar" aria-hidden="true"><span style="width:${(r.match*100).toFixed(0)}%"></span></div>`:""}
+        <div>${r.checks.map(c=>`<span class="chk chk-${c.x}" title="${esc(c.note)}">${SIGN[c.x]} ${esc(c.label)}</span>`).join("")}</div>
+      </div>
+      <div class="score">${n?`<b>${fmtPct(r.match*100)}</b><small>match</small>`:""}<small>score ${fmtNum(r.total.score)} / 10</small></div>
+    </div>`).join("");
+}
+$("#wizForm").addEventListener("change",renderWizard);
+$("#wizReset").addEventListener("click",()=>{ $("#wizForm").reset(); renderWizard(); });
+function renderAll(){ renderRanking(); renderMatrix(); renderCompareTable(); renderVendors(); renderWizard(); }
 $("#peildatum").textContent = DATA.peildatum;
 renderCriteria(); renderWeights(); renderCompare(); renderAll();
 </script>
