@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checklist Assurantiesoftware</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon-32.png">
+<style>
+/* Layout: smalle leeskolom met tabbladen; checklist als afvinkbare kaarten, vragen als genummerde lijst met beoordeling */
+:root{
+  --navy:#0b2a4a; --navy-2:#14406b; --accent:#f28c00; --accent-ink:#8a4c00;
+  --bg:#f4f6f9; --card:#ffffff; --text:#1b2633; --muted:#5d6b7a; --line:#dde3ea;
+  --must:#b3261e; --must-bg:#fbeaea; --should:#14406b; --should-bg:#e7eef7;
+  --ok:#1e7a46; --ok-bg:#e6f4ec; --warn:#9a6200; --warn-bg:#fdf3e1; --bad:#b3261e; --bad-bg:#fbeaea;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:10px; --shadow:0 1px 3px rgba(11,42,74,.08),0 4px 14px rgba(11,42,74,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --navy:#0d2238; --navy-2:#8fb6e0; --accent:#ff9d1f; --accent-ink:#ffbf66;
+  --bg:#0f1720; --card:#17212c; --text:#e6ecf2; --muted:#9aa8b6; --line:#2a3846;
+  --must:#ff8a80; --must-bg:#3a1f1f; --should:#8fb6e0; --should-bg:#1b2c40;
+  --ok:#6fd39a; --ok-bg:#16301f; --warn:#ffc266; --warn-bg:#33270f; --bad:#ff8a80; --bad-bg:#3a1f1f;
+  --shadow:0 1px 3px rgba(0,0,0,.4); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --navy:#0d2238; --navy-2:#8fb6e0; --accent:#ff9d1f; --accent-ink:#ffbf66;
+  --bg:#0f1720; --card:#17212c; --text:#e6ecf2; --muted:#9aa8b6; --line:#2a3846;
+  --must:#ff8a80; --must-bg:#3a1f1f; --should:#8fb6e0; --should-bg:#1b2c40;
+  --ok:#6fd39a; --ok-bg:#16301f; --warn:#ffc266; --warn-bg:#33270f; --bad:#ff8a80; --bad-bg:#3a1f1f;
+  --shadow:0 1px 3px rgba(0,0,0,.4); color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--font)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}
+header.top .wrap{padding-block:22px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px;flex-shrink:0}
+h1{font-size:22px;line-height:1.2;margin:0;text-wrap:balance}
+.brand p{margin:2px 0 0;font-size:13.5px;opacity:.8}
+nav.tabs{display:flex;gap:2px;margin-top:16px;overflow-x:auto}
+nav.tabs a{color:rgba(255,255,255,.78);text-decoration:none;font-weight:600;padding:10px 14px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a:hover{color:#fff}
+nav.tabs a[aria-current="page"]{color:#fff;border-bottom-color:var(--accent)}
+main{padding-block:24px 48px}
+h2{font-size:21px;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 16px;max-width:68ch}
+.bar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.btn{font:600 14px var(--font);border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--navy-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1b1205}
+.btn:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,nav.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toggle{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.msg{font-size:13px;color:var(--muted)}
+.progress{flex:1 1 220px;min-width:0}
+.progress .lab{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.meter span{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .2s}
+section.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px}
+section.sec>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+section.sec h3{margin:0;font-size:16.5px}
+.sec-intro{font-size:13.5px;color:var(--muted);margin:0 0 8px}
+.cnt{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{border-top:1px solid var(--line)}
+ul.items label{display:grid;grid-template-columns:20px auto 1fr;gap:10px;align-items:start;padding:9px 0;cursor:pointer}
+ul.items input{margin:3px 0 0;width:17px;height:17px;accent-color:var(--accent)}
+ul.items .t{min-width:0}
+ul.items .t small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+ul.items li.done .t>span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.prio{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:2px 6px;margin-top:2px;white-space:nowrap}
+.prio.m{background:var(--must-bg);color:var(--must)}
+.prio.s{background:var(--should-bg);color:var(--should)}
+.hide-s li[data-p="s"]{display:none}
+ol.qs{list-style:none;margin:0;padding:0;counter-reset:q}
+ol.qs li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:34px 1fr;gap:4px 10px}
+ol.qs .n{font-weight:700;color:var(--accent-ink);font-variant-numeric:tabular-nums;padding-top:1px}
+ol.qs .q{font-weight:600}
+ol.qs .why{grid-column:2;font-size:13px;color:var(--muted)}
+ol.qs .ans{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:4px}
+ol.qs textarea{flex:1 1 260px;min-width:0;min-height:38px;resize:vertical;font:14px/1.4 var(--font);color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+ol.qs select{font:14px var(--font);color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 8px}
+ol.qs li[data-r="goed"] select{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+ol.qs li[data-r="twijfel"] select{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+ol.qs li[data-r="onvoldoende"] select{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.tally{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tally span{font-size:13px;border-radius:999px;padding:3px 10px;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tally .g{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.tally .w{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.tally .b{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink);margin-left:6px}
+.note{border-left:4px solid var(--accent);background:var(--card);border-radius:8px;box-shadow:var(--shadow);padding:12px 14px;font-size:14px;margin:0 0 16px}
+.note.risk{border-left-color:var(--must)}
+.dora h3{font-size:16.5px;margin:18px 0 6px}
+.dora p,.dora li{max-width:72ch}
+.dora ul{padding-left:20px;margin:6px 0}
+.dora li{margin:3px 0}
+.kv{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;margin:8px 0}
+.kv dt{font-weight:600}
+.kv dd{margin:0;min-width:0}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0}
+.pillars div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.pillars b{display:block;font-size:14px;margin-bottom:2px}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-block:18px 40px}
+footer a,main a{color:var(--navy-2)}
+[hidden]{display:none!important}
+@media (max-width:600px){
+  h1{font-size:19px}
+  .brand p{display:none}
+  ul.items label{grid-template-columns:20px 1fr}
+  ul.items .prio{grid-column:2;justify-self:start;margin:0}
+  ul.items .t{grid-column:2}
+  .kv{grid-template-columns:1fr}
+  .kv dt{margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){.meter span{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#f28c00"/><rect x="12" y="34" width="10" height="18" rx="2.5" fill="#0b2a4a"/><rect x="27" y="26" width="10" height="26" rx="2.5" fill="#0b2a4a"/><rect x="42" y="22" width="10" height="30" rx="2.5" fill="#fff"/><path d="M41 12l4 4 8-8" fill="none" stroke="#0b2a4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h1>Checklist Assurantiesoftware</h1>
+        <p>Eisen, leveranciersvragen en DORA voor assurantie- en volmachtkantoren</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Onderdelen">
+      <a href="#checklist" data-v="checklist">Checklist eisen</a>
+      <a href="#vragen" data-v="vragen">50 vragen aan uw leverancier</a>
+      <a href="#dora" data-v="dora">DORA in het kort</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- CHECKLIST -->
+  <div id="v-checklist">
+    <h2>Checklist: eisen aan een assurantiepakket</h2>
+    <p class="lead">Vink af wat het pakket aantoonbaar biedt. <b>Must</b> is een harde eis; ontbreekt die, dan valt het pakket af. <b>Should</b> is gewenst en weegt mee in uw keuze. Vul de checklist per pakket in.</p>
+    <div class="bar-row">
+      <div class="progress"><div class="lab"><span>Afgevinkt</span><span id="clCount"></span></div><div class="meter"><span id="clMeter"></span></div></div>
+      <label class="toggle"><input type="checkbox" id="onlyMust"> Alleen must-haves</label>
+    </div>
+    <div class="bar-row">
+      <button class="btn primary" type="button" id="clCopy">Kopieer als tekst</button>
+      <button class="btn" type="button" id="clPrint">Print / PDF</button>
+      <button class="btn" type="button" id="clReset">Leegmaken</button>
+      <span class="msg" id="clMsg" aria-live="polite"></span>
+    </div>
+    <div id="clList"></div>
+  </div>
+
+  <!-- VRAGEN -->
+  <div id="v-vragen" hidden>
+    <h2>50 vragen aan uw softwareleverancier</h2>
+    <p class="lead">Stel deze vragen schriftelijk en vraag om bewijs (certificaat, rapport, contracttekst). Noteer het antwoord en beoordeel het. Een antwoord zonder bewijs telt als twijfel.</p>
+    <div class="tally" id="qTally"></div>
+    <div class="bar-row">
+      <button class="btn primary" type="button" id="qCopy">Kopieer vragen en antwoorden</button>
+      <button class="btn" type="button" id="qPrint">Print / PDF</button>
+      <button class="btn" type="button" id="qReset">Leegmaken</button>
+      <span class="msg" id="qMsg" aria-live="polite"></span>
+    </div>
+    <div id="qList"></div>
+  </div>
+
+  <!-- DORA -->
+  <div id="v-dora" class="dora" hidden>
+    <h2>DORA in het kort</h2>
+    <p class="lead">De Digital Operational Resilience Act stelt eisen aan de digitale weerbaarheid van financiële ondernemingen en aan hun afspraken met ICT-leveranciers, zoals uw softwareleverancier.</p>
+    <p class="note risk"><b>⚠️ Compliance:</b> deze samenvatting is geen juridisch advies. Of DORA voor uw kantoor geldt, hangt af van uw omvang en vergunning. Laat dat toetsen door uw compliance officer of jurist, en volg de publicaties van AFM en DNB.</p>
+    <dl class="kv">
+      <dt>Wet</dt><dd>Verordening (EU) 2022/2554, rechtstreeks van toepassing sinds 17 januari 2025.</dd>
+      <dt>Toezicht</dt><dd>AFM en DNB, afhankelijk van het type onderneming.</dd>
+      <dt>Voor wie</dt><dd>Onder meer verzekeraars, banken, beleggingsondernemingen en verzekerings- en herverzekeringstussenpersonen.</dd>
+      <dt>Uitzondering</dt><dd>Verzekeringstussenpersonen die een micro-, kleine of middelgrote onderneming zijn, vallen buiten DORA (art. 2 lid 3). Middelgroot is minder dan 250 medewerkers en een jaaromzet tot € 50 miljoen of een balanstotaal tot € 43 miljoen.</dd>
+    </dl>
+    <h3>Wat betekent dit voor uw kantoor?</h3>
+    <ul>
+      <li><b>De meeste assurantiekantoren</b> zijn mkb en vallen daarmee buiten DORA. De eisen uit de Wft over een beheerste en integere bedrijfsvoering, ook bij uitbesteding, en de beveiligingseisen uit de AVG blijven gelden.</li>
+      <li><b>Grote kantoren, ketens en volmachtbedrijven</b> boven de mkb-grens moeten wel aan DORA voldoen.</li>
+      <li><b>Volmachtkantoren</b>: uw volmachtgevers zijn verzekeraars en vallen wel onder DORA. Zij kunnen eisen over ICT en uitbesteding doorleggen in de volmachtovereenkomst. Vraag dit na bij uw volmachtgevers.</li>
+      <li><b>Ook buiten DORA</b> is DORA een goede maatlat voor uw contract met de softwareleverancier. De checklist en de vragen zijn daarop gebaseerd.</li>
+    </ul>
+    <h3>De vijf pijlers</h3>
+    <div class="pillars">
+      <div><b>ICT-risicobeheer</b>Beleid, rollen, beveiliging, back-up en herstel.</div>
+      <div><b>Incidenten</b>Ernstige ICT-incidenten classificeren en melden bij de toezichthouder.</div>
+      <div><b>Testen</b>Digitale weerbaarheid regelmatig testen; grote instellingen ook met dreigingsgestuurde tests.</div>
+      <div><b>ICT-derden</b>Risico's van leveranciers beheren, register van informatie, contracteisen.</div>
+      <div><b>Informatie delen</b>Vrijwillig informatie over cyberdreigingen uitwisselen.</div>
+    </div>
+    <h3>Contractbepalingen met uw ICT-leverancier (art. 30)</h3>
+    <ul>
+      <li>Duidelijke en volledige beschrijving van de dienst, inclusief onderaanneming.</li>
+      <li>Locaties waar data worden verwerkt en opgeslagen; meldplicht bij wijziging.</li>
+      <li>Afspraken over beschikbaarheid, integriteit, vertrouwelijkheid en bescherming van data.</li>
+      <li>Toegang tot en teruggave van data bij faillissement, beëindiging of stopzetting.</li>
+      <li>Servicelevels; voor kritieke of belangrijke functies met meetbare prestatiedoelen.</li>
+      <li>Hulp bij ICT-incidenten tegen vooraf afgesproken kosten.</li>
+      <li>Volledige medewerking aan de toezichthouder.</li>
+      <li>Opzegrechten en minimale opzegtermijnen.</li>
+      <li>Deelname van de leverancier aan uw securitytrainingen, waar dat relevant is.</li>
+      <li>Voor kritieke of belangrijke functies ook: meldplicht van ontwikkelingen die de dienst raken, bedrijfscontinuïteitsplannen die getest worden, beveiligingsmaatregelen, audit- en inspectierechten, en een exitstrategie met verplichte overgangsperiode.</li>
+    </ul>
+    <h3>Meldtermijnen ernstige ICT-incidenten</h3>
+    <p>Volgens de technische standaarden onder DORA: een eerste melding binnen 4 uur na classificatie als ernstig incident (uiterlijk 24 uur na ontdekking), een tussentijdse melding binnen 72 uur en een eindrapport binnen een maand. Uw leverancier moet u zo snel informeren dat u deze termijnen haalt. Een datalek meldt u daarnaast binnen 72 uur bij de Autoriteit Persoonsgegevens (AVG art. 33).</p>
+    <h3>Register van informatie</h3>
+    <p>DORA-plichtige ondernemingen houden een register bij van alle contracten met ICT-leveranciers en leveren dat aan bij de toezichthouder. Vraag uw leverancier om de gegevens die u daarvoor nodig hebt, zoals de LEI, de dienst, de datalocaties en de onderaannemers.</p>
+  </div>
+</main>
+
+<footer class="wrap">
+  Opgesteld december 2026 op basis van openbare wet- en regelgeving (DORA, Wft, IDD, AVG). Geen juridisch advies. Antwoorden en vinkjes worden niet opgeslagen; ze verdwijnen als u de pagina sluit. Kopieer ze tussentijds als tekst. <a href="index.html">Naar de CRM Vergelijker</a>.
+</footer>
+
+<script>
+const CL=[
+ {t:"Kernfunctionaliteit",i:"De basis van een assurantiepakket: relaties, polissen, geld en schade in één administratie.",it:[
+  ["m","Relatiebeheer voor particulier en zakelijk, met huishouden en concernstructuur"],
+  ["m","Polisadministratie voor alle branches die u voert (schade, inkomen, leven, zorg)"],
+  ["m","Mutaties en prolongaties uit de keten automatisch verwerken, zonder overtypen","Vraag welk deel volledig automatisch gaat (straight-through processing)."],
+  ["m","Premie- en provisieadministratie met incasso en rekening-courant per maatschappij","Bemiddelingsincasso, provinciale incasso of beide, afhankelijk van uw kantoor."],
+  ["m","Schadebehandeling: melden, status volgen, uitkeringen vastleggen"],
+  ["m","Dossier per relatie en polis met documenten, e-mail en notities"],
+  ["s","Offertes en premievergelijking met overname in het dossier","Bijvoorbeeld MyTP of Rolls."],
+  ["s","Taken, workflows en signalering (prolongatie, aflopende dekkingen, leeftijdsgrenzen)"],
+  ["s","Klantportaal of app met polisoverzicht, documenten en schade melden"],
+  ["s","Rapportages over portefeuille, provisie, productie en achterstanden"],
+  ["s","Volmachtmodule: acceptatie, polisopmaak, schade en afrekening met volmachtgevers","Alleen voor volmachtkantoren."]]},
+ {t:"Keten en koppelingen",i:"Hoe minder handwerk tussen u, de maatschappijen en uw klant, hoe minder fouten.",it:[
+  ["m","SIVI All Finance Datacatalogus (AFD 2.0) voor polis- en schadeberichten"],
+  ["m","Koppeling met de prolongatie- en mutatiestroom (Aplaza, Solera/TIME, maatschappijen)"],
+  ["m","Open API met documentatie en data-export in een standaardformaat"],
+  ["s","Koppeling met uw boekhouding (bijv. Exact, Twinfield, AFAS)"],
+  ["s","Koppeling met Microsoft 365 (mail, agenda) en telefonie"],
+  ["s","Koppeling met brondata (Ockto) en vergelijkers"],
+  ["s","HDN-koppeling als u ook hypotheken adviseert"]]},
+ {t:"Compliance en dossiervorming",i:"Het pakket moet u helpen aantonen dat u volgens Wft, IDD en AVG werkt.",it:[
+  ["m","Klantprofiel, wensen en behoeften en advies vastleggen (zorgplicht Wft/IDD)"],
+  ["m","Audit-trail: wie wijzigde wat en wanneer, niet te wissen"],
+  ["m","Bewaartermijnen instelbaar, met automatisch opschonen of anonimiseren (AVG)"],
+  ["m","Inzage-, correctie- en verwijderverzoeken van klanten afhandelen (AVG art. 15–17)"],
+  ["s","Controle op sanctielijsten en PEP-screening van relaties"],
+  ["s","Wwft-cliëntenonderzoek als u levensverzekeringen bemiddelt"],
+  ["s","Klachten en periodieke klantcontacten (nazorg) aantoonbaar vastleggen"]]},
+ {t:"Informatiebeveiliging",i:"U blijft verantwoordelijk voor de klantdata, ook als de leverancier ze beheert. Vraag om bewijs.",it:[
+  ["m","Geldig ISO 27001-certificaat waarvan de scope de applicatie en hosting dekt","Vraag het certificaat en de verklaring van toepasselijkheid (SoA)."],
+  ["m","ISAE 3402 type II- of SOC 2 type II-rapport, jaarlijks vernieuwd","Type II toetst of maatregelen over een periode echt werken; type I alleen de opzet."],
+  ["m","Meervoudige authenticatie (MFA) verplicht voor alle gebruikers"],
+  ["m","Rollen en rechten per gebruiker en vestiging, met zo min mogelijk rechten"],
+  ["m","Versleuteling tijdens transport (TLS 1.2 of hoger) en in opslag"],
+  ["m","Hosting en back-ups in de EU; alle locaties en subverwerkers bekend"],
+  ["m","Dagelijkse back-ups, getest herstel, vastgelegde RPO en RTO","RPO: hoeveel data mag verloren gaan. RTO: hoe snel bent u weer in de lucht."],
+  ["m","Jaarlijkse onafhankelijke penetratietest; samenvatting op te vragen"],
+  ["s","Single sign-on met Microsoft Entra ID en automatisch afmelden"],
+  ["s","Logging van inloggen en exports, door u zelf in te zien"],
+  ["s","Vaste termijn voor het verhelpen van kritieke kwetsbaarheden"],
+  ["s","Statuspagina en actieve meldingen bij storingen"]]},
+ {t:"DORA en uitbesteding",i:"Verplicht voor DORA-plichtige kantoren, voor anderen een goede maatlat. Zie DORA in het kort.",it:[
+  ["m","Vastgesteld of DORA voor uw kantoor geldt"],
+  ["m","Contract met dienstbeschrijving, servicelevels en datalocaties (DORA art. 30)"],
+  ["m","Meldplicht van de leverancier bij ICT-incidenten, met termijnen die passen bij uw eigen meldplicht"],
+  ["m","Audit- en inspectierecht voor u en de toezichthouder"],
+  ["m","Exitregeling: overgangsperiode, volledige data-export in leesbaar formaat, hulp bij overstap"],
+  ["m","Inzicht in onderaannemers (cloud, hosting, AI) en meldplicht bij wijziging"],
+  ["s","Getest bedrijfscontinuïteitsplan van de leverancier; u ontvangt de uitkomst"],
+  ["s","Leverancier levert gegevens voor uw register van informatie en werkt mee aan uw tests"],
+  ["s","Opzegrecht bij ernstige tekortkomingen of op verzoek van de toezichthouder"]]},
+ {t:"Leverancier, contract en kosten",i:"Een pakketkeuze is een relatie voor jaren. Kijk naar de totale kosten en hoe u er weer uitkomt.",it:[
+  ["m","Duidelijke prijs: licentie per gebruiker, modules, koppelingen, conversie en indexatie"],
+  ["m","Conversie vanuit uw huidige pakket, met proefconversie"],
+  ["m","Looptijd en opzegtermijn die bij uw kantoor passen"],
+  ["s","Financieel gezond: jaarcijfers, eigenaar of investeerder, aantal klanten"],
+  ["s","Escrow- of continuïteitsregeling bij faillissement"],
+  ["s","Openbare roadmap en vaste releasecyclus"],
+  ["s","Referenties van vergelijkbare kantoren"]]},
+ {t:"Gebruik en ondersteuning",i:"Een goed pakket dat niemand goed gebruikt, levert weinig op.",it:[
+  ["m","Helpdesk per telefoon en e-mail, met reactietijden in de SLA"],
+  ["m","Begeleide implementatie en training"],
+  ["s","Kennisbank, handleidingen en video's"],
+  ["s","Werkt in de browser en op tablet; app voor adviseurs"],
+  ["s","Past bij uw omvang en groei (gebruikers, vestigingen)"]]},
+ {t:"AI",i:"AI kan veel tijd besparen, maar raakt aan privacy, zorgplicht en de EU AI-verordening.",it:[
+  ["s","Duidelijk welke AI-functies er zijn en welke AI-leveranciers worden gebruikt"],
+  ["m","Klantdata worden niet gebruikt om AI-modellen te trainen, tenzij u toestemming geeft"],
+  ["s","Menselijke controle op AI-uitkomsten; geen automatische adviezen of besluiten"],
+  ["s","AI-functies per kantoor of gebruiker uit te zetten"]]}
+];
+const QS=[
+ {t:"Leverancier en continuïteit",q:[
+  ["Wie is de eigenaar van uw bedrijf en wie zijn de investeerders?","Zegt iets over continuïteit en mogelijke belangen, zoals eigen adviessoftware of distributie."],
+  ["Hoeveel kantoren en gebruikers werken met het pakket, en hoeveel zijn vergelijkbaar met ons?","Referenties van vergelijkbare kantoren zijn waardevoller dan een totaalaantal."],
+  ["Mogen wij de jaarcijfers van de laatste twee jaar inzien?","Financiële gezondheid is een DORA- en Wft-aandachtspunt bij uitbesteding."],
+  ["Hoeveel ontwikkelaars werken aan dit pakket, en hoe vaak verschijnt er een release?","Laat zien of het pakket actief wordt doorontwikkeld."],
+  ["Wat staat er de komende 12 maanden op de roadmap?","Vraag of de roadmap schriftelijk beschikbaar is."],
+  ["Wat gebeurt er met onze software en data bij faillissement of overname?","Vraag naar escrow en een continuïteitsregeling."]]},
+ {t:"Functionaliteit en keten",q:[
+  ["Welke branches en producten ondersteunt de polisadministratie volledig?","Let op uitzonderingen zoals zakelijke pakketpolissen of inkomen."],
+  ["Welke SIVI AFD-versie gebruikt u, en welk deel van mutaties en prolongaties gaat zonder handwerk?","Vraag om een percentage uit de praktijk, niet om een belofte."],
+  ["Met welke maatschappijen, Aplaza en Solera/TIME heeft u actieve koppelingen?","Leg de lijst naast de maatschappijen in uw portefeuille."],
+  ["Hoe werken premie-, provisie- en incasso-administratie, en hoe stemmen we af met maatschappijen?","Vraag een demo met uw eigen afrekenwijze."],
+  ["Welke koppelingen heeft u met boekhouding, Microsoft 365 en telefonie?",""],
+  ["Is er een open API met documentatie, en wat kost het gebruik?","Kosten per koppeling of per call kunnen flink oplopen."],
+  ["Hoe ondersteunt het pakket zorgplicht en dossiervorming volgens Wft en IDD?","Laat zien hoe een volledig dossier eruitziet bij een AFM-onderzoek."],
+  ["Mogen wij een demo met onze eigen praktijkgevallen en een proefperiode?",""]]},
+ {t:"Data, conversie en exit",q:[
+  ["Hoe verloopt de conversie uit ons huidige pakket, en wat wordt wel en niet overgezet?","Denk aan historie, documenten, notities en provisie."],
+  ["Doet u een proefconversie, en wat kost de conversie?",""],
+  ["In welk formaat krijgen we al onze data bij vertrek, en binnen welke termijn?","Vraag om een open, leesbaar formaat inclusief documenten."],
+  ["Hoe lang ondersteunt u ons na opzegging, en wat kost dat?","DORA vraagt een overgangsperiode bij exit."],
+  ["Wanneer vernietigt u onze data na vertrek, en krijgen we daarvan een bevestiging?",""]]},
+ {t:"Informatiebeveiliging",q:[
+  ["Heeft u een geldig ISO 27001-certificaat? Wat is de scope, wie certificeerde en tot wanneer is het geldig?","Een certificaat van een moederbedrijf of hostingpartij dekt niet altijd de applicatie."],
+  ["Heeft u een ISAE 3402- of SOC 2 type II-rapport over de laatste periode, en mogen wij het inzien?","Vermelding in een brochure is geen bewijs; vraag het rapport."],
+  ["Waar worden onze data gehost en waar staan de back-ups (land en datacenter)?",""],
+  ["Is MFA verplicht, en ondersteunt u single sign-on met Microsoft Entra ID?",""],
+  ["Hoe zijn data versleuteld tijdens transport en in opslag, en wie beheert de sleutels?",""],
+  ["Wanneer was de laatste onafhankelijke penetratietest, en wat is er met de bevindingen gedaan?",""],
+  ["Binnen welke termijn verhelpt u kritieke kwetsbaarheden?",""],
+  ["Welke van uw medewerkers kunnen bij onze data, en hoe wordt dat gelogd?",""],
+  ["Wat zijn de RPO en RTO, en wanneer heeft u voor het laatst een volledig herstel getest?",""],
+  ["Hoe en hoe snel informeert u ons over storingen, beveiligingsincidenten en datalekken?","U moet een datalek binnen 72 uur melden bij de Autoriteit Persoonsgegevens."]]},
+ {t:"DORA en uitbesteding",q:[
+  ["Valt u zelf onder DORA-toezicht of de Cyberbeveiligingswet (NIS2), en hoe heeft u dat ingericht?",""],
+  ["Bevat uw contract alle bepalingen uit DORA art. 30?","Dienstbeschrijving, locaties, servicelevels, meldplicht, auditrecht, exit."],
+  ["Levert u de gegevens voor ons register van informatie?","Alleen nodig als uw kantoor onder DORA valt."],
+  ["Welke onderaannemers (cloud, hosting, AI) gebruikt u voor onze dienst, en hoe meldt u wijzigingen?",""],
+  ["Hebben wij en de toezichthouder (AFM, DNB) een audit- en inspectierecht?",""],
+  ["Heeft u een bedrijfscontinuïteitsplan, wanneer is het getest en mogen wij de uitkomst zien?",""],
+  ["Werkt u mee aan onze eigen continuïteits- en uitwijktests?",""],
+  ["Volgt u een erkend kader voor ICT-risicobeheer, en hoe rapporteert u daarover aan klanten?",""],
+  ["Wat is uw exitplan als wij moeten overstappen, bijvoorbeeld op verzoek van de toezichthouder?",""],
+  ["Kunnen wij opzeggen bij ernstige tekortkomingen of als de toezichthouder dat vraagt?",""]]},
+ {t:"Privacy (AVG)",q:[
+  ["Is er een verwerkersovereenkomst volgens AVG art. 28, en mogen wij die vooraf lezen?",""],
+  ["Hoe ondersteunt het pakket bewaartermijnen, anonimiseren en verwijderen?",""],
+  ["Hoe helpt het pakket bij inzage- en verwijderverzoeken van klanten?",""],
+  ["Heeft u een DPIA gedaan voor functies met veel persoonsgegevens, zoals AI?",""],
+  ["Worden persoonsgegevens buiten de EU verwerkt, ook door onderaannemers of voor support?",""]]},
+ {t:"AI",q:[
+  ["Welke AI-functies zitten in het pakket, en welke AI-leveranciers gebruikt u?",""],
+  ["Worden onze klantdata gebruikt om AI-modellen te trainen?","Vraag dit schriftelijk vast te leggen in het contract."],
+  ["Hoe borgt u menselijke controle en naleving van de EU AI-verordening?",""]]},
+ {t:"Contract en kosten",q:[
+  ["Wat zijn de totale kosten over vijf jaar: licenties, modules, koppelingen, conversie, training en indexatie?","Laat het in één overzicht zetten, inclusief prijsstijgingen."],
+  ["Wat zijn de looptijd, verlenging en opzegtermijn, en kunnen wij eerder stoppen?",""],
+  ["Welke servicelevels garandeert u (beschikbaarheid, reactietijden), en wat gebeurt er als u die niet haalt?",""]]}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>new Intl.NumberFormat("nl-NL").format(n);
+const cl=new Set(), qa={}; // alleen in het geheugen (geschikt voor Google Sites-embed)
+
+function renderCL(){
+  let k=0;
+  $("#clList").innerHTML=CL.map((s,si)=>`<section class="sec" id="cl-${si}"><header><h3>${esc(s.t)}</h3><span class="cnt" data-c="${si}"></span></header><p class="sec-intro">${esc(s.i)}</p><ul class="items">${s.it.map(([p,t,h])=>{const id="c"+(k++);return `<li data-p="${p}" data-id="${id}"><label><input type="checkbox" id="${id}"><span class="prio ${p}">${p==="m"?"Must":"Should"}</span><span class="t"><span>${esc(t)}</span>${h?`<small>${esc(h)}</small>`:""}</span></label></li>`}).join("")}</ul></section>`).join("");
+  updCL();
+}
+function updCL(){
+  const must=$("#onlyMust").checked;
+  $("#clList").classList.toggle("hide-s",must);
+  const lis=[...document.querySelectorAll("#clList li")].filter(li=>!must||li.dataset.p==="m");
+  const d=lis.filter(li=>cl.has(li.dataset.id)).length;
+  $("#clCount").textContent=`${fmt(d)} van ${fmt(lis.length)}`;
+  $("#clMeter").style.width=(lis.length?d/lis.length*100:0)+"%";
+  CL.forEach((s,si)=>{const L=[...document.querySelectorAll(`#cl-${si} li`)].filter(li=>!must||li.dataset.p==="m");const m=[...document.querySelectorAll(`#cl-${si} li[data-p=m]`)];const mOpen=m.filter(li=>!cl.has(li.dataset.id)).length;
+    document.querySelector(`[data-c="${si}"]`).textContent=`${fmt(L.filter(li=>cl.has(li.dataset.id)).length)}/${fmt(L.length)} afgevinkt${m.length?` · ${mOpen?fmt(mOpen)+" must open":"alle musts ✓"}`:""}`;});
+  document.querySelectorAll("#clList li").forEach(li=>li.classList.toggle("done",cl.has(li.dataset.id)));
+}
+$("#clList").addEventListener("change",e=>{const li=e.target.closest("li");if(!li)return;e.target.checked?cl.add(li.dataset.id):cl.delete(li.dataset.id);updCL();});
+$("#onlyMust").addEventListener("change",updCL);
+
+function renderQ(){
+  let n=0;
+  $("#qList").innerHTML=QS.map(g=>`<section class="sec"><header><h3>${esc(g.t)}</h3><span class="cnt">${g.q.length} vragen</span></header><ol class="qs">${g.q.map(([q,w])=>{n++;return `<li data-n="${n}"><span class="n">${n}.</span><span class="q">${esc(q)}</span>${w?`<span class="why">${esc(w)}</span>`:""}<div class="ans"><textarea id="a${n}" rows="1" placeholder="Antwoord van de leverancier" aria-label="Antwoord op vraag ${n}"></textarea><select id="r${n}" aria-label="Beoordeling vraag ${n}"><option value="">Beoordeling</option><option value="goed">Goed</option><option value="twijfel">Twijfel</option><option value="onvoldoende">Onvoldoende</option></select></div></li>`}).join("")}</ol></section>`).join("");
+  updQ();
+}
+function updQ(){
+  const v=Object.values(qa).map(x=>x.r||"");
+  const g=v.filter(x=>x==="goed").length,w=v.filter(x=>x==="twijfel").length,b=v.filter(x=>x==="onvoldoende").length;
+  $("#qTally").innerHTML=`<span>${fmt(g+w+b)} van 50 beoordeeld</span><span class="g">${fmt(g)} goed</span><span class="w">${fmt(w)} twijfel</span><span class="b">${fmt(b)} onvoldoende</span>`;
+}
+$("#qList").addEventListener("input",e=>{const li=e.target.closest("li");if(!li)return;const n=li.dataset.n;qa[n]=qa[n]||{};
+  if(e.target.tagName==="SELECT"){qa[n].r=e.target.value;li.dataset.r=e.target.value;}else qa[n].a=e.target.value;updQ();});
+
+function clText(){
+  let k=0;return "CHECKLIST ASSURANTIESOFTWARE\n\n"+CL.map(s=>s.t.toUpperCase()+"\n"+s.it.map(([p,t])=>{const id="c"+(k++);return `[${cl.has(id)?"x":" "}] ${p==="m"?"MUST  ":"SHOULD"} ${t}`}).join("\n")).join("\n\n");
+}
+function qText(){
+  let n=0;return "50 VRAGEN AAN UW SOFTWARELEVERANCIER\n\n"+QS.map(g=>g.t.toUpperCase()+"\n"+g.q.map(([q])=>{n++;const a=qa[n]||{};return `${n}. ${q}\n   Antwoord: ${a.a||"-"}\n   Beoordeling: ${a.r||"-"}`}).join("\n")).join("\n\n");
+}
+async function copy(txt,msg){
+  try{await navigator.clipboard.writeText(txt);msg.textContent="Gekopieerd naar het klembord.";}
+  catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();msg.textContent=ok?"Gekopieerd naar het klembord.":"Kopiëren lukt hier niet. Open de pagina in een eigen tabblad.";}
+}
+function printView(title,txt,msg){
+  const w=window.open("","_blank");
+  if(!w){msg.textContent="Printen lukt hier niet (pop-up geblokkeerd of ingesloten pagina). Gebruik Kopieer als tekst.";return;}
+  w.document.open();w.document.write(`<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:12pt/1.5 Arial,sans-serif;margin:2cm;color:#111}pre{white-space:pre-wrap;font:inherit}h1{font-size:16pt;color:#0b2a4a;border-bottom:3px solid #f28c00;padding-bottom:4px}</style></head><body><h1>${esc(title)}</h1><pre>${esc(txt)}</pre><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
+}
+$("#clCopy").addEventListener("click",()=>copy(clText(),$("#clMsg")));
+$("#qCopy").addEventListener("click",()=>copy(qText(),$("#qMsg")));
+$("#clPrint").addEventListener("click",()=>printView("Checklist assurantiesoftware",clText(),$("#clMsg")));
+$("#qPrint").addEventListener("click",()=>printView("50 vragen aan uw softwareleverancier",qText(),$("#qMsg")));
+$("#clReset").addEventListener("click",()=>{cl.clear();document.querySelectorAll("#clList input").forEach(i=>i.checked=false);updCL();$("#clMsg").textContent="Checklist leeggemaakt.";});
+$("#qReset").addEventListener("click",()=>{for(const k in qa)delete qa[k];document.querySelectorAll("#qList textarea").forEach(t=>t.value="");document.querySelectorAll("#qList select").forEach(s=>s.value="");document.querySelectorAll("#qList li").forEach(li=>delete li.dataset.r);updQ();$("#qMsg").textContent="Antwoorden leeggemaakt.";});
+
+const VIEWS=["checklist","vragen","dora"];
+function show(){
+  const h=location.hash.slice(1), v=VIEWS.includes(h)?h:"checklist";
+  VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);
+  document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.dataset.v===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+}
+addEventListener("hashchange",()=>{show();scrollTo(0,0);});
+renderCL();renderQ();show();
+</script>
+</body>
+</html>

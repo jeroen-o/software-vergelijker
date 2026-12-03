@@ -471,6 +471,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   <div class="wrap">
     <p>Vergelijk ANVA, CCS, GetMore, Assu, SUPP (Suppsonic), Assistent, Online Pro, ePlus, eBlinqx, Accelerate, DossierData en Novulo op relatiebeheer, workflow, koppelingen, compliance, groei, contract, support en continuïteit. Start met de keuzehulp of stel zelf de weging in.</p>
     <p><strong>Certificering &amp; assurance:</strong> ANVA en ePlus publiceren een geldig ISO 27001-certificaat; CCS claimt ISO 27001 en heeft als enige een ISAE 3402 type II-verklaring. Bij de overige pakketten is openbaar geen ISO- of ISAE-verklaring gevonden. Vraag bij selectie altijd het actuele certificaat (incl. scope) en, waar beschikbaar, een ISAE 3402/3000 type II-rapport op.</p>
+    <p><a href="checklist.html">Checklist assurantiesoftware en 50 vragen aan uw leverancier (incl. DORA)</a></p>
     <p id="eigendom"><strong>Transparantie eigendom:</strong> Blinqx (investeerder Hg) is eigenaar van eBlinqx, Online Pro (Online Software B.V.), de adviessoftware Adviesbox en eBlinqx Hypotheekadvies (Fastlane, via fastlane.hypotheekbond.nl; voorheen ook DIAS), de premievergelijker MyTP, koppelpartij FinConnect, documentverwerker Hyarchis, FinData Access, Veilig Ophalen, Signals én De Nationale Hypotheekbond. Aplaza (prolongatie- en maatschappijdata) is voor 50% van DIAS Software (Blinqx) en 50% van ANVA (CGA in cijfers 2025). Accelerate en DossierData zijn van ROMEO Financiële Diensten; Blauwtrust Groep heeft een meerderheidsbelang in ROMEO, Hypotheker en Quion. Koppelingen met deze partijen tellen mee in de scores. Houd hier rekening mee bij het lezen van deze vergelijking; de beoordeling is uitsluitend gebaseerd op openbare bronnen, met bronvermelding per criterium.</p>
     <p><strong>Let op – status gegevens:</strong> de beoordelingen zijn gebaseerd op openbaar beschikbare informatie van leveranciers (peildatum <span id="peildatum"></span>). Waar informatie ontbreekt staat “onbekend”; dat betekent <em>niet</em> dat een functie ontbreekt. Controleer altijd bij de leverancier en via een demo voordat u een keuze maakt.</p>
     <p><strong>Disclaimer.</strong> Deze vergelijking is informatief en geen advies. Aan de inhoud kunnen geen rechten worden ontleend. Merknamen zijn eigendom van de betreffende leveranciers. De verantwoordelijkheid voor Wft-conform advies en dossiervorming ligt altijd bij de adviseur, niet bij de software.</p>
@@ -1157,12 +1158,12 @@ function renderWizard(){
     : (b.match-a.match || b.total.score-a.total.score));
   const n=dg.length+req.length;
   const missHtml=id=>{
-    const by=x=>DATA.vendors.filter(v=>val(v,id)===x).map(v=>v.naam);
+    const by=x=>rows.map(r=>r.v).filter(v=>val(v,id)===x).map(v=>v.naam).sort((p,q)=>p.localeCompare(q,"nl"));
     const nee=by("nee"), onb=by("onb"), deels=by("deels");
     return (nee.length?`<span class="miss-nee">✗ Ontbreekt bij: ${esc(nee.join(", "))}</span>`:"") +
       (deels.length?`<span class="miss-deels">± Beperkt bij: ${esc(deels.join(", "))}</span>`:"") +
       (onb.length?`<span class="miss-onb">? Niet aantoonbaar bij: ${esc(onb.join(", "))}</span>`:"") +
-      (!nee.length&&!onb.length&&!deels.length?`<span class="miss-ok">✓ Bij alle pakketten aanwezig</span>`:"");
+      (!nee.length&&!onb.length&&!deels.length?`<span class="miss-ok">✓ Bij alle getoonde pakketten aanwezig</span>`:"");
   };
   f.querySelectorAll('input[name=req]').forEach(inp=>{
     const lab=inp.closest("label"); let m=lab.nextElementSibling;
