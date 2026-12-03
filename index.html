@@ -1329,7 +1329,7 @@ function kselCell(v){
   const hdn=factCls(v,"hdn")==="ja", w=chainWhy(v);
   const hdnTxt=hdn?"HDN-lijst ✓":"Niet op HDN-lijst", chTxt=w.length?"Keten via "+w.join(", "):"Geen ketenaansluiting aangetoond";
   const ok=o=>officeOK(v,o);
-  if(!OFFICE) return `<div style="font-size:13px;line-height:1.6">${["hyp","ass","beide","volm"].map(o=>`<span class="v v-${ok(o)?"ja":"nee"}">${ok(o)?"✓":"✗"}</span> ${esc({hyp:"Hypotheek",ass:"Assurantie",beide:"Hypotheek & assurantie",volm:"Volmacht"}[o])}`).join("<br>")}</div><div class="muted" style="font-size:12px;margin-top:3px">${esc(hdnTxt)} · ${esc(chTxt)}</div>`;
+  if(!OFFICE) return `<div style="font-size:13px;line-height:1.6">${["hyp","ass","beide","volm"].map(o=>`<span class="v v-${ok(o)?"ja":"nee"}" style="min-width:0;width:22px;padding:0;display:inline-block;text-align:center">${ok(o)?"✓":"✗"}</span> ${esc({hyp:"Hypotheek",ass:"Assurantie",beide:"Hypotheek & assurantie",volm:"Volmacht"}[o])}`).join("<br>")}</div><div class="muted" style="font-size:12px;margin-top:3px">${esc(hdnTxt)} · ${esc(chTxt)}</div>`;
   const det = OFFICE==="hyp"?hdnTxt : OFFICE==="beide"?hdnTxt+" · "+chTxt : OFFICE==="volm"?"Volmachtsysteem · "+chTxt : chTxt;
   return `<span class="v v-${ok(OFFICE)?"ja":"nee"}">${ok(OFFICE)?"Voldoet":"Voldoet niet"}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(det)}</div>`;
 }
@@ -1395,6 +1395,7 @@ function renderVendors(){
       <h3><span>${esc(v.naam)}</span><span class="muted" style="font-size:13px">${fmtNum(t.score)} / 10</span></h3>
       <div class="meta">${esc(v.leverancier)}${v.url?` · <a href="${esc(v.url)}" target="_blank" rel="noopener">website</a>`:""}<br>Doelgroep: ${esc(dg)}</div>
       <p style="margin:0 0 8px;font-size:13.5px">${esc(v.samenvatting)}</p>
+      <div class="pl"><div class="pl-h">Ketenselectie${OFFICE?" voor "+esc({hyp:"hypotheekkantoor",ass:"assurantiekantoor",beide:"hypotheek- & assurantiekantoor",volm:"volmachtkantoor"}[OFFICE]):" per type kantoor"} <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">${esc(OFFICE?OFFICE_EXPL[OFFICE]:"Hypotheek = HDN-lijst; assurantie = Aplaza, Solera TIME of SIVI/AFD; beide = allebei; volmacht = volmachtsysteem plus assurantieketen.")}</span></span></div>${kselCell(v)}</div>
       ${feitenHtml(v)}
       ${v.sterk.length?`<b style="font-size:13px">Sterke punten</b><ul>${v.sterk.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
       ${v.aandacht.length?`<b style="font-size:13px">Aandachtspunten</b><ul>${v.aandacht.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
