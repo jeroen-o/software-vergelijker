@@ -733,7 +733,7 @@ const state = {
   weights: Object.fromEntries(DATA.categories.map(c=>[c.id,c.gewicht])),
   targets: new Set(),
   onb: "zero",
-  compare: new Set(DATA.vendors.slice(-2).map(v=>v.id))
+  compare: new Set(["eblinqx","anva"])
 };
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -829,7 +829,7 @@ function renderMatrix(){
 
 /* Naast elkaar */
 function renderCompare(){
-  $("#cmpSelect").innerHTML = DATA.vendors.map(v=>`<label><input type="checkbox" value="${v.id}" ${state.compare.has(v.id)?"checked":""}> ${esc(v.naam)}</label>`).join("");
+  $("#cmpSelect").innerHTML = cmpOrder(DATA.vendors).map(v=>`<label><input type="checkbox" value="${v.id}" ${state.compare.has(v.id)?"checked":""}> ${esc(v.naam)}</label>`).join("");
   $("#cmpSelect").querySelectorAll("input").forEach(inp=>inp.addEventListener("change",e=>{
     if(e.target.checked){ if(state.compare.size>=3){ e.target.checked=false; $("#cmpMsg").textContent="Maximaal 3 pakketten tegelijk: vink eerst een pakket uit."; return; } $("#cmpMsg").textContent="Kies 2 of 3 pakketten."; state.compare.add(e.target.value); }
     else state.compare.delete(e.target.value);
@@ -837,8 +837,10 @@ function renderCompare(){
   }));
   renderCompareTable();
 }
+/* Blinqx-pakket altijd links, de anderen rechts */
+const cmpOrder=list=>[...list.filter(v=>v.id==="eblinqx"),...list.filter(v=>v.id!=="eblinqx")];
 function renderCompareTable(){
-  const V=DATA.vendors.filter(v=>state.compare.has(v.id));
+  const V=cmpOrder(DATA.vendors.filter(v=>state.compare.has(v.id)));
   if(V.length<2){ $("#cmpTable").innerHTML=`<tbody><tr><td class="muted">Selecteer minimaal 2 pakketten.</td></tr></tbody>`; return; }
   let h=`<thead><tr><th>Criterium</th>${V.map(v=>`<th>${esc(v.naam)}</th>`).join("")}</tr></thead><tbody>`;
   h+=`<tr><td><b>Totaalscore</b></td>${V.map(v=>{const t=totalScore(v);return `<td><b>${fmtNum(t.score)}</b> / 10 <span class="muted">(dekking ${fmtPct(t.coverage*100)})</span></td>`}).join("")}</tr>`;
