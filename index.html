@@ -244,9 +244,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
       </form>
       <div>
         <div class="wiz-sum" id="wizSum"></div>
-        <label class="muted" style="font-size:12.5px;display:block;margin:0 0 8px">Sorteer op <select id="wzSort"><option value="match" selected>Match (hoogste eerst)</option><option value="matchko">Match, afvallers onderaan</option><option value="score">Totaalscore</option></select></label>
+        <label class="muted" style="font-size:12.5px;display:block;margin:0 0 8px">Sorteer op <select id="wzSort"><option value="match" selected>Match (hoogste eerst)</option><option value="score">Totaalscore</option></select></label>
         <div class="ranking" id="wizResult"></div>
-        <p class="muted" style="font-size:12.5px;margin-top:12px">Match = aandeel van uw eisen dat aantoonbaar wordt ingevuld (ja = 100%, deels = 50%, onbekend = 25%). Pakketten waarbij een eis aantoonbaar ontbreekt (“nee”) krijgen een rode regel met de ontbrekende eis; de drie best geplaatste pakketten zonder zo’n “nee” krijgen een oranje kader; kies “afvallers onderaan” om ze achteraan te zetten. “?” betekent: niet openbaar gevonden — vraag dit na bij de leverancier. Bij gelijke match beslist de totaalscore.</p>
+        <p class="muted" style="font-size:12.5px;margin-top:12px">Match = aandeel van uw eisen dat aantoonbaar wordt ingevuld (ja = 100%, deels = 50%, onbekend = 25%). Pakketten waarbij een eis aantoonbaar ontbreekt (“nee”) krijgen een rode regel met de ontbrekende eis; de drie best geplaatste pakketten zonder zo’n “nee” krijgen een oranje kader. “?” betekent: niet openbaar gevonden — vraag dit na bij de leverancier. Bij gelijke match beslist de totaalscore.</p>
       </div>
     </div>
   </section>
@@ -913,7 +913,6 @@ function renderWizard(){
   });
   const srt=$("#wzSort").value;
   rows.sort((a,b)=> srt==="score" ? (b.total.score-a.total.score || b.match-a.match)
-    : srt==="matchko" ? ((a.fails>0)-(b.fails>0) || b.match-a.match || b.total.score-a.total.score)
     : (b.match-a.match || b.total.score-a.total.score));
   const n=dg.length+req.length;
   const missHtml=id=>{
