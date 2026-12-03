@@ -213,7 +213,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
     <div class="grid2">
       <form class="card wiz" id="wizForm" onsubmit="return false">
         <h3>Wat heeft uw kantoor nodig?</h3>
-        <fieldset><legend>Wat voor kantoor bent u? <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Bepaalt op welke doelgroep wordt gecontroleerd (hypotheek, schade, volmacht). Een pakket dat uw doelgroep niet aantoonbaar bedient, scoort lager op de match.</span></span></legend>
+        <fieldset><legend>Wat voor kantoor bent u? <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Bepaalt op welke doelgroep wordt gecontroleerd (hypotheek, schade, volmacht). Een pakket dat zich volgens de bronnen niet op uw doelgroep richt (bijv. alleen hypotheken bij een hypotheek- én assurantiekantoor), valt af.</span></span></legend>
           <label><input type="radio" name="type" value="hyp" id="wz-t1"> Hypotheekkantoor</label>
           <label><input type="radio" name="type" value="ass" id="wz-t2"> Assurantiekantoor</label>
           <label><input type="radio" name="type" value="beide" id="wz-t3" checked> Hypotheek- &amp; assurantiekantoor</label>
@@ -962,7 +962,7 @@ function renderWizard(){
   if(size>25) req.unshift("techLarge");
   let rows=DATA.vendors.map(v=>{
     const checks=[
-      ...dg.map(d=>({label:DG_LABEL[d], x: v.doelgroep.includes(d)?"ja":"onb", note: v.doelgroep.includes(d)?"Doelgroep bevestigd":"Doelgroep niet bevestigd in bronnen"})),
+      ...dg.map(d=>{const ok=v.doelgroep.includes(d), known=v.doelgroep.length>0; return {label:DG_LABEL[d], x: ok?"ja":(known?"nee":"onb"), note: ok?"Doelgroep bevestigd":(known?"Pakket richt zich volgens de bronnen niet op deze doelgroep":"Doelgroep onbekend")}}),
       ...req.map(id=>({label:REQ_LABEL[id], x: val(v,id), note: v.notes[id]||"Niet openbaar gevonden"}))
     ];
     const match = checks.length? checks.reduce((a,c)=>a+MATCH[c.x],0)/checks.length : 1;
