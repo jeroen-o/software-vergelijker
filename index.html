@@ -1068,7 +1068,7 @@ function renderWizard(){
     <div class="rank-item ${n&&okTop.has(r.v.id)?"top":""} ${r.fails?"out":""}">
       <div class="rank-pos">${i+1}</div>
       <div>
-        <h4>${esc(r.v.naam)} <span class="sub">· ${esc(r.v.leverancier)}</span>${n&&okTop.has(r.v.id)?` <span class="top-badge">Top 3 zonder afvaller</span>`:""}</h4>
+        <h4>${esc(r.v.naam)} <span class="sub">· ${esc(r.v.leverancier)}</span></h4>
         ${n?`<div class="bar" aria-hidden="true"><span style="width:${(r.match*100).toFixed(0)}%"></span></div>`:""}
         <div>${r.checks.map(c=>`<span class="chk chk-${c.x}" title="${esc(c.note)}">${SIGN[c.x]} ${esc(c.label)}</span>`).join("")}</div>
         ${certLine(r.v)}
