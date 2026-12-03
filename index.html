@@ -1324,6 +1324,15 @@ function renderMatrix(){
   $("#matrix").innerHTML=h;
 }
 
+function chainWhy(v){ const w=[]; if(factCls(v,"aplaza")==="ja") w.push("Aplaza"); if(factCls(v,"time")!=="onb") w.push("Solera TIME"); if(val(v,"kopSivi")==="ja") w.push("SIVI/AFD"); return w; }
+function kselCell(v){
+  const hdn=factCls(v,"hdn")==="ja", w=chainWhy(v);
+  const hdnTxt=hdn?"HDN-lijst ✓":"Niet op HDN-lijst", chTxt=w.length?"Keten via "+w.join(", "):"Geen ketenaansluiting aangetoond";
+  const ok=o=>officeOK(v,o);
+  if(!OFFICE) return `<div style="font-size:13px;line-height:1.6">${["hyp","ass","beide","volm"].map(o=>`<span class="v v-${ok(o)?"ja":"nee"}">${ok(o)?"✓":"✗"}</span> ${esc({hyp:"Hypotheek",ass:"Assurantie",beide:"Hypotheek & assurantie",volm:"Volmacht"}[o])}`).join("<br>")}</div><div class="muted" style="font-size:12px;margin-top:3px">${esc(hdnTxt)} · ${esc(chTxt)}</div>`;
+  const det = OFFICE==="hyp"?hdnTxt : OFFICE==="beide"?hdnTxt+" · "+chTxt : OFFICE==="volm"?"Volmachtsysteem · "+chTxt : chTxt;
+  return `<span class="v v-${ok(OFFICE)?"ja":"nee"}">${ok(OFFICE)?"Voldoet":"Voldoet niet"}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(det)}</div>`;
+}
 /* Naast elkaar */
 function renderCompare(){
   $("#cmpSelect").innerHTML = cmpOrder(officeVendors()).map(v=>`<label><input type="checkbox" value="${v.id}" ${state.compare.has(v.id)?"checked":""}> ${esc(v.naam)}</label>`).join("");
@@ -1337,13 +1346,14 @@ function renderCompare(){
 /* Blinqx-pakket altijd links, de anderen rechts */
 const cmpOrder=list=>[...list.filter(v=>v.id==="eblinqx"),...list.filter(v=>v.id!=="eblinqx")];
 function renderCompareTable(){
-  const V=cmpOrder(DATA.vendors.filter(v=>state.compare.has(v.id)));
+  const V=cmpOrder(officeVendors().filter(v=>state.compare.has(v.id)));
   if(V.length<2){ $("#cmpTable").innerHTML=`<tbody><tr><td class="muted">Selecteer minimaal 2 pakketten.</td></tr></tbody>`; return; }
   let h=`<thead><tr><th>Criterium</th>${V.map(v=>`<th>${esc(v.naam)}</th>`).join("")}</tr></thead><tbody>`;
   h+=`<tr><td><b>Totaalscore</b> <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Gewogen gemiddelde van alle criteria, omgerekend naar een cijfer van 0 tot 10. Ja = 1 punt, deels = ½, nee = 0. Onbekend telt mee volgens de instelling bij de Ranglijst (standaard 0). Elk onderdeel weegt zoals ingesteld bij Weging per onderdeel. Dekking = het deel van de criteria waarvoor een openbare bron is gevonden; een lage dekking betekent dat er veel onbekend is, niet dat het pakket slechter is.</span></span></td>${V.map(v=>{const t=totalScore(v);return `<td><b>${fmtNum(t.score)}</b> / 10 <span class="muted">(dekking ${fmtPct(t.coverage*100)})</span></td>`}).join("")}</tr>`;
   h+=`<tr><td>Leverancier</td>${V.map(v=>`<td>${esc(v.leverancier)}</td>`).join("")}</tr>`;
   const PL=["aplaza","time","hdn"];
   FEIT.filter(([k])=>!PL.includes(k)).forEach(([k,l])=>{ h+=`<tr><td>${l}</td>${V.map(v=>`<td>${esc(feit(v,k))}</td>`).join("")}</tr>`; });
+  h+=`<tr><td><b>Ketenselectie</b> <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">${esc(OFFICE?OFFICE_EXPL[OFFICE]:"Per type kantoor: voldoet het pakket aan de selectie? Hypotheek = HDN-lijst; assurantie = Aplaza, Solera TIME of SIVI/AFD; beide = allebei; volmacht = volmachtsysteem plus assurantieketen.")}</span></span></td>${V.map(v=>`<td>${kselCell(v)}</td>`).join("")}</tr>`;
   h+=`<tr class="cat"><td>Ketenplatforms (partnerlijsten) <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Vermelding op de officiële partnerlijst van de organisatie zelf. Telt niet mee in de score; een pakket kan ook via een partner gekoppeld zijn.</span></span></td>${V.map(()=>`<td>–</td>`).join("")}</tr>`;
   FROW_DEF.forEach(([k,l])=>{ h+=`<tr><td>${platLabel(k,l)}</td>${V.map(v=>{const c=factCls(v,k);return `<td><span class="v v-${c}">${FACT_LBL[c]}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(feit(v,k))}</div></td>`}).join("")}</tr>`; });
   DATA.categories.forEach(c=>{
