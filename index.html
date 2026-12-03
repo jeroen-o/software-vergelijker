@@ -73,6 +73,7 @@ button:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
 .ans-note{color:var(--muted)}
 .ans-foot{margin-top:10px;font-size:11.5px;color:var(--muted)}
 .notice.own-note{margin:0 0 14px}
+.panel section.ask{margin:0 0 16px}
 .notice{margin:16px 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:6px;box-shadow:var(--shadow);font-size:13.5px;color:var(--muted)}
 .notice strong{color:var(--text)}
 header.top .top-actions{align-items:center;flex-wrap:nowrap;min-width:0}
@@ -109,6 +110,16 @@ header.top .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--accen
 .ov-uniq h4{margin:0 0 4px;font-size:14px}
 .ov-uniq ul{margin:4px 0 0;padding-left:18px}
 @media (max-width:600px){.ov-tbl td button{width:38px;height:34px;font-size:11.5px}.ov-cols{grid-template-columns:1fr}}
+#btnMenu{display:none}
+@media (max-width:600px){
+  #btnMenu{display:inline-flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;justify-content:flex-start;overflow:hidden;white-space:nowrap}
+  header.top .top-actions{position:static}
+  header.top .wrap{position:relative}
+  header.top .tabs{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--navy);border-bottom:4px solid var(--accent);padding:4px 0 8px;box-shadow:0 10px 24px rgba(0,0,0,.25);overflow:visible}
+  header.top .tabs.open{display:flex}
+  header.top .tabs .tab{text-align:left;padding:12px 16px;font-size:15px;border-bottom:none;border-left:4px solid transparent}
+  header.top .tabs .tab[aria-selected="true"]{border-left-color:var(--accent);background:rgba(255,255,255,.06)}
+}
 .tabs{display:flex;gap:4px;margin:20px 0 0;border-bottom:2px solid var(--line);overflow-x:auto}
 .tab{border:none;background:none;padding:10px 16px;border-bottom:3px solid transparent;margin-bottom:-2px;border-radius:0;color:var(--muted);font-weight:600;white-space:nowrap}
 .tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
@@ -225,7 +236,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
     </div>
     <div class="top-actions">
       <button class="btn-ghost" id="btnHome" type="button" aria-label="Naar de startpagina">⌂<span class="lbl"> Home</span></button>
-      <nav class="tabs" role="tablist">
+      <button class="btn-ghost" id="btnMenu" type="button" aria-expanded="false" aria-controls="mainTabs">☰ <span id="menuCur">Keuzehulp</span></button>
+      <nav class="tabs" id="mainTabs" role="tablist">
         <button class="tab" role="tab" aria-selected="true" data-tab="wizard">Keuzehulp</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="ranking">Ranglijst</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="matrix">Vergelijkingsmatrix</button>
@@ -1041,6 +1053,9 @@ function printReport(){
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));
   document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+t.dataset.tab));
+  if(typeof placeAsk==="function") placeAsk();
+  if(typeof setRoute==="function" && !t.dataset.nohist) setRoute(t.dataset.tab);
+  document.title = (t.dataset.tab==="wizard"?"":t.textContent+" – ")+"CRM Vergelijker Adviseurs";
   if(!t.dataset.silent){ const p=$("#p-"+t.dataset.tab); const y=p.getBoundingClientRect().top+scrollY-document.querySelector("header.top").offsetHeight-8; window.scrollTo({top:Math.max(0,y),behavior:"smooth"}); }
   t.scrollIntoView({block:"nearest",inline:"nearest"});
 }));
@@ -1048,8 +1063,30 @@ $("#btnReset").addEventListener("click",()=>{ DATA.categories.forEach(c=>state.w
 $("#optOnb").addEventListener("change",e=>{ state.onb=e.target.value; renderAll(); });
 ["#matrixCat","#matrixSearch","#matrixDiff"].forEach(s=>$(s).addEventListener("input",renderMatrix));
 $("#btnPrint").addEventListener("click",printReport);
-function goHome(){ const w=document.querySelector('.tab[data-tab="wizard"]'); w.dataset.silent="1"; w.click(); delete w.dataset.silent; $("#askQ").value=""; $("#askOut").innerHTML=""; window.scrollTo({top:0,behavior:"smooth"}); }
+function goHome(){ const w=document.querySelector('.tab[data-tab="wizard"]'); w.dataset.silent="1"; w.dataset.nohist="1"; w.click(); delete w.dataset.silent; delete w.dataset.nohist; if(location.hash){ try{ history.pushState(null,"",location.pathname+location.search); }catch(e){} } $("#askQ").value=""; $("#askOut").innerHTML=""; window.scrollTo({top:0,behavior:"smooth"}); }
 $("#btnHome").addEventListener("click",goHome);
+const closeMenu=()=>{ $("#mainTabs").classList.remove("open"); $("#btnMenu").setAttribute("aria-expanded","false"); };
+$("#btnMenu").addEventListener("click",e=>{ e.stopPropagation(); const o=$("#mainTabs").classList.toggle("open"); $("#btnMenu").setAttribute("aria-expanded",o); });
+document.addEventListener("click",e=>{ if(!e.target.closest("#mainTabs")) closeMenu(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeMenu(); });
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{ $("#menuCur").textContent=t.textContent; closeMenu(); }));
+/* Vraagblok op elke pagina: verplaats het onder de paginakop van het actieve tabblad */
+function placeAsk(){ const p=document.querySelector(".panel.active .page-head"); if(p) p.after(document.querySelector("section.ask")); }
+placeAsk();
+/* Eigen URL per tabblad (#overlap, #ranglijst, …) */
+const SLUG={wizard:"keuzehulp",ranking:"ranglijst",matrix:"vergelijkingsmatrix",compare:"naast-elkaar",overlap:"overlap",vendors:"leveranciers",criteria:"criteria"};
+function setRoute(id){ const h="#"+SLUG[id]; if(location.hash!==h){ try{ history.pushState(null,"",h); }catch(e){} } }
+function route(scroll){
+  const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const id=Object.keys(SLUG).find(k=>SLUG[k]===h) || (h?null:"wizard");
+  if(!id) return;
+  const t=document.querySelector('.tab[data-tab="'+id+'"]');
+  t.dataset.nohist="1"; if(!scroll) t.dataset.silent="1";
+  t.click(); delete t.dataset.nohist; delete t.dataset.silent;
+}
+addEventListener("popstate",()=>route(true));
+if(location.hash) route(true);
+
 document.querySelectorAll("input[name=vtype]").forEach(i=>i.addEventListener("change",renderVendors));
 document.querySelector("header.top .brand").addEventListener("click",goHome);
 $("#btnTheme").addEventListener("click",()=>{
@@ -1323,7 +1360,7 @@ function answer(raw){
   out.innerHTML = (html||`<p style="font-size:13.5px">Geen antwoord gevonden. Probeer een pakketnaam (bijv. ‘Assu’) of een functie (bijv. ‘telefonie’, ‘klantportaal’, ‘ISO’, ‘Ockto’).</p>`) +
     `<p class="ans-foot">Antwoorden komen rechtstreeks uit de gegevens op deze pagina (openbare bronnen, peildatum ${esc(DATA.peildatum)}). Er wordt geen AI of externe dienst gebruikt. ‘Onbekend’ betekent niet openbaar gevonden — vraag het na bij de leverancier.</p>`;
 }
-const ASK_EX=["Welke pakketten koppelen met Ockto?","Heeft Assu telefonie?","Wie is ISO 27001-gecertificeerd?","Welke CRM’s hebben een app voor adviseurs?","Sterke punten van ANVA","Hoeveel medewerkers heeft GetMore?","Koppeling met Adviesbox bij Accelerate en DossierData"];
+const ASK_EX=["Welke pakketten koppelen met Ockto?","Heeft Assu telefonie?","Wie is ISO 27001-gecertificeerd?","Welke CRM’s hebben een app voor adviseurs?","Sterke punten van eBlinqx","Hoeveel medewerkers heeft GetMore?","Koppeling met Adviesbox bij Accelerate en DossierData"];
 $("#askEx").innerHTML=ASK_EX.map(t=>`<button type="button">${esc(t)}</button>`).join("");
 $("#askEx").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; $("#askQ").value=b.textContent; answer(b.textContent); });
 $("#askForm").addEventListener("submit",()=>answer($("#askQ").value));
