@@ -260,7 +260,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   .cards{grid-template-columns:1fr}
 }
 .opt{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:2px}
-.scr-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:13px}.scr-nav button{font:600 16px/1 var(--font,inherit);width:36px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer}.scr-nav button:hover:not(:disabled){border-color:var(--accent,#f39200)}.scr-nav button:disabled{opacity:.35;cursor:default}.scr-nav button[data-d="u"]{margin-left:8px}
+.scr-nav{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:13px}.scr-nav .muted{margin-right:4px}.scr-nav button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;border:0;border-radius:8px;background:var(--accent,#f39200);color:#fff;font:700 18px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.15)}.scr-nav button:hover:not(:disabled){filter:brightness(.9)}.scr-nav button:focus-visible{outline:2px solid var(--accent,#f39200);outline-offset:2px}.scr-nav button:disabled{background:var(--line);color:var(--muted);box-shadow:none;cursor:default}.scr-nav button[data-d="u"]{margin-left:10px}
 #matrix th:first-child,#matrix td:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--line)}#matrix tr.cat td:first-child{background:inherit}#matrix thead th:first-child{z-index:3;background:var(--navy)}#matrix td:first-child:has(.info:hover),#matrix td:first-child:has(.info:focus),#matrix td:first-child:has(.info.open){z-index:6}
 </style>
 </head>
@@ -429,9 +429,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
     </div>
     <div class="legend" id="legend"></div>
     <div class="scr-nav" role="group" aria-label="Door de tabel bladeren" data-for="mxWrap">
-      <span class="muted">Blader door de tabel:</span>
-      <button type="button" data-d="l" aria-label="Naar links">←</button><button type="button" data-d="r" aria-label="Naar rechts">→</button>
-      <button type="button" data-d="u" aria-label="Omhoog">↑</button><button type="button" data-d="d" aria-label="Omlaag">↓</button>
+      <span class="muted">Blader door de tabel</span>
+      <button type="button" data-d="l" aria-label="Naar links" title="Naar links">◀</button><button type="button" data-d="r" aria-label="Naar rechts" title="Naar rechts">▶</button>
+      <button type="button" data-d="u" aria-label="Omhoog" title="Omhoog">▲</button><button type="button" data-d="d" aria-label="Omlaag" title="Omlaag">▼</button>
     </div>
     <div class="tbl-wrap" id="mxWrap"><table id="matrix"></table></div>
     <p class="muted" style="font-size:12.5px">Beweeg over een waarde voor de toelichting/bron.</p>
