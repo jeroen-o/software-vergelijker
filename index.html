@@ -250,7 +250,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
           <select id="wz-adv" name="adv" style="width:100%;margin-top:4px">
             <option value="" selected>Geen / maakt niet uit</option>
             <option value="kopAdviesbox">Adviesbox</option>
-            <option value="kopFastlane">eBlinqx Hypotheekadvies (Fastlane)</option>
+            <option value="kopFastlane">eBlinqx Hypotheekadvies (Fastlane, fastlane.hypotheekbond.nl)</option>
             <option value="kopFiglo">Figlo</option>
             <option value="kopFindesk">Findesk</option>
             <option value="kopHypact">Hypact Advisor</option>
@@ -373,7 +373,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   <div class="wrap">
     <p>Vergelijk ANVA, CCS, GetMore, Assu, SUPP (Suppsonic), Assistent, Online Pro, ePlus, eBlinqx, Accelerate, DossierData en Novulo op relatiebeheer, workflow, koppelingen, compliance, groei, contract, support en continuïteit. Start met de keuzehulp of stel zelf de weging in.</p>
     <p><strong>Certificering &amp; assurance:</strong> ANVA en ePlus publiceren een geldig ISO 27001-certificaat; CCS claimt ISO 27001 en heeft als enige een ISAE 3402 type II-verklaring. Bij de overige pakketten is openbaar geen ISO- of ISAE-verklaring gevonden. Vraag bij selectie altijd het actuele certificaat (incl. scope) en, waar beschikbaar, een ISAE 3402/3000 type II-rapport op.</p>
-    <p id="eigendom"><strong>Transparantie eigendom:</strong> Blinqx (investeerder Hg) is eigenaar van eBlinqx, Online Pro (Online Software B.V.), de adviessoftware Adviesbox en eBlinqx Hypotheekadvies (voorheen Fastlane, DIAS), de premievergelijker MyTP, koppelpartij FinConnect, documentverwerker Hyarchis, FinData Access, Veilig Ophalen, Signals én De Nationale Hypotheekbond. Aplaza (prolongatie- en maatschappijdata) is voor 50% van DIAS Software (Blinqx) en 50% van ANVA (CGA in cijfers 2025). Accelerate en DossierData zijn van ROMEO Financiële Diensten; Blauwtrust Groep heeft een meerderheidsbelang in ROMEO, Hypotheker en Quion. Koppelingen met deze partijen tellen mee in de scores. Houd hier rekening mee bij het lezen van deze vergelijking; de beoordeling is uitsluitend gebaseerd op openbare bronnen, met bronvermelding per criterium.</p>
+    <p id="eigendom"><strong>Transparantie eigendom:</strong> Blinqx (investeerder Hg) is eigenaar van eBlinqx, Online Pro (Online Software B.V.), de adviessoftware Adviesbox en eBlinqx Hypotheekadvies (Fastlane, via fastlane.hypotheekbond.nl; voorheen ook DIAS), de premievergelijker MyTP, koppelpartij FinConnect, documentverwerker Hyarchis, FinData Access, Veilig Ophalen, Signals én De Nationale Hypotheekbond. Aplaza (prolongatie- en maatschappijdata) is voor 50% van DIAS Software (Blinqx) en 50% van ANVA (CGA in cijfers 2025). Accelerate en DossierData zijn van ROMEO Financiële Diensten; Blauwtrust Groep heeft een meerderheidsbelang in ROMEO, Hypotheker en Quion. Koppelingen met deze partijen tellen mee in de scores. Houd hier rekening mee bij het lezen van deze vergelijking; de beoordeling is uitsluitend gebaseerd op openbare bronnen, met bronvermelding per criterium.</p>
     <p><strong>Let op – status gegevens:</strong> de beoordelingen zijn gebaseerd op openbaar beschikbare informatie van leveranciers (peildatum <span id="peildatum"></span>). Waar informatie ontbreekt staat “onbekend”; dat betekent <em>niet</em> dat een functie ontbreekt. Controleer altijd bij de leverancier en via een demo voordat u een keuze maakt.</p>
     <p><strong>Disclaimer.</strong> Deze vergelijking is informatief en geen advies. Aan de inhoud kunnen geen rechten worden ontleend. Merknamen zijn eigendom van de betreffende leveranciers. De verantwoordelijkheid voor Wft-conform advies en dossiervorming ligt altijd bij de adviseur, niet bij de software.</p>
     <p>Onjuistheid gezien? Laat het ons weten, dan passen we het aan.</p>
@@ -452,7 +452,7 @@ const DATA = {
         ["kopFiglo","Koppeling met Figlo (Vitec, financiële planning/hypotheekadvies)"],
         ["kopAdviesbox","Koppeling met Adviesbox (hypotheekadvies, Blinqx)"],
         ["kopOckto","Koppeling met Ockto (brondata van de klant ophalen)"],
-        ["kopFastlane","Koppeling met eBlinqx Hypotheekadvies (voorheen Fastlane, Blinqx)"],
+        ["kopFastlane","Koppeling met eBlinqx Hypotheekadvies (Fastlane, fastlane.hypotheekbond.nl, Blinqx)"],
         ["kopRolls","Koppeling met Rolls (schadeadvies- en vergelijkingssoftware)"],
         ["kopMytp","Koppeling met MyTP (premie- en voorwaardenvergelijker, Blinqx)"],
         ["kopBoek","Koppeling boekhouding/provisie"],
@@ -1102,7 +1102,7 @@ const C_SYN = {
   kcPortal:["klantportaal","portaal","klant app","klantapp","consumenten app","consumentenapp","kluis","uwkluis","mijn omgeving"],
   kpSchade:["schade melden"], kpDocs:["documenten uploaden","digitale kluis"], kpBrand:["huisstijl","white label","eigen app","app store"],
   compIso:["iso","27001"], compIsae:["isae","3402","assurance"], compHost:["hosting","datalocatie","datacenter","waar staat de data"], compAvg:["avg","privacy","gdpr"], compWft:["wft"],
-  kopOckto:["ockto","brondata","iwize"], kopHdn:["hdn"], kopFindesk:["findesk"], kopHypact:["hypact","yellowtail"], kopFiglo:["figlo"], kopAdviesbox:["adviesbox"], kopRolls:["rolls"], kopMytp:["mytp","my tp","premievergelijk"], kopFastlane:["fastlane","eblinqx hypotheekadvies"],
+  kopOckto:["ockto","brondata","iwize"], kopHdn:["hdn"], kopFindesk:["findesk"], kopHypact:["hypact","yellowtail"], kopFiglo:["figlo"], kopAdviesbox:["adviesbox"], kopRolls:["rolls"], kopMytp:["mytp","my tp","premievergelijk"], kopFastlane:["fastlane","eblinqx hypotheekadvies","fastlane.hypotheekbond","hypotheekbond fastlane"],
   kopProl:["prolongatie","aplaza","solera","adn"], kopSivi:["sivi","afd"], kopAI:["ai integratie","ai-integratie","copilot","chatgpt","mcp","openai"], kopBoek:["boekhouding","exact","provisie"], kopApi:["api"], kopAdv:["adviessoftware","adviespakket"],
   mailOutlook:["outlook","microsoft","365","office"], mailGoogle:["gmail","google"], mailAgenda:["agenda","kalender"], mailDossier:["mail archiveren","mail in dossier","e mail in dossier"], mailSend:["mail versturen","sjablonen"], mailAI:["quinn","ai mail","slimme mail"],
   dmsDoc:["documentbeheer","dms","documenten"], dmsExtern:["sharepoint","onedrive","extern dms"], dmsScan:["scannen","ocr","postkamer"], dmsAI:["documentherkenning"], dmsArchief:["archivering","bewaartermijn"], dmsTpl:["sjabloon","documentgeneratie"],
