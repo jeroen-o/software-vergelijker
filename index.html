@@ -202,6 +202,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
           <label><input type="checkbox" name="req" value="kopProl" id="wz-prol"> Prolongatie-import (Aplaza/Solera/ADN)</label>
           <label><input type="checkbox" name="req" value="mailOutlook" id="wz-m365"> Outlook / Microsoft 365</label>
           <label><input type="checkbox" name="req" value="mailDossier" id="wz-maild"> E-mail archiveren in dossier</label>
+          <label><input type="checkbox" name="req" value="mailAgenda" id="wz-agenda"> Agenda-koppeling (Outlook/Google)</label>
           <label><input type="checkbox" name="req" value="kcPortal" id="wz-portal"> Klantportaal of klant-app</label>
           <label><input type="checkbox" name="req" value="kcSign" id="wz-sign"> Digitale ondertekening</label>
           <label><input type="checkbox" name="req" value="relZorg" id="wz-zorg"> Zorgplicht/klantbeeld vastleggen</label>
@@ -301,14 +302,14 @@ const DATA = {
         ["dmsDoc","Documentbeheer (DMS) per relatie/dossier"],
         ["dmsTpl","Sjablonen en documentgeneratie"]
       ]},
-    { id:"mail", kort:"E-mail", naam:"E-mailintegratie", gewicht:4,
+    { id:"mail", kort:"Mail & agenda", naam:"E-mail- & agendakoppeling", gewicht:4,
       uitleg:"Adviseurs werken de hele dag in hun mailbox. Goede integratie voorkomt dubbel werk en zorgt dat correspondentie compleet in het dossier staat (Wft-dossiervorming).",
       items:[
         ["mailOutlook","Koppeling Outlook / Microsoft 365 (add-in of synchronisatie)"],
         ["mailGoogle","Koppeling Gmail / Google Workspace"],
         ["mailDossier","E-mail en bijlagen archiveren in het klantdossier"],
         ["mailSend","E-mail verzenden vanuit het CRM met sjablonen/huisstijl"],
-        ["mailAgenda","Agenda-synchronisatie met Outlook/Google"],
+        ["mailAgenda","Agenda-koppeling: tweerichtingssynchronisatie met Outlook/Google"],
         ["mailAI","Slimme e-mailverwerking met AI (klant herkennen, samenvatten, antwoord voorstellen)"]
       ]},
     { id:"wf", kort:"Workflow", naam:"Workflow, taken & agenda", gewicht:4,
