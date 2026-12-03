@@ -1236,7 +1236,7 @@ const OFFICE_EXPL={
   hyp:"Selectie: alleen software die op de HDN-lijst staat als softwarepakket intermediair met hypotheekberichten (hdn.nl, dec. 2026).",
   ass:"Selectie: alleen software die aantoonbaar is aangesloten op de assurantieketen: op de partnerlijst van Aplaza of Solera TIME, of met SIVI/AFD-berichtenverkeer volgens openbare bronnen.",
   beide:"Selectie: alleen software die op de HDN-lijst staat én is aangesloten op de assurantieketen (Aplaza, Solera TIME en/of SIVI/AFD).",
-  volm:"Selectie: software die zich volgens openbare bronnen richt op volmachtbedrijven (volmachtsysteem)."
+  volm:"Selectie: software die zich volgens openbare bronnen richt op volmachtbedrijven (volmachtsysteem) én aantoonbaar is aangesloten op de assurantieketen: op de partnerlijst van Aplaza of Solera TIME, of met SIVI/AFD-berichtenverkeer."
 };
 function addOfficeTips(){
   document.querySelectorAll(OFFICE_GROUPS.map(n=>`input[name="${n}"]`).join(",")).forEach(i=>{
@@ -1246,7 +1246,7 @@ function addOfficeTips(){
 }
 document.addEventListener("click",e=>{ const i=e.target.closest&&e.target.closest("label .info"); if(i&&i.closest(".vtype,fieldset")) e.preventDefault(); },true);
 function assChain(v){ return factCls(v,"aplaza")==="ja" || factCls(v,"time")!=="onb" || val(v,"kopSivi")==="ja"; }
-const chainReq=o=>o==="ass"||o==="beide";
+const chainReq=o=>o==="ass"||o==="beide"||o==="volm";
 function officeOK(v,o){ const need=o?TYPE_DG[o]:[]; return need.every(d=>v.doelgroep.includes(d)) && (!chainReq(o)||assChain(v)); }
 function officeVendors(){ return DATA.vendors.filter(v=>officeOK(v,OFFICE)); }
 function visibleVendors(){ return officeVendors(); }
