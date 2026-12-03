@@ -355,7 +355,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
           <div class="miss" id="wz-adv2-miss" style="margin-left:0;margin-top:6px"></div>
           <p class="muted" style="font-size:12px;margin:6px 0 0">De koppeling met het gekozen pakket telt als moet-eis.</p>
         </fieldset>
-        <fieldset><legend>Moet-eisen <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Elke aangevinkte eis telt mee in de match: ja = 100%, deels = 50%, onbekend = 25%, nee = 0%. Bij een ‘nee’ krijgt het pakket een rode regel. Onder elke eis ziet u bij welke pakketten die ontbreekt.</span></span></legend>
+        <fieldset><legend>Moet-eisen <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Elke aangevinkte eis wordt per pakket getoond: ✓ ja, ± deels, ? onbekend, ✗ nee. Bij een ‘nee’ krijgt het pakket een rode regel en komt het onderaan. Onder elke eis ziet u bij welke pakketten die ontbreekt.</span></span></legend>
           <label><input type="checkbox" name="req" value="techSaas" id="wz-saas"> Volledig in de cloud <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Werkt volledig in de browser, zonder eigen server of installatie. De leverancier regelt hosting, updates en back-ups.</span></span></label>
           <label><input type="checkbox" name="req" value="techMob" id="wz-app"> App voor adviseurs onderweg <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Een app (iOS/Android) voor de adviseur om onderweg klantgegevens, dossiers en agenda te bekijken. Een app voor klanten telt hier niet.</span></span></label>
           <label><input type="checkbox" name="req" value="kopHdn" id="wz-hdn"> HDN-koppeling <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Hypotheekaanvragen en berichten (offertes, status) elektronisch uitwisselen met geldverstrekkers via HDN.</span></span></label>
@@ -378,9 +378,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
       </form>
       <div>
         <div class="wiz-sum" id="wizSum"></div>
-        <label class="muted sortlab" style="font-size:12.5px;display:block;margin:0 0 8px">Sorteer op <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Match: hoe goed een pakket uw gekozen eisen invult. Totaalscore: de algemene score over alle criteria, los van uw eisen.</span></span> <select id="wzSort"><option value="match" selected>Match (hoogste eerst)</option><option value="score">Totaalscore</option></select></label>
         <div class="ranking" id="wizResult"></div>
-        <p class="muted" style="font-size:12.5px;margin-top:12px">Match = aandeel van uw eisen dat aantoonbaar wordt ingevuld (ja = 100%, deels = 50%, onbekend = 25%). Pakketten waarbij een eis aantoonbaar ontbreekt (“nee”) krijgen een rode regel met de ontbrekende eis; de drie best geplaatste pakketten zonder zo’n “nee” krijgen een oranje kader. “?” betekent: niet openbaar gevonden — vraag dit na bij de leverancier. Bij gelijke match beslist de totaalscore.</p>
+        <p class="muted" style="font-size:12.5px;margin-top:12px">Pakketten staan op volgorde van totaalscore (0–10, over alle criteria). Pakketten waarbij een eis aantoonbaar ontbreekt (“nee”) krijgen een rode regel met de ontbrekende eis; de drie best geplaatste pakketten zonder zo’n “nee” krijgen een oranje kader. “?” betekent: niet openbaar gevonden — vraag dit na bij de leverancier.</p>
       </div>
     </div>
   </section>
@@ -1521,9 +1520,7 @@ function renderWizard(){
   });
   const hiddenDg=rows.filter(r=>r.checks.slice(0,dg.length+(chainReq(type)?1:0)).some(c=>c.x==="nee"));
   rows=rows.filter(r=>!hiddenDg.includes(r));
-  const srt=$("#wzSort").value;
-  rows.sort((a,b)=> srt==="score" ? (b.total.score-a.total.score || b.match-a.match)
-    : (b.match-a.match || b.total.score-a.total.score));
+  rows.sort((a,b)=> (a.fails>0)-(b.fails>0) || b.total.score-a.total.score || b.match-a.match);
   const n=dg.length+req.length;
   const missHtml=id=>{
     const by=x=>rows.map(r=>r.v).filter(v=>val(v,id)===x).map(v=>v.naam).sort((p,q)=>p.localeCompare(q,"nl"));
@@ -1551,16 +1548,15 @@ function renderWizard(){
       <div class="rank-pos">${i+1}</div>
       <div>
         <h4>${esc(r.v.naam)} <span class="sub">· ${esc(r.v.leverancier)}</span></h4>
-        ${n?`<div class="bar" aria-hidden="true"><span style="width:${(r.match*100).toFixed(0)}%"></span></div>`:""}
+        <div class="bar" aria-hidden="true"><span style="width:${(r.total.score*10).toFixed(0)}%"></span></div>
         <div>${r.checks.map(c=>`<span class="chk chk-${c.x}" title="${esc(c.note)}">${SIGN[c.x]} ${esc(c.label)}</span>`).join("")}</div>
         ${certLine(r.v)}
         ${r.fails?`<div class="sub" style="color:var(--nee);margin-top:4px">Voldoet aantoonbaar niet aan: ${esc(r.checks.filter(c=>c.x==="nee").map(c=>c.label).join(", "))}</div>`:""}
       </div>
-      <div class="score">${n?`<b>${fmtPct(r.match*100)}</b><small>match</small>`:""}<small>score ${fmtNum(r.total.score)} / 10</small></div>
+      <div class="score"><b>${fmtNum(r.total.score)}</b><small>score / 10</small></div>
     </div>`).join("");
 }
 $("#wizForm").addEventListener("change",renderWizard);
-$("#wzSort").addEventListener("change",renderWizard);
 document.addEventListener("click",e=>{
   const i=e.target.closest(".info");
   document.querySelectorAll(".info.open").forEach(x=>{ if(x!==i) x.classList.remove("open"); });
