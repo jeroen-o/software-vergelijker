@@ -213,7 +213,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
     <div class="grid2">
       <form class="card wiz" id="wizForm" onsubmit="return false">
         <h3>Wat heeft uw kantoor nodig?</h3>
-        <fieldset><legend>Wat voor kantoor bent u? <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Bepaalt op welke doelgroep wordt gecontroleerd (hypotheek, schade, volmacht). Een pakket dat zich volgens de bronnen niet op uw doelgroep richt (bijv. alleen hypotheken bij een hypotheek- én assurantiekantoor), valt af.</span></span></legend>
+        <fieldset><legend>Wat voor kantoor bent u? <span class="info" tabindex="0" role="button" aria-label="Uitleg"><span class="tip" role="tooltip">Bepaalt op welke doelgroep wordt gecontroleerd (hypotheek, schade, volmacht). Pakketten die zich volgens de bronnen niet op uw doelgroep richten, worden niet getoond (bijv. een hypotheekpakket bij een assurantiekantoor). Bij Volmachtkantoor ziet u alleen pakketten met een volmachtsysteem.</span></span></legend>
           <label><input type="radio" name="type" value="hyp" id="wz-t1"> Hypotheekkantoor</label>
           <label><input type="radio" name="type" value="ass" id="wz-t2"> Assurantiekantoor</label>
           <label><input type="radio" name="type" value="beide" id="wz-t3" checked> Hypotheek- &amp; assurantiekantoor</label>
@@ -344,7 +344,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   <div class="wrap">
     <p>Vergelijk ANVA, CCS, GetMore, Assu, SUPP (Suppsonic), Assistent, Online Pro, ePlus, eBlinqx, Accelerate en DossierData op relatiebeheer, workflow, koppelingen, compliance, groei, contract, support en continuïteit. Start met de keuzehulp of stel zelf de weging in.</p>
     <p><strong>Certificering &amp; assurance:</strong> ANVA en ePlus publiceren een geldig ISO 27001-certificaat; CCS claimt ISO 27001 en heeft als enige een ISAE 3402 type II-verklaring. Bij de overige pakketten is openbaar geen ISO- of ISAE-verklaring gevonden. Vraag bij selectie altijd het actuele certificaat (incl. scope) en, waar beschikbaar, een ISAE 3402/3000 type II-rapport op.</p>
-    <p id="eigendom"><strong>Transparantie eigendom:</strong> Blinqx (investeerder Hg) is eigenaar van eBlinqx, Online Pro (Online Software B.V.), de adviessoftware Adviesbox en eBlinqx Hypotheekadvies (voorheen Fastlane, DIAS), de premievergelijker MyTP, koppelpartij FinConnect, documentverwerker Hyarchis, FinData Access, Veilig Ophalen, Signals én De Nationale Hypotheekbond. Koppelingen met deze partijen tellen mee in de scores. Houd hier rekening mee bij het lezen van deze vergelijking; de beoordeling is uitsluitend gebaseerd op openbare bronnen, met bronvermelding per criterium.</p>
+    <p id="eigendom"><strong>Transparantie eigendom:</strong> Blinqx (investeerder Hg) is eigenaar van eBlinqx, Online Pro (Online Software B.V.), de adviessoftware Adviesbox en eBlinqx Hypotheekadvies (voorheen Fastlane, DIAS), de premievergelijker MyTP, koppelpartij FinConnect, documentverwerker Hyarchis, FinData Access, Veilig Ophalen, Signals én De Nationale Hypotheekbond. Aplaza (prolongatie- en maatschappijdata) is volgens opgave voor 50% van Blinqx en 50% van ANVA. Koppelingen met deze partijen tellen mee in de scores. Houd hier rekening mee bij het lezen van deze vergelijking; de beoordeling is uitsluitend gebaseerd op openbare bronnen, met bronvermelding per criterium.</p>
     <p><strong>Let op – status gegevens:</strong> de beoordelingen zijn gebaseerd op openbaar beschikbare informatie van leveranciers (peildatum <span id="peildatum"></span>). Waar informatie ontbreekt staat “onbekend”; dat betekent <em>niet</em> dat een functie ontbreekt. Controleer altijd bij de leverancier en via een demo voordat u een keuze maakt.</p>
     <p><strong>Disclaimer.</strong> Deze vergelijking is informatief en geen advies. Aan de inhoud kunnen geen rechten worden ontleend. Merknamen zijn eigendom van de betreffende leveranciers. De verantwoordelijkheid voor Wft-conform advies en dossiervorming ligt altijd bij de adviseur, niet bij de software.</p>
     <p>Onjuistheid gezien? Laat het ons weten, dan passen we het aan.</p>
@@ -481,7 +481,7 @@ const DATA = {
         ["levRoadmap","Publieke roadmap of productvisie"]
       ]}
   ],
-  targets: { hyp:"Hypotheekadvies", schade:"Schade / assurantie", leven:"Leven / pensioen", volmacht:"Volmacht" },
+  targets: { hyp:"Hypotheekadvies", schade:"Schade / assurantie", leven:"Leven / pensioen", volmacht:"Volmacht (volmachtsysteem)" },
   vendors: [
     /* Waarden: "ja" | "deels" | "nee" | "onb". Ontbrekende sleutel = "onb".
        notes: toelichting per criterium. bronnen: [label,url]. */
@@ -516,7 +516,7 @@ const DATA = {
       cert:{"iso": ["none", "Geen certificaat openbaar."], "isae": ["none", "Geen ISAE-rapport openbaar."], "host": "Hostingpartij niet vermeld."},
       bronnen:[["GetMore Systems – home","https://www.getmoresystems.com/"],["GetMore – onze services","https://www.getmoresystems.com/onze-services"],["Findesk × GetMore","https://findesk.nl/nieuws/getmore-en-findesk-brengen-crm-en-hypotheekadvies-samen-in-een-efficient-proces"],["Algemene voorwaarden GetMore (pdf)","https://irp.cdn-website.com/be5fbc69/files/uploaded/algemene_voorwaarden%20Getmore%20systems%202022.pdf"],["GetMore helpdesk","https://www.getmoresystems.com/helpdesk"],["GetMore team","https://www.getmoresystems.com/team"],["LinkedIn GetMore","https://nl.linkedin.com/company/getmoresystems"],["Findesk – GetMore-koppeling","https://www.findesk.nl/nieuws/getmore-en-findesk-brengen-crm-en-hypotheekadvies-samen-in-een-efficient-proces"],["Vitec Figlo × GetMore (persbericht)","https://www.vitec-figlo.com/nieuws-en-kennis/nieuws/persbericht-vitec-figlo-getmore-systems/"]] },
 
-    { id:"assu", naam:"Assu", leverancier:"A.i. Automatisering B.V. (Breda)", url:"https://aiautomatisering.nl", doelgroep:["schade","hyp","volmacht"],
+    { id:"assu", naam:"Assu", leverancier:"A.i. Automatisering B.V. (Breda)", url:"https://aiautomatisering.nl", doelgroep:["schade","hyp"],
       samenvatting:"Gevestigd assurantiepakket (leverancier claimt 20.000+ gebruikers) voor assurantie-, hypotheek- en schadekantoren, met app Assu®2Go, klantportaal Appviseurs en nieuwe AI-webversie Assu.AI.",
       sterk:["Klantportaal (Appviseurs) en adviseurs-app Assu®2Go (iOS/Android)","Telefoniekoppeling opent dossier van beller","Assu.AI: gespreksvoorbereiding, verslagen, digitale assistent","Ketenintegratie ADN, TIME, Aplaza; HDN"],
       aandacht:["Volgens leverancier ‘in de overgang naar de cloud’","ISO 27001 / ISAE en hostinglocatie niet openbaar","Let op: assu.nl is níet de leverancier"],
@@ -560,7 +560,7 @@ const DATA = {
       cert:{"iso": ["none", "Geen certificaat openbaar; geen Blinqx-certificaat gevonden dat dit product dekt."], "isae": ["none", "Geen ISAE-rapport openbaar."], "host": "Online Pro Cloud of lokaal (Windows-server/NAS); hostingpartij niet vermeld."},
       bronnen:[["Online Pro – assurantiepakket.nl","https://www.assurantiepakket.nl/"],["Online Pro Cloud","https://www.assurantiepakket.nl/functies/online-pro-cloud/"],["Online Pro conversie","https://www.assurantiepakket.nl/converteren/"],["Online Pro contact","https://www.assurantiepakket.nl/contact/"],["DIAS neemt Online Groep over","https://www.dutchitchannel.nl/news/173613/dias-software-neemt-online-groep-over"],["DIAS Group wordt Blinqx","https://www.computable.nl/?p=162001"],["Online Pro e-mailen","https://www.assurantiepakket.nl/functies/e-mailen/"],["Online Pro E-Agenda","https://www.assurantiepakket.nl/functies/e-agenda/"],["Online Pro – digitale polismap","https://www.assurantiepakket.nl/functies/digitale-polismap/"],["Online Pro – correspondentie","https://www.assurantiepakket.nl/functies/correspondentie/"],["Online Pro – Figlo","https://www.assurantiepakket.nl/functies/figlo/"],["Online Pro – Adviesbox","https://www.assurantiepakket.nl/functies/adviesbox/"],["Online Pro – Rolls","https://www.assurantiepakket.nl/functies/rolls/"],["Online Pro – My TP","https://www.assurantiepakket.nl/functies/my-tp/"]] },
 
-    { id:"eplus", naam:"ePlus", leverancier:"Let's build IT", url:"https://eplus.nl", doelgroep:["schade","volmacht"],
+    { id:"eplus", naam:"ePlus", leverancier:"Let's build IT", url:"https://eplus.nl", doelgroep:["schade"],
       samenvatting:"ePlus CRM, Extranet en Polisdossier voor financieel adviseurs, intermediairs en volmachtkantoren. Zorgplichtmodule, event-gestuurde workflows, klantportaal en ISO 27001:2022-certificaat.",
       sterk:["ISO 27001:2022-certificaat gepubliceerd","Zorgplichtmodule met contact- en controlemomenten","Klantportaal ‘Mijnomgeving’ met documenten, facturen en iDEAL","ANVA-import en Aplaza/Solera-prolongatiemodule"],
       aandacht:["Kleine organisatie (13 fte) met relatief hoge schulden: vraag naar continuïteitswaarborgen (escrow/exitplan)","Hypotheek niet als doelgroep genoemd; HDN niet gevonden","Geen ISAE 3402/3000-verklaring openbaar","Telefonie en digitale ondertekening niet gevonden"],
@@ -941,8 +941,8 @@ $("#btnTheme").addEventListener("click",()=>{
 
 /* Keuzehulp */
 const REQ_LABEL = { techSaas:"Cloud", techMob:"Adviseurs-app", kopHdn:"HDN", kopFindesk:"Findesk", kopHypact:"Hypact", kopFiglo:"Figlo", kopAdviesbox:"Adviesbox", kopFastlane:"eBlinqx Hypotheekadvies", kopOckto:"Ockto", kopRolls:"Rolls", kopMytp:"MyTP", kopAnva:"ANVA", kopSivi:"SIVI/AFD", kopProl:"Prolongatie", mailOutlook:"Microsoft 365", mailDossier:"Mail in dossier", mailAgenda:"Agenda-koppeling", kcTel:"Telefonie", dmsDoc:"Documentbeheer", dmsExtern:"Extern DMS", kcPortal:"Klantportaal", kcSign:"E-handtekening", relZorg:"Zorgplicht", compIso:"ISO 27001", compIsae:"ISAE 3402", conMaand:"Flexibel contract", supTel:"Helpdesk", techSmall:"Klein kantoor", techLarge:"Groot kantoor" };
-const DG_LABEL = { hyp:"Hypotheek", schade:"Schade", volmacht:"Volmacht" };
-const TYPE_DG = { hyp:["hyp"], ass:["schade"], beide:["hyp","schade"], volm:["schade","volmacht"] };
+const DG_LABEL = { hyp:"Hypotheek", schade:"Schade", volmacht:"Volmacht (volmachtsysteem)" };
+const TYPE_DG = { hyp:["hyp"], ass:["schade"], beide:["hyp","schade"], volm:["volmacht"] };
 const TYPE_REQ = { hyp:["kopHdn","relZorg"], ass:["kopProl","kopSivi","relZorg"], beide:["kopHdn","kopProl","relZorg"], volm:["kopProl","kopSivi","kopAnva"] };
 function applyTypeDefaults(){
   const t=$("#wizForm").querySelector('input[name=type]:checked').value;
@@ -969,6 +969,8 @@ function renderWizard(){
     const fails = checks.filter(c=>c.x==="nee").length;
     return { v, checks, match, fails, total: totalScore(v) };
   });
+  const hiddenDg=rows.filter(r=>r.checks.slice(0,dg.length).some(c=>c.x==="nee"));
+  rows=rows.filter(r=>!hiddenDg.includes(r));
   const srt=$("#wzSort").value;
   rows.sort((a,b)=> srt==="score" ? (b.total.score-a.total.score || b.match-a.match)
     : (b.match-a.match || b.total.score-a.total.score));
@@ -992,7 +994,8 @@ function renderWizard(){
   const nOut=rows.filter(r=>r.fails).length;
   $("#wizSum").innerHTML = n ? `${n} eis${n>1?"en":""} geselecteerd · ${rows.length-nOut} pakketten voldoen zonder harde “nee”${nOut?` · ${nOut} pakket${nOut>1?"ten vallen":" valt"} af op een moet-eis (rode regel bij het pakket)`:""}` : "Selecteer links wat uw kantoor nodig heeft. Zonder eisen ziet u de algemene ranglijst.";
   const okTop=new Set(rows.filter(r=>!r.fails).slice(0,3).map(r=>r.v.id));
-  $("#wizResult").innerHTML = rows.map((r,i)=>`
+  const hidHtml = hiddenDg.length ? `<p class="muted" style="font-size:13px;margin:0 0 10px">Niet getoond, want niet gericht op ${esc(dg.map(d=>DG_LABEL[d].toLowerCase()).join(" en "))}: ${esc(hiddenDg.map(r=>r.v.naam).join(", "))}.</p>` : "";
+  $("#wizResult").innerHTML = hidHtml + rows.map((r,i)=>`
     <div class="rank-item ${n&&okTop.has(r.v.id)?"top":""} ${r.fails?"out":""}">
       <div class="rank-pos">${i+1}</div>
       <div>
