@@ -222,6 +222,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
           <label><input type="checkbox" name="req" value="techSaas" id="wz-saas"> Volledig in de cloud</label>
           <label><input type="checkbox" name="req" value="techMob" id="wz-app"> App voor adviseurs onderweg</label>
           <label><input type="checkbox" name="req" value="kopHdn" id="wz-hdn"> HDN-koppeling</label>
+          <label><input type="checkbox" name="req" value="kopOckto" id="wz-ockto"> Brondata via Ockto</label>
           <label><input type="checkbox" name="req" value="kopAnva" id="wz-anva"> Koppeling met ANVA</label>
           <label><input type="checkbox" name="req" value="kopSivi" id="wz-sivi"> SIVI/AFD-standaard</label>
           <label><input type="checkbox" name="req" value="kopProl" id="wz-prol"> Prolongatie-import (Aplaza/Solera/ADN)</label>
@@ -383,6 +384,7 @@ const DATA = {
         ["kopHypact","Koppeling met Hypact Advisor (Yellowtail Conclusion)"],
         ["kopFiglo","Koppeling met Figlo (Vitec, financiële planning/hypotheekadvies)"],
         ["kopAdviesbox","Koppeling met Adviesbox (hypotheekadvies, Blinqx)"],
+        ["kopOckto","Koppeling met Ockto (brondata van de klant ophalen)"],
         ["kopFastlane","Koppeling met eBlinqx Hypotheekadvies (voorheen Fastlane, Blinqx)"],
         ["kopRolls","Koppeling met Rolls (schadeadvies- en vergelijkingssoftware)"],
         ["kopMytp","Koppeling met MyTP (premie- en voorwaardenvergelijker, Blinqx)"],
@@ -879,7 +881,7 @@ $("#btnTheme").addEventListener("click",()=>{
 });
 
 /* Keuzehulp */
-const REQ_LABEL = { techSaas:"Cloud", techMob:"Adviseurs-app", kopHdn:"HDN", kopFindesk:"Findesk", kopHypact:"Hypact", kopFiglo:"Figlo", kopAdviesbox:"Adviesbox", kopFastlane:"eBlinqx Hypotheekadvies", kopRolls:"Rolls", kopMytp:"MyTP", kopAnva:"ANVA", kopSivi:"SIVI/AFD", kopProl:"Prolongatie", mailOutlook:"Microsoft 365", mailDossier:"Mail in dossier", mailAgenda:"Agenda-koppeling", kcTel:"Telefonie", dmsDoc:"Documentbeheer", dmsExtern:"Extern DMS", kcPortal:"Klantportaal", kcSign:"E-handtekening", relZorg:"Zorgplicht", compIso:"ISO 27001", conMaand:"Flexibel contract", supTel:"Helpdesk", techSmall:"Klein kantoor", techLarge:"Groot kantoor" };
+const REQ_LABEL = { techSaas:"Cloud", techMob:"Adviseurs-app", kopHdn:"HDN", kopFindesk:"Findesk", kopHypact:"Hypact", kopFiglo:"Figlo", kopAdviesbox:"Adviesbox", kopFastlane:"eBlinqx Hypotheekadvies", kopOckto:"Ockto", kopRolls:"Rolls", kopMytp:"MyTP", kopAnva:"ANVA", kopSivi:"SIVI/AFD", kopProl:"Prolongatie", mailOutlook:"Microsoft 365", mailDossier:"Mail in dossier", mailAgenda:"Agenda-koppeling", kcTel:"Telefonie", dmsDoc:"Documentbeheer", dmsExtern:"Extern DMS", kcPortal:"Klantportaal", kcSign:"E-handtekening", relZorg:"Zorgplicht", compIso:"ISO 27001", conMaand:"Flexibel contract", supTel:"Helpdesk", techSmall:"Klein kantoor", techLarge:"Groot kantoor" };
 const DG_LABEL = { hyp:"Hypotheek", schade:"Schade", volmacht:"Volmacht" };
 const TYPE_DG = { hyp:["hyp"], ass:["schade"], beide:["hyp","schade"], volm:["schade","volmacht"] };
 const TYPE_REQ = { hyp:["kopHdn","relZorg"], ass:["kopProl","kopSivi","relZorg"], beide:["kopHdn","kopProl","relZorg"], volm:["kopProl","kopSivi","kopAnva"] };
